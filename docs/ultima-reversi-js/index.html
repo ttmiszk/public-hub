@@ -1,324 +1,517 @@
 <!DOCTYPE html>
-<html lang="ja">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ultima Reversi - Browser Edition">
-    <title>Ultima Reversi</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="description" content="Ultima Reversi - Browser Edition">
+	<meta name="theme-color" content="#e6dec5">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Ultima Reversi">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<title>Ultima Reversi</title>
+	<link rel="manifest" href="./manifest.json">
+	<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+	<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+	<link rel="stylesheet" href="./css/style.css">
+	<script src="./dist/game.bundle.js" defer></script>
 </head>
+<body data-theme="light">
+	<div id="app" class="app-root">
+		<!-- 3D ステージキャンバスコンテナ -->
+		<div id="stage-container" class="stage-container" aria-label="3D Reversi Board"></div>
 
-<body>
-    <div class="app-container">
-        <!-- ヘッダー -->
-        <header class="app-header">
-            <div class="header-row">
-                <div class="header-spacer"></div>
-                <h1 class="app-title app-title-label"></h1>
-                <button class="info-button" id="info-button" title="About">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
-                        <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="bold">i</text>
-                    </svg>
-                </button>
-            </div>
-            <div id="game-rule-display" class="game-rule-display"></div>
-        </header>
+		<!-- 前面スリム HUD レイヤー -->
+		<div id="hud-layer" class="hud-layer">
+			<header class="hud-top" id="hud-top">
+				<div class="hud-top-row">
+					<div class="players-strip">
+						<!-- Black（先手）カード -->
+						<div class="player-card black" id="black-card">
+							<span class="stone-badge black" aria-hidden="true"></span>
+							<div class="player-meta">
+								<div class="player-name-row">
+									<span class="player-name" id="black-name">Human</span>
+									<span class="turn-dot" aria-hidden="true"></span>
+								</div>
+								<div class="ai-progress-track" id="black-progress-track">
+									<div class="ai-progress-fill" id="black-progress-fill"></div>
+								</div>
+							</div>
+							<div class="stone-score">
+								<span class="score-value" id="black-count">2</span>
+							</div>
+						</div>
 
+						<!-- White（後手）カード -->
+						<div class="player-card white" id="white-card">
+							<span class="stone-badge white" aria-hidden="true"></span>
+							<div class="player-meta">
+								<div class="player-name-row">
+									<span class="player-name" id="white-name">AI AUTO</span>
+									<span class="turn-dot" aria-hidden="true"></span>
+								</div>
+								<div class="ai-progress-track" id="white-progress-track">
+									<div class="ai-progress-fill" id="white-progress-fill"></div>
+								</div>
+							</div>
+							<div class="stone-score">
+								<span class="score-value" id="white-count">2</span>
+							</div>
+						</div>
+					</div>
 
+					<!-- ユーティリティアイコン群 -->
+					<div class="hud-tools">
+						<button type="button" class="icon-btn" id="btn-quick-settings" title="Theme &amp; Audio" aria-label="Theme and Audio">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="13.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+								<circle cx="17.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+								<circle cx="8.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
+								<circle cx="6.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"></circle>
+								<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"></path>
+							</svg>
+						</button>
+						<button type="button" class="icon-btn" id="btn-sound-quick" title="Toggle Sound" aria-label="Toggle Sound" aria-pressed="true">
+							<svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+								<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+								<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+							</svg>
+							<svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+								<line x1="23" y1="9" x2="17" y2="15"></line>
+								<line x1="17" y1="9" x2="23" y2="15"></line>
+							</svg>
+						</button>
+						<button type="button" class="icon-btn" id="btn-stats" title="Statistics" aria-label="Statistics">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<line x1="18" y1="20" x2="18" y2="10"></line>
+								<line x1="12" y1="20" x2="12" y2="4"></line>
+								<line x1="6" y1="20" x2="6" y2="14"></line>
+							</svg>
+						</button>
+						<button type="button" class="icon-btn" id="btn-about" title="About" aria-label="About">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="12" cy="12" r="10"></circle>
+								<line x1="12" y1="16" x2="12" y2="12"></line>
+								<line x1="12" y1="8" x2="12.01" y2="8"></line>
+							</svg>
+						</button>
+					</div>
+				</div>
 
-        <!-- メインコンテンツ -->
-        <main class="game-area">
-            <!-- ゲーム情報パネル -->
-            <section class="info-panel">
-                <div class="player-info player-black" id="player-black-info">
-                    <span class="player-stone black"></span>
-                    <div class="player-details">
-                        <span class="player-name" id="player-black-name">Black</span>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar" id="black-progress"></div>
-                        </div>
-                    </div>
-                    <span class="stone-count" id="black-count">2</span>
-                </div>
-                <div class="player-info player-white" id="player-white-info">
-                    <span class="player-stone white"></span>
-                    <div class="player-details">
-                        <span class="player-name" id="player-white-name">White</span>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar" id="white-progress"></div>
-                        </div>
-                    </div>
-                    <span class="stone-count" id="white-count">2</span>
-                </div>
-            </section>
+				<!-- 特殊ルール表示ピル（Normal 時は非表示） -->
+				<div class="rule-badge" id="rule-badge" hidden></div>
+			</header>
 
-            <!-- 盤面コンテナ -->
-            <section class="board-container">
-                <div class="board" id="board">
-                    <!-- 盤面はJavaScriptで動的に生成 -->
-                </div>
-                <!-- オーバーレイメッセージ（パス・ゲーム終了などの通知用） -->
-                <div class="overlay-message" id="overlay-message">
-                    <span class="overlay-message-text" id="overlay-message-text"></span>
-                </div>
-            </section>
+			<!-- パス通知フロートバナー -->
+			<div class="pass-banner" id="pass-banner" role="status" aria-live="polite" hidden>
+				<span class="stone-badge small" id="pass-stone" aria-hidden="true"></span>
+				<span class="pass-text" id="pass-text">Black Passes</span>
+			</div>
 
-            <!-- コントロールパネル -->
-            <section class="control-panel">
-                <button class="btn btn-primary" id="btn-new-game">New Game</button>
-                <button class="btn btn-secondary" id="btn-undo" disabled>Undo</button>
-            </section>
-        </main>
+			<!-- 勝敗結果フロートバナー（タップで閉じて終局盤面を鑑賞可能） -->
+			<div class="result-banner" id="result-banner" role="status" aria-live="polite" hidden>
+				<span class="stone-badge result-stone" id="result-stone" aria-hidden="true"></span>
+				<div class="result-body">
+					<div class="result-main-row">
+						<span class="result-text" id="result-text">Black Wins!</span>
+						<span class="result-score" id="result-score">36 - 28</span>
+					</div>
+					<span class="result-rating" id="result-rating" hidden></span>
+				</div>
+				<button type="button" class="banner-close" id="btn-banner-close" aria-label="Dismiss">&times;</button>
+			</div>
 
-        <!-- フッター -->
-        <footer class="app-footer">
-            <p class="copyright-label"></p>
-        </footer>
-    </div>
+			<!-- 下部コンパクト操作バー -->
+			<footer class="hud-bottom" id="hud-bottom">
+				<button type="button" class="action-btn" id="btn-undo" disabled>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M3 7v6h6"></path>
+						<path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+					</svg>
+					<span>Undo</span>
+				</button>
+				<button type="button" class="action-btn action-btn-primary" id="btn-next-game">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<polygon points="5 4 15 12 5 20 5 4"></polygon>
+						<line x1="19" y1="5" x2="19" y2="19"></line>
+					</svg>
+					<span>Next Game</span>
+				</button>
+				<button type="button" class="action-btn" id="btn-setup">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<circle cx="12" cy="12" r="3"></circle>
+						<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+					</svg>
+					<span>Setup</span>
+				</button>
+			</footer>
+		</div>
 
-    <!-- アプリ情報モーダル -->
-    <div class="app-info-modal" id="app-info-modal">
-        <div class="app-info-content">
-            <h2 class="app-title-label"></h2>
-            <p class="app-version version-label"></p>
-            <p class="app-copyright copyright-label"></p>
-            <button class="btn btn-primary app-info-close" id="app-info-close">Close</button>
-        </div>
-    </div>
+		<!-- Game Setup フロートオーバーレイ -->
+		<div class="modal-backdrop" id="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+			<div class="modal-card setup-card">
+				<div class="setup-header">
+					<h1 class="setup-title" id="setup-title">Ultima Reversi</h1>
+					<span class="setup-subtitle" id="setup-version-badge">v1.0.0</span>
+				</div>
 
-    <!-- 確認ダイアログ -->
-    <div class="confirm-dialog" id="confirm-dialog">
-        <div class="confirm-dialog-content">
-            <p class="confirm-dialog-message" id="confirm-dialog-message">Current game is in progress. Start next game?
-            </p>
-            <div class="confirm-dialog-buttons">
-                <button class="confirm-dialog-btn confirm-dialog-cancel" id="confirm-dialog-cancel">Cancel</button>
-                <button class="confirm-dialog-btn confirm-dialog-ok" id="confirm-dialog-ok">OK</button>
-            </div>
-        </div>
-    </div>
+				<form id="setup-form" class="setup-form">
+					<div class="setup-columns">
+						<div class="setup-col-primary">
+							<div class="form-field">
+								<span class="field-label">Board Size</span>
+								<div class="segmented-control" id="setup-size-group" role="group" aria-label="Board Size">
+									<button type="button" class="seg-btn" data-size-value="4">4 &times; 4</button>
+									<button type="button" class="seg-btn" data-size-value="6">6 &times; 6</button>
+									<button type="button" class="seg-btn active" data-size-value="8">8 &times; 8</button>
+								</div>
+							</div>
 
-    <!-- 設定モーダル（初期表示・新規ゲーム時） -->
-    <div class="modal" id="setup-modal">
-        <div class="modal-content">
-            <h2>Game Setup</h2>
-            <form id="setup-form">
-                <div class="form-group">
-                    <label for="board-size">Board Size</label>
-                    <select id="board-size">
-                        <option value="4">4 x 4</option>
-                        <option value="6">6 x 6</option>
-                        <option value="8" selected>8 x 8</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="black-player">
-                        Black <span class="player-icon-small black"></span>
-                    </label>
-                    <select id="black-player">
-                        <option value="human">Human</option>
-                        <option value="ai-1">AI Lv.1 (Easy)</option>
-                        <option value="ai-2">AI Lv.2</option>
-                        <option value="ai-3">AI Lv.3</option>
-                        <option value="ai-4">AI Lv.4</option>
-                        <option value="ai-5">AI Lv.5 (Normal)</option>
-                        <option value="ai-6">AI Lv.6</option>
-                        <option value="ai-7">AI Lv.7</option>
-                        <option value="ai-8">AI Lv.8</option>
-                        <option value="ai-9">AI Lv.9 (Hard)</option>
-                        <option value="ai-10">AI Lv.10 (Expert)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="white-player">
-                        White <span class="player-icon-small white"></span>
-                    </label>
-                    <select id="white-player">
-                        <option value="human">Human</option>
-                        <option value="ai-1" selected>AI Lv.1 (Easy)</option>
-                        <option value="ai-2">AI Lv.2</option>
-                        <option value="ai-3">AI Lv.3</option>
-                        <option value="ai-4">AI Lv.4</option>
-                        <option value="ai-5">AI Lv.5 (Normal)</option>
-                        <option value="ai-6">AI Lv.6</option>
-                        <option value="ai-7">AI Lv.7</option>
-                        <option value="ai-8">AI Lv.8</option>
-                        <option value="ai-9">AI Lv.9 (Hard)</option>
-                        <option value="ai-10">AI Lv.10 (Expert)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="rule">Rule
-                        <button type="button" class="help-icon" id="rule-help" title="Rule about">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
-                                <text x="12" y="17" text-anchor="middle" font-size="14" font-weight="bold">?</text>
-                            </svg>
-                        </button>
-                    </label>
-                    <select id="rule">
-                        <option value="normal" selected data-jp-text="ノーマル">Normal</option>
-                        <option value="handicap-1" data-jp-text="ハンデ戦（1子局）">Handicap (1)</option>
-                        <option value="handicap-2" data-jp-text="ハンデ戦（2子局）">Handicap (2)</option>
-                        <option value="handicap-3" data-jp-text="ハンデ戦（3子局）">Handicap (3)</option>
-                        <option value="handicap-4" data-jp-text="ハンデ戦（4子局）">Handicap (4)</option>
-                        <option value="negative" data-jp-text="変則ルール（最弱）">Variant (Negative)</option>
-                        <option value="revolution" data-jp-text="変則ルール（革命）">Variant (Revolution)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Theme</label>
-                    <div class="theme-selector">
-                        <label class="theme-option">
-                            <input type="radio" name="theme" value="light" checked>
-                            <span class="theme-name">Light</span>
-                        </label>
-                        <label class="theme-option">
-                            <input type="radio" name="theme" value="dark">
-                            <span class="theme-name">Dark</span>
-                        </label>
-                        <label class="theme-option">
-                            <input type="radio" name="theme" value="pop">
-                            <span class="theme-name">Pop</span>
-                        </label>
-                    </div>
-                </div>
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">Start Game</button>
-                </div>
-            </form>
-        </div>
-    </div>
+							<div class="setup-players-grid">
+								<div class="form-field">
+									<label class="field-label with-stone" for="setup-black">
+										<span class="stone-badge black small" aria-hidden="true"></span>
+										<span>Black</span>
+									</label>
+									<select id="setup-black" class="select-input">
+										<option value="human">Human</option>
+										<option value="ai-auto">AI Lv.AUTO (Match Rating)</option>
+										<option value="ai-1">AI Lv.1 (Easy)</option>
+										<option value="ai-2">AI Lv.2</option>
+										<option value="ai-3">AI Lv.3</option>
+										<option value="ai-4">AI Lv.4</option>
+										<option value="ai-5">AI Lv.5 (Normal)</option>
+										<option value="ai-6">AI Lv.6</option>
+										<option value="ai-7">AI Lv.7</option>
+										<option value="ai-8">AI Lv.8</option>
+										<option value="ai-9">AI Lv.9 (Hard)</option>
+										<option value="ai-10">AI Lv.10 (Expert)</option>
+									</select>
+								</div>
 
-    <!-- ルール説明モーダル -->
-    <div class="modal" id="rule-modal">
-        <div class="modal-content">
-            <h2 id="rule-modal-title" data-en="Rule Description" data-jp="ルール説明">Rule Description</h2>
+								<div class="form-field">
+									<label class="field-label with-stone" for="setup-white">
+										<span class="stone-badge white small" aria-hidden="true"></span>
+										<span>White</span>
+									</label>
+									<select id="setup-white" class="select-input">
+										<option value="human">Human</option>
+										<option value="ai-auto" selected>AI Lv.AUTO (Match Rating)</option>
+										<option value="ai-1">AI Lv.1 (Easy)</option>
+										<option value="ai-2">AI Lv.2</option>
+										<option value="ai-3">AI Lv.3</option>
+										<option value="ai-4">AI Lv.4</option>
+										<option value="ai-5">AI Lv.5 (Normal)</option>
+										<option value="ai-6">AI Lv.6</option>
+										<option value="ai-7">AI Lv.7</option>
+										<option value="ai-8">AI Lv.8</option>
+										<option value="ai-9">AI Lv.9 (Hard)</option>
+										<option value="ai-10">AI Lv.10 (Expert)</option>
+									</select>
+								</div>
+							</div>
 
-            <div class="rule-controls">
-                <div class="lang-switch">
-                    <button type="button" class="lang-btn active" data-lang="en">EN</button>
-                    <button type="button" class="lang-btn" data-lang="jp">JP</button>
-                </div>
-            </div>
+							<div class="form-field">
+								<div class="label-with-help">
+									<label class="field-label" for="setup-rule">Rule</label>
+									<button type="button" class="help-btn" id="btn-rule-help" title="Rule Description" aria-label="Rule Description">?</button>
+								</div>
+								<select id="setup-rule" class="select-input">
+									<option value="normal" selected>Normal</option>
+									<option value="handicap-1">Handicap (1)</option>
+									<option value="handicap-2">Handicap (2)</option>
+									<option value="handicap-3">Handicap (3)</option>
+									<option value="handicap-4">Handicap (4)</option>
+									<option value="negative">Variant (Negative)</option>
+									<option value="revolution">Variant (Revolution)</option>
+								</select>
+							</div>
+						</div>
 
-            <div class="rule-viewer-wrapper">
-                <div class="rule-scroll-area">
-                    <div class="rule-description lang-en">
-                        <dl>
-                            <dt>Normal:</dt>
-                            <dd>
-                                Reversi (Othello) standard rules. Black goes first, white goes second, alternately
-                                placing
-                                stones on the board. The player with the most stones at the end wins. If there are no
-                                more valid
-                                moves, the player with the most stones wins.</dd>
+						<div class="setup-col-secondary">
+							<div class="form-field">
+								<label class="field-label" for="setup-alternate">Alternate First Move</label>
+								<div class="toggle-box" id="setup-alternate-box">
+									<span class="field-hint" id="setup-alternate-hint">Swap Black / White each game</span>
+									<label class="switch-control" aria-label="Alternate First Move">
+										<input type="checkbox" id="setup-alternate" checked>
+										<span class="switch-track"></span>
+									</label>
+								</div>
+							</div>
 
-                            <dt>Handicap (1):</dt>
-                            <dd>Add a black stone to the top-left corner and
-                                start the
-                                game.</dd>
+							<div class="form-field">
+								<span class="field-label">Theme</span>
+								<div class="segmented-control" id="setup-theme-group" role="group" aria-label="Theme">
+									<button type="button" class="seg-btn active" data-theme-value="light">Light</button>
+									<button type="button" class="seg-btn" data-theme-value="dark">Dark</button>
+									<button type="button" class="seg-btn" data-theme-value="pop">Pop</button>
+								</div>
+							</div>
 
-                            <dt>Handicap (2):</dt>
-                            <dd>Add black stones to the top-left and
-                                bottom-right
-                                corners and start the game.</dd>
+							<div class="form-field">
+								<div class="slider-header">
+									<span class="field-label">Sound</span>
+									<span class="slider-value" id="setup-volume-label">75%</span>
+								</div>
+								<div class="audio-row">
+									<label class="switch-control" aria-label="Sound Enabled">
+										<input type="checkbox" id="setup-sound-enabled" checked>
+										<span class="switch-track"></span>
+									</label>
+									<input type="range" class="volume-slider" id="setup-sound-volume" min="0" max="100" step="5" value="75" aria-label="Sound Volume">
+								</div>
+							</div>
+						</div>
+					</div>
 
-                            <dt>Handicap (3):</dt>
-                            <dd>Add black stones to the top-left,
-                                bottom-right, and
-                                top-right corners and start the game.</dd>
+					<p class="status-feedback" id="setup-feedback" role="status" aria-live="polite" hidden></p>
 
-                            <dt>Handicap (4):</dt>
-                            <dd>Add black stones to all four corners and start
-                                the game.
-                            </dd>
+					<div class="modal-actions setup-footer">
+						<button type="submit" class="btn-primary-large" id="btn-start-game">Start Game</button>
+						<div class="setup-profile-actions">
+							<span class="setup-profile-label">Profile Data</span>
+							<div class="setup-profile-buttons">
+								<button type="button" class="btn-secondary btn-compact" id="btn-setup-export">Export</button>
+								<button type="button" class="btn-secondary btn-compact" id="btn-setup-import">Import</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
 
-                            <dt>Variant (Negative):</dt>
-                            <dd>
-                                If a stone is placed in a corner, all stones in the opposite corner will be flipped.
-                                This can be
-                                a double-edged sword, as it can be easy to overplay the corner.</dd>
+		<!-- Rule Description モーダル（EN / JP 切替対応） -->
+		<div class="modal-backdrop" id="rule-modal" role="dialog" aria-modal="true" aria-labelledby="rule-modal-title" hidden>
+			<div class="modal-card rule-card">
+				<div class="modal-header">
+					<h2 class="modal-title" id="rule-modal-title">Rule Description</h2>
+					<div class="rule-header-right">
+						<div class="segmented-control compact" id="rule-lang-group" role="group" aria-label="Rule Language">
+							<button type="button" class="seg-btn active" data-lang-value="en">EN</button>
+							<button type="button" class="seg-btn" data-lang-value="jp">JP</button>
+						</div>
+						<button type="button" class="modal-close-btn" data-close-modal="rule-modal" aria-label="Close">&times;</button>
+					</div>
+				</div>
 
-                            <dt>Variant (Revolution):</dt>
-                            <dd>
-                                If a stone is placed in a corner, all stones in the other corner will be flipped. This
-                                can be
-                                a double-edged sword, as it can be easy to overplay the corner.</dd>
-                        </dl>
-                        <p class="note">※Handicap games always start with white as the first
-                            player.</p>
-                    </div>
+				<div class="rule-scroll-body">
+					<div class="rule-content" id="rule-content-en">
+						<dl class="rule-list">
+							<dt>Normal</dt>
+							<dd>Standard Reversi (Othello) rules. Black goes first and White goes second, taking turns to trap and flip opponent stones. The player with more stones at the end wins. Elo Rating and statistics are tracked for Human vs AI games under this rule (separately per board size).</dd>
 
-                    <div class="rule-description lang-jp" style="display: none;">
-                        <dl>
-                            <dt>Normal:</dt>
-                            <dd>
-                                <span style="font-weight: bold;">標準ルール</span><br>
-                                黒が先手、白が後手で交互に石を置いていき、最後に数が多いほうが勝ちになります。相手の石を挟める場所が1つもない場合はパスになります。
-                            </dd>
-                            <dt>Handicap (1):</dt>
-                            <dd>
-                                <span style="font-weight: bold;">ハンデ戦（1子局）</span><br>
-                                左上の隅に黒石を追加して対局を開始します。
-                            </dd>
+							<dt>Handicap (1)</dt>
+							<dd>Starts with an extra Black stone in the top-left corner.</dd>
 
-                            <dt>Handicap (2):</dt>
-                            <dd>
-                                <span style="font-weight: bold;">ハンデ戦（2子局）</span><br>
-                                左上と右下の隅に黒石を追加して対局を開始します。
-                            </dd>
+							<dt>Handicap (2)</dt>
+							<dd>Starts with extra Black stones in the top-left and bottom-right corners.</dd>
 
-                            <dt>Handicap (3):</dt>
-                            <dd>
-                                <span style="font-weight: bold;">ハンデ戦（3子局）</span><br>
-                                左上と右下、右上の隅に黒石を追加して対局を開始します。
-                            </dd>
+							<dt>Handicap (3)</dt>
+							<dd>Starts with extra Black stones in the top-left, bottom-right, and top-right corners.</dd>
 
-                            <dt>Handicap (4):</dt>
-                            <dd>
-                                <span style="font-weight: bold;">ハンデ戦（4子局）</span><br>
-                                四隅全てに黒石を追加して対局を開始します。
-                            </dd>
+							<dt>Handicap (4)</dt>
+							<dd>Starts with extra Black stones in all four corners.</dd>
 
-                            <dt>Variant (Negative):</dt>
-                            <dd>
-                                <span style="font-weight: bold;">変則ルール（最弱）</span><br>
-                                通常とは逆に、終局時に「石が少ない方」が勝ちとなります。初期配置はノーマルと同じです。自分の石をいかに消すか、相手に取らせるかが重要です。
-                            </dd>
+							<dt>Variant (Negative)</dt>
+							<dd>Opposite of standard rules: the player with the fewest stones at the end wins. Initial stone placement is the same as Normal. Force your opponent to take stones while keeping yours minimal.</dd>
 
-                            <dt>Variant (Revolution):</dt>
-                            <dd><span style="font-weight: bold;">変則ルール（革命）</span><br>
-                                隅（角）に石を置くと、他の隅にある石がすべて裏返るルールです。安易に隅を狙うと痛い目に遭うかもしれません。
-                            </dd>
-                        </dl>
-                        <p class="note">※ハンデ戦では常に白が先手になります。</p>
-                    </div>
-                </div>
-                <div class="rule-fade-overlay"></div>
-            </div>
+							<dt>Variant (Revolution)</dt>
+							<dd>Whenever a stone is placed in any corner, all existing stones in the other corners flip colors immediately. Taking a corner can be a double-edged sword.</dd>
+						</dl>
+						<p class="rule-note">* In Handicap games, White always moves first and Alternate First Move is disabled.</p>
+					</div>
 
-            <div class="form-actions">
-                <button type="button" class="btn btn-primary" id="rule-modal-close">Close</button>
-            </div>
-        </div>
-    </div>
-    </div>
+					<div class="rule-content" id="rule-content-jp" hidden>
+						<dl class="rule-list">
+							<dt>Normal（標準ルール）</dt>
+							<dd>黒が先手、白が後手で交互に石を置き、相手の石を挟んで裏返します。終局時に石の数が多い方が勝ちとなります。Human vs AI の戦績および Elo レーティングは、この標準ルールのみ盤面サイズ別に記録されます。</dd>
 
-    <!-- JavaScriptファイル（依存順序に従って読み込み） -->
-    <script src="js/model/Board.js"></script>
-    <script src="js/model/Player.js"></script>
-    <script src="js/model/PlayerHuman.js"></script>
-    <script src="js/model/PlayerAI.js"></script>
-    <script src="js/ui/BoardView.js"></script>
-    <script src="js/ui/SoundManager.js"></script>
-    <script src="js/ui/GameController.js"></script>
-    <script src="js/main.js"></script>
+							<dt>Handicap (1)（ハンデ戦・1子局）</dt>
+							<dd>左上の隅に黒石を1つ追加して対局を開始します。</dd>
+
+							<dt>Handicap (2)（ハンデ戦・2子局）</dt>
+							<dd>左上と右下の隅に黒石を追加して対局を開始します。</dd>
+
+							<dt>Handicap (3)（ハンデ戦・3子局）</dt>
+							<dd>左上・右下・右上の隅に黒石を追加して対局を開始します。</dd>
+
+							<dt>Handicap (4)（ハンデ戦・4子局）</dt>
+							<dd>四隅すべてに黒石を追加して対局を開始します。</dd>
+
+							<dt>Variant (Negative)（変則・最弱ルール）</dt>
+							<dd>通常とは逆に、終局時に「石が少ない方」が勝ちとなります。初期配置は標準ルールと同じです。いかに自分の石を減らし相手に取らせるかが鍵になります。</dd>
+
+							<dt>Variant (Revolution)（変則・革命ルール）</dt>
+							<dd>隅（角）に石を置くと、他の隅にある石（自石・相手石問わず）がすべて裏返ります。安易に隅を取ると形勢が一変するスリリングなルールです。</dd>
+						</dl>
+						<p class="rule-note">※ハンデ戦では常に白が先手となり、先攻後攻の自動交代は無効になります。</p>
+					</div>
+				</div>
+
+				<div class="modal-footer-end">
+					<button type="button" class="btn-primary" data-close-modal="rule-modal">Close</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Theme & Audio モーダル（プレイ中いつでも即時切替・盤面貫通防止） -->
+		<div class="modal-backdrop" id="quick-settings-modal" role="dialog" aria-modal="true" aria-labelledby="quick-settings-title" hidden>
+			<div class="modal-card quick-settings-card">
+				<div class="modal-header">
+					<h2 class="modal-title" id="quick-settings-title">Theme &amp; Audio</h2>
+					<button type="button" class="modal-close-btn" data-close-modal="quick-settings-modal" aria-label="Close">&times;</button>
+				</div>
+
+				<div class="quick-settings-body">
+					<div class="form-field">
+						<span class="field-label">Theme</span>
+						<div class="segmented-control" id="quick-theme-group" role="group" aria-label="Theme">
+							<button type="button" class="seg-btn active" data-theme-value="light">Light</button>
+							<button type="button" class="seg-btn" data-theme-value="dark">Dark</button>
+							<button type="button" class="seg-btn" data-theme-value="pop">Pop</button>
+						</div>
+					</div>
+
+					<div class="form-field">
+						<div class="slider-header">
+							<span class="field-label">Sound</span>
+							<span class="slider-value" id="quick-volume-label">75%</span>
+						</div>
+						<div class="audio-row">
+							<label class="switch-control" aria-label="Sound Enabled">
+								<input type="checkbox" id="quick-sound-enabled" checked>
+								<span class="switch-track"></span>
+							</label>
+							<input type="range" class="volume-slider" id="quick-sound-volume" min="0" max="100" step="5" value="75" aria-label="Sound Volume">
+						</div>
+					</div>
+				</div>
+
+				<div class="modal-footer-end">
+					<button type="button" class="btn-primary" data-close-modal="quick-settings-modal">Done</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Stats 盤面サイズ別戦績統計・Eloレーティングモーダル -->
+		<div class="modal-backdrop" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="stats-title" hidden>
+			<div class="modal-card stats-card">
+				<div class="modal-header">
+					<h2 class="modal-title" id="stats-title">Statistics</h2>
+					<button type="button" class="modal-close-btn" data-close-modal="stats-modal" aria-label="Close">&times;</button>
+				</div>
+
+				<div class="stats-tabs-bar">
+					<div class="segmented-control" id="stats-size-tabs" role="tablist" aria-label="Board Size Statistics">
+						<button type="button" class="seg-btn active" role="tab" data-stats-size="8" aria-selected="true">8 &times; 8</button>
+						<button type="button" class="seg-btn" role="tab" data-stats-size="6" aria-selected="false">6 &times; 6</button>
+						<button type="button" class="seg-btn" role="tab" data-stats-size="4" aria-selected="false">4 &times; 4</button>
+					</div>
+					<span class="stats-scope-note">Human vs AI &middot; Normal Rule</span>
+				</div>
+
+				<div class="stats-scroll-body">
+					<section class="stats-section">
+						<h3 class="stats-heading">Player Rating</h3>
+						<div class="rating-hero">
+							<div class="rating-main">
+								<span class="rating-label">Current Rating</span>
+								<span class="rating-value" id="stat-rating">1000</span>
+							</div>
+							<div class="rating-sub">
+								<div class="rating-sub-item">
+									<span class="rating-sub-label">Peak</span>
+									<span class="rating-sub-value" id="stat-peak-rating">1000</span>
+								</div>
+								<div class="rating-sub-item">
+									<span class="rating-sub-label">Auto AI</span>
+									<span class="rating-sub-value" id="stat-auto-level">Lv.2</span>
+								</div>
+							</div>
+						</div>
+						<div class="rating-chart-box" id="stat-rating-chart" aria-label="Rating History Chart"></div>
+					</section>
+
+					<section class="stats-section">
+						<h3 class="stats-heading">Summary</h3>
+						<div class="stats-summary-grid">
+							<div class="stat-tile">
+								<span class="stat-tile-label">Win Rate</span>
+								<span class="stat-tile-value" id="stat-win-rate">0.0%</span>
+							</div>
+							<div class="stat-tile">
+								<span class="stat-tile-label">W / L / D</span>
+								<span class="stat-tile-value" id="stat-wld">0 / 0 / 0</span>
+							</div>
+							<div class="stat-tile">
+								<span class="stat-tile-label">Streak</span>
+								<span class="stat-tile-value" id="stat-streak">0</span>
+							</div>
+							<div class="stat-tile">
+								<span class="stat-tile-label">Best Streak</span>
+								<span class="stat-tile-value" id="stat-best-streak">0</span>
+							</div>
+						</div>
+					</section>
+
+					<section class="stats-section">
+						<h3 class="stats-heading">By AI Level</h3>
+						<div class="stat-level-grid" id="stat-level-grid"></div>
+					</section>
+				</div>
+
+				<p class="status-feedback" id="stats-feedback" role="status" aria-live="polite" hidden></p>
+
+				<div class="stats-footer">
+					<div class="stats-io-group">
+						<button type="button" class="btn-secondary btn-compact" id="btn-export-stats">Export JSON</button>
+						<button type="button" class="btn-secondary btn-compact" id="btn-import-stats">Import JSON</button>
+					</div>
+					<div class="stats-reset-group">
+						<button type="button" class="btn-danger btn-compact" id="btn-reset-size-stats">Reset 8&times;8</button>
+						<button type="button" class="btn-danger btn-compact" id="btn-reset-all-stats">Reset All</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- JSON インポート用非表示ファイル入力 -->
+		<input type="file" id="stats-import-input" accept="application/json,.json" hidden>
+
+		<!-- 確認ダイアログ -->
+		<div class="modal-backdrop modal-top" id="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-message" hidden>
+			<div class="modal-card confirm-card">
+				<p class="confirm-message" id="confirm-message">Current game is in progress. Continue?</p>
+				<div class="confirm-actions">
+					<button type="button" class="btn-secondary" id="confirm-cancel">Cancel</button>
+					<button type="button" class="btn-primary" id="confirm-ok">OK</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- About モーダル -->
+		<div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+			<div class="modal-card about-card">
+				<div class="modal-header">
+					<h2 class="modal-title" id="about-title">Ultima Reversi</h2>
+					<button type="button" class="modal-close-btn" data-close-modal="about-modal" aria-label="Close">&times;</button>
+				</div>
+				<div class="about-body">
+					<p class="about-version" id="about-version">Version 1.0.0</p>
+					<p class="about-desc">3D Reversi (Othello) with 10-level Alpha-Beta AI, Handicap &amp; Variant rules, and board-size Elo ratings. Works 100% offline.</p>
+					<p class="about-copyright" id="about-copyright">&copy; 2011-2026 Ultima Architect Inc.</p>
+					<p class="about-license">Released under the MIT License.</p>
+				</div>
+				<div class="modal-footer-end">
+					<button type="button" class="btn-primary" data-close-modal="about-modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
 </body>
-
 </html>

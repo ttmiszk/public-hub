@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+	<defs>
+		<linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#2e7234"/>
+			<stop offset="100%" stop-color="#194c1e"/>
+		</linearGradient>
+		<radialGradient id="feltGrad" cx="50%" cy="50%" r="68%">
+			<stop offset="0%" stop-color="#3c9644"/>
+			<stop offset="100%" stop-color="#2b7633"/>
+		</radialGradient>
+		<linearGradient id="blackOuter" x1="15%" y1="15%" x2="85%" y2="85%">
+			<stop offset="0%" stop-color="#606874"/>
+			<stop offset="100%" stop-color="#181b21"/>
+		</linearGradient>
+		<linearGradient id="blackInner" x1="15%" y1="15%" x2="85%" y2="85%">
+			<stop offset="0%" stop-color="#16191f"/>
+			<stop offset="100%" stop-color="#4a525e"/>
+		</linearGradient>
+		<linearGradient id="whiteOuter" x1="15%" y1="15%" x2="85%" y2="85%">
+			<stop offset="0%" stop-color="#ffffff"/>
+			<stop offset="100%" stop-color="#bac1ca"/>
+		</linearGradient>
+		<linearGradient id="whiteInner" x1="15%" y1="15%" x2="85%" y2="85%">
+			<stop offset="0%" stop-color="#b2bac4"/>
+			<stop offset="100%" stop-color="#fcfdff"/>
+		</linearGradient>
+		<filter id="stoneShadow" x="-20%" y="-20%" width="150%" height="150%">
+			<feDropShadow dx="6" dy="8" stdDeviation="6" flood-color="#0a220e" flood-opacity="0.42"/>
+		</filter>
+	</defs>
+
+	<!-- Light テーマ スリム角丸深緑外枠 -->
+	<rect x="12" y="12" width="488" height="488" rx="92" fill="url(#frameGrad)"/>
+	<!-- 2x2 クラシック深緑フェルト盤面 -->
+	<rect x="40" y="40" width="432" height="432" rx="64" fill="url(#feltGrad)"/>
+
+	<!-- 2x2 十字グリッド線＆中央星 -->
+	<line x1="256" y1="40" x2="256" y2="472" stroke="#18481e" stroke-width="7.5" stroke-opacity="0.82"/>
+	<line x1="40" y1="256" x2="472" y2="256" stroke="#18481e" stroke-width="7.5" stroke-opacity="0.82"/>
+	<circle cx="256" cy="256" r="10.5" fill="#16421c"/>
+
+	<!-- 初期配置 4 石（左上:白, 右上:黒, 左下:黒, 右下:白） -->
+	<g filter="url(#stoneShadow)">
+		<!-- 左上: 白石 -->
+		<circle cx="148" cy="148" r="83" fill="url(#whiteOuter)"/>
+		<circle cx="148" cy="148" r="58" fill="url(#whiteInner)"/>
+
+		<!-- 右上: 黒石 -->
+		<circle cx="364" cy="148" r="83" fill="url(#blackOuter)"/>
+		<circle cx="364" cy="148" r="58" fill="url(#blackInner)"/>
+
+		<!-- 左下: 黒石 -->
+		<circle cx="148" cy="364" r="83" fill="url(#blackOuter)"/>
+		<circle cx="148" cy="364" r="58" fill="url(#blackInner)"/>
+
+		<!-- 右下: 白石 -->
+		<circle cx="364" cy="364" r="83" fill="url(#whiteOuter)"/>
+		<circle cx="364" cy="364" r="58" fill="url(#whiteInner)"/>
+	</g>
+</svg>
