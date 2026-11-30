@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+	<defs>
+		<linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#1e3a8a"/>
+			<stop offset="55%" stop-color="#2563eb"/>
+			<stop offset="100%" stop-color="#172554"/>
+		</linearGradient>
+		<linearGradient id="boardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#3b82f6"/>
+			<stop offset="100%" stop-color="#1d4ed8"/>
+		</linearGradient>
+		<radialGradient id="redDisc" cx="35%" cy="30%" r="68%">
+			<stop offset="0%" stop-color="#ff9999"/>
+			<stop offset="45%" stop-color="#ef4444"/>
+			<stop offset="100%" stop-color="#991b1b"/>
+		</radialGradient>
+		<radialGradient id="yellowDisc" cx="35%" cy="30%" r="68%">
+			<stop offset="0%" stop-color="#fef08a"/>
+			<stop offset="48%" stop-color="#facc15"/>
+			<stop offset="100%" stop-color="#b45309"/>
+		</radialGradient>
+		<radialGradient id="emptyHole" cx="50%" cy="62%" r="60%">
+			<stop offset="0%" stop-color="#0f172a" stop-opacity="0.82"/>
+			<stop offset="100%" stop-color="#1e293b" stop-opacity="0.96"/>
+		</radialGradient>
+		<filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+			<feGaussianBlur stdDeviation="8" result="blur"/>
+			<feMerge>
+				<feMergeNode in="blur"/>
+				<feMergeNode in="SourceGraphic"/>
+			</feMerge>
+		</filter>
+	</defs>
+
+	<!-- 角丸アプリベース -->
+	<rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)"/>
+	<rect x="24" y="24" width="464" height="464" rx="100" fill="none" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="4"/>
+
+	<!-- 3D 盤面フレーム本体 -->
+	<rect x="78" y="88" width="356" height="332" rx="34" fill="#0f172a" fill-opacity="0.34" transform="translate(0, 12)"/>
+	<rect x="78" y="88" width="356" height="332" rx="34" fill="url(#boardGrad)" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="5"/>
+
+	<!-- 台座フット -->
+	<rect x="64" y="394" width="44" height="42" rx="14" fill="#1e40af"/>
+	<rect x="404" y="394" width="44" height="42" rx="14" fill="#1e40af"/>
+
+	<!-- 勝利斜め4連の輝きライン -->
+	<line x1="136" y1="364" x2="376" y2="142" stroke="#fecaca" stroke-width="18" stroke-linecap="round" stroke-opacity="0.45" filter="url(#softGlow)"/>
+
+	<!-- 4x4 盤面セル（行0..3, 列0..3） -->
+	<!-- Row 0 (y=142) -->
+	<circle cx="136" cy="142" r="29" fill="url(#emptyHole)"/>
+	<circle cx="216" cy="142" r="29" fill="url(#emptyHole)"/>
+	<circle cx="296" cy="142" r="29" fill="url(#emptyHole)"/>
+	<circle cx="376" cy="142" r="29" fill="url(#redDisc)" stroke="#fecaca" stroke-width="4"/>
+
+	<!-- Row 1 (y=216) -->
+	<circle cx="136" cy="216" r="29" fill="url(#emptyHole)"/>
+	<circle cx="216" cy="216" r="29" fill="url(#emptyHole)"/>
+	<circle cx="296" cy="216" r="29" fill="url(#redDisc)" stroke="#fecaca" stroke-width="4"/>
+	<circle cx="376" cy="216" r="29" fill="url(#yellowDisc)"/>
+
+	<!-- Row 2 (y=290) -->
+	<circle cx="136" cy="290" r="29" fill="url(#emptyHole)"/>
+	<circle cx="216" cy="290" r="29" fill="url(#redDisc)" stroke="#fecaca" stroke-width="4"/>
+	<circle cx="296" cy="290" r="29" fill="url(#yellowDisc)"/>
+	<circle cx="376" cy="290" r="29" fill="url(#yellowDisc)"/>
+
+	<!-- Row 3 (y=364) -->
+	<circle cx="136" cy="364" r="29" fill="url(#redDisc)" stroke="#fecaca" stroke-width="4"/>
+	<circle cx="216" cy="364" r="29" fill="url(#yellowDisc)"/>
+	<circle cx="296" cy="364" r="29" fill="url(#redDisc)"/>
+	<circle cx="376" cy="364" r="29" fill="url(#yellowDisc)"/>
+</svg>
