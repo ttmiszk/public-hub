@@ -5,7 +5,7 @@
  * 完全オフライン起動・高速ロードを提供する（file:// 直接起動時は登録スキップされる）。
  * CACHE_NAME のバージョン部分は scripts/build.mjs により package.json と自動同期される。
  */
-const CACHE_NAME = 'ultima-shooter-v1.0.0';
+const CACHE_NAME = 'ultima-shooter-v1.0.1';
 
 const PRECACHE_ASSETS = [
 	'./',
