@@ -1,1112 +1,1356 @@
 /**
- * Ultima 4 in a Row - スタイルシート
- * 
- * CSS変数で配色・サイズを一元管理し、テーマ切り替えを容易にする設計
- * 構成:
- * 1. 変数定義（共通、テーマ別）
- * 2. ベーススタイル
- * 3. レイアウト & ヘッダー
- * 4. ゲーム情報パネル
- * 5. 盤面 & セル
- * 6. チップ & アニメーション
- * 7. オーバーレイ & 演出
- * 8. 操作パネル & ボタン
- * 9. モーダル & フォーム
- * 10. レスポンシブ調整
+ * Ultima 4 in a Row v1.0.0 - 動的シームレスレスポンシブ＆グラスモーフィズムUIスタイル
+ *
+ * 段階的ブレークポイントに依存せず、100dvh・env(safe-area-inset-*)・clamp()・vmin/vw/dvh
+ * により 4K PC から低解像度スマホ縦横まで途切れや重なりなくシームレスに適応する。
  */
 
 :root {
-    /* ==========================================================================
-       1. 変数定義
-       ========================================================================== */
+	--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-    /* --- 共通変数（テキスト） --- */
-    --app-title-text: "Ultima 4 in a Row";
-    --version-text: "Version 0.1.0";
-    --copyright-text: "© 2011-2026 Ultima Architect Inc.";
-
-    /* --- Light Theme (Default - Beige/Warm) --- */
-    /* ベースカラー: 暖かいベージュ */
-    --primary-bg: #e6dec5;
-    /* テキスト: ダークブラウン/ウォームグレー */
-    --primary-text: #4a4036;
-
-    /* アクセントカラー (青系でコントラスト確保) */
-    --accent-color: #3498db;
-    --accent-hover: #2980b9;
-    --action-color: var(--accent-color);
-    /* 主なアクションボタン */
-
-    /* コンテナ背景 */
-    --panel-bg: var(--primary-bg);
-    /* パネル背景（ベースと同じ） */
-    --inset-bg: #d8d0ba;
-    /* インセット（入力欄など）用の少し暗いベージュ */
-
-    /* 盤面カラー */
-    --board-bg: #e0d5bc;
-    /* 明るいベージュ（盤面表面） */
-    --board-grid: #cbbfa3;
-    /* グリッド線（旧盤面背景色） */
-
-    /* プレイヤーカラー */
-    --p1-color: #e74c3c;
-    /* Player 1: 赤 */
-    --p1-shadow: #c0392b;
-    --p2-color: #f1c40f;
-    /* Player 2: 黄 */
-    --p2-shadow: #f39c12;
-
-    /* ガラス効果（モーダル等） */
-    --glass-bg: rgba(255, 255, 255, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.4);
-
-    /* ニューモーフィズム用シャドウ（ベージュ用） */
-    --neu-shadow-light: #fbf5e6;
-    --neu-shadow-dark: #b8b09b;
-
-    /* カスタムセレクトボックスの矢印アイコン (茶色 #4a4036) */
-    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%234a4036' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+	/* Light Theme（クラフトウッド） */
+	--bg-base: #e8e0cc;
+	--bg-gradient: radial-gradient(circle at 50% 35%, #f7f2e6 0%, #dcd1b7 100%);
+	--text-primary: #3b3027;
+	--text-secondary: #6d5d4e;
+	--surface-glass: rgba(255, 251, 243, 0.78);
+	--surface-strong: rgba(255, 252, 246, 0.92);
+	--surface-inset: rgba(120, 96, 70, 0.1);
+	--surface-border: rgba(95, 76, 58, 0.2);
+	--shadow-card: 0 10px 30px rgba(68, 48, 28, 0.16);
+	--accent-color: #2f7db8;
+	--accent-hover: #24689c;
+	--positive-color: #1f8a4c;
+	--danger-color: #c93b3b;
+	--p1-color: #d9483b;
+	--p1-glow: rgba(217, 72, 59, 0.35);
+	--p2-color: #e8b824;
+	--p2-glow: rgba(232, 184, 36, 0.38);
+	--backdrop-dim: rgba(48, 36, 24, 0.34);
 }
 
-/* --- Dark Theme (Metallic/Cool) --- */
 [data-theme="dark"] {
-    /* ベースカラー: クールグレー */
-    --primary-bg: #4b5563;
-    --primary-text: #f3f4f6;
-
-    /* アクセントカラー: スカイブルー */
-    --accent-color: #38bdf8;
-    --accent-hover: #0ea5e9;
-
-    /* 盤面カラー */
-    --board-bg: #4b5563;
-    /* ベースと同じ */
-    --board-grid: #1f2937;
-    /* ダークグレー */
-
-    /* プレイヤーカラー（彩度調整） */
-    --p1-color: #f87171;
-    /* ソフトな赤 */
-    --p1-shadow: #dc2626;
-    --p2-color: #facc15;
-    /* ソフトな黄 */
-    --p2-shadow: #ca8a04;
-
-    /* ガラス効果 */
-    --glass-bg: rgba(31, 41, 55, 0.9);
-    --glass-border: rgba(255, 255, 255, 0.1);
-
-    /* ニューモーフィズム用シャドウ（ダーク用） */
-    --neu-shadow-light: #5d6a7b;
-    --neu-shadow-dark: #39404b;
-
-    /* コンテナ */
-    --inset-bg: #414b57;
-    /* パネルより少し暗め */
-    --panel-bg: var(--primary-bg);
-    /* フラットな見た目を維持 */
-
-    /* カスタムセレクトボックスの矢印アイコン (白 #f3f4f6) */
-    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23f3f4f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+	/* Dark Theme（アルマイトメタル） */
+	--bg-base: #161d27;
+	--bg-gradient: radial-gradient(circle at 50% 35%, #2a3647 0%, #111720 100%);
+	--text-primary: #f1f5f9;
+	--text-secondary: #94a3b8;
+	--surface-glass: rgba(24, 33, 46, 0.78);
+	--surface-strong: rgba(22, 30, 43, 0.94);
+	--surface-inset: rgba(255, 255, 255, 0.08);
+	--surface-border: rgba(255, 255, 255, 0.14);
+	--shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
+	--accent-color: #38bdf8;
+	--accent-hover: #0ea5e9;
+	--positive-color: #4ade80;
+	--danger-color: #f87171;
+	--p1-color: #f05a5a;
+	--p1-glow: rgba(240, 90, 90, 0.42);
+	--p2-color: #f5c542;
+	--p2-glow: rgba(245, 197, 66, 0.42);
+	--backdrop-dim: rgba(6, 10, 18, 0.52);
 }
 
-/* ダークテーマ固有設定: アクティブプレイヤーの背景強調 */
-[data-theme="dark"] .player-info.active {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
-}
-
-/* --- Pop Theme (Vibrant) --- */
 [data-theme="pop"] {
-    /* ベースカラー: ペールブルー */
-    --primary-bg: #dbeafe;
-    --primary-text: #1e3a8a;
-    /* ダークブルー */
-
-    /* アクセントカラー: ピンク */
-    --accent-color: #ec4899;
-    --accent-hover: #db2777;
-
-    /* コンテナ */
-    --panel-bg: #dbeafe;
-    --inset-bg: #bfdbfe;
-    /* インセット用ブルー */
-
-    /* 盤面カラー */
-    --board-bg: #3b82f6;
-    /* 鮮やかなブルー */
-    --board-grid: #1e40af;
-    /* 濃いブルー */
-
-    /* プレイヤーカラー */
-    --p1-color: #f472b6;
-    /* ローズ */
-    --p1-shadow: #db2777;
-    --p2-color: #fcd34d;
-    /* イエロー */
-    --p2-shadow: #d97706;
-
-    /* ガラス効果 */
-    --glass-bg: rgba(255, 255, 255, 0.8);
-    --glass-border: rgba(255, 255, 255, 0.6);
-
-    /* ニューモーフィズム用シャドウ（ポップ用） */
-    --neu-shadow-light: #eff6ff;
-    --neu-shadow-dark: #60a5fa;
-
-    /* カスタムセレクトボックスの矢印アイコン (ダークブルー #1e3a8a) */
-    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231e3a8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+	/* Pop Theme（クリアアクリル） */
+	--bg-base: #dbeafe;
+	--bg-gradient: radial-gradient(circle at 50% 35%, #f0f7ff 0%, #bdd7fb 100%);
+	--text-primary: #1e3a8a;
+	--text-secondary: #3b5ba9;
+	--surface-glass: rgba(255, 255, 255, 0.8);
+	--surface-strong: rgba(255, 255, 255, 0.94);
+	--surface-inset: rgba(59, 130, 246, 0.11);
+	--surface-border: rgba(59, 130, 246, 0.25);
+	--shadow-card: 0 12px 32px rgba(37, 99, 235, 0.18);
+	--accent-color: #ec4899;
+	--accent-hover: #db2777;
+	--positive-color: #059669;
+	--danger-color: #e11d48;
+	--p1-color: #f45b9b;
+	--p1-glow: rgba(244, 91, 155, 0.42);
+	--p2-color: #ffd23f;
+	--p2-glow: rgba(255, 210, 63, 0.46);
+	--backdrop-dim: rgba(30, 58, 138, 0.28);
 }
 
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
 
-/* ==========================================================================
-   2. ベーススタイル
-   ========================================================================== */
+html,
 body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Outfit', sans-serif;
-    background-color: var(--primary-bg);
-    color: var(--primary-text);
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	font-family: var(--font-sans);
+	color: var(--text-primary);
+	background: var(--bg-base);
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+	display: none !important;
 }
 
 /* ==========================================================================
-   3. レイアウト & ヘッダー
-   ========================================================================== */
-.app-container {
-    width: 100%;
-    max-width: 600px;
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    box-sizing: border-box;
+ * ルート＆3Dステージ
+ * ========================================================================== */
+.app-root {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100vh;
+	height: 100svh;
+	height: 100dvh;
+	background: var(--bg-gradient);
+	overflow: hidden;
 }
 
-/* ヘッダー */
-.app-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 16px;
+.stage-container {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
 }
 
-.header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    position: relative;
-    margin-bottom: 10px;
+.stage-container canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
-
-/* アプリタイトル */
-.app-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin: 0;
-    text-align: center;
-    flex-grow: 1;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-/* タイトルテキスト注入（変数から） */
-.app-title::after {
-    content: var(--app-title-text);
-}
-
-/* 情報ボタン (i) */
-.info-button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--primary-text);
-    padding: 5px;
-    border-radius: 50%;
-    transition: background 0.2s;
-}
-
-.info-button:hover {
-    background: rgba(0, 0, 0, 0.05);
-}
-
 
 /* ==========================================================================
-   4. ゲーム情報パネル
-   ========================================================================== */
-.info-panel {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 20px;
-    padding: 10px;
-    background: var(--primary-bg);
-    border-radius: 15px;
-    /* 凹凸のあるニューモーフィズムシェード */
-    box-shadow: 6px 6px 12px var(--neu-shadow-dark), -6px -6px 12px var(--neu-shadow-light);
+ * HUD レイヤー（上部＆下部スリムバー）
+ * ========================================================================== */
+.hud-layer {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	pointer-events: none;
+	padding-top: max(env(safe-area-inset-top), clamp(6px, 1.3dvh, 18px));
+	padding-right: max(env(safe-area-inset-right), clamp(8px, 1.8vw, 24px));
+	padding-bottom: max(env(safe-area-inset-bottom), clamp(8px, 1.4dvh, 20px));
+	padding-left: max(env(safe-area-inset-left), clamp(8px, 1.8vw, 24px));
+	z-index: 10;
 }
 
-/* プレイヤー情報カード */
-.player-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 15px;
-    border-radius: 10px;
-    transition: all 0.3s;
-    border: 2px solid transparent;
-    flex: 1;
-    justify-content: center;
-    min-width: 0;
+.hud-top {
+	width: min(100%, 1080px);
+	display: grid;
+	grid-template-columns: 1fr minmax(280px, 500px) 1fr;
+	align-items: center;
+	gap: clamp(6px, 1.2vmin, 12px);
+	pointer-events: none;
 }
 
-/* アクティブプレイヤーの強調スタイル */
-.player-info.active {
-    background: rgba(255, 255, 255, 0.4);
-    /* 凹み効果（インセットシャドウ） */
-    box-shadow: inset 3px 3px 6px var(--neu-shadow-dark), inset -3px -3px 6px var(--neu-shadow-light);
-    border-color: rgba(255, 255, 255, 0.5);
+.players-strip {
+	grid-column: 2;
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(6px, 1.2vmin, 12px);
+	pointer-events: auto;
 }
 
-/* アクティブプレイヤーの枠線色（全テーマ共通で穏やかな赤に統一） */
-.player-1.active,
-.player-2.active {
-    border-color: #e74c3c !important;
+.player-card {
+	display: flex;
+	align-items: center;
+	gap: clamp(6px, 1.1vmin, 11px);
+	padding: clamp(6px, 1dvh, 10px) clamp(8px, 1.4vw, 14px);
+	background: var(--surface-glass);
+	border: 1.5px solid var(--surface-border);
+	border-radius: clamp(12px, 1.8vmin, 18px);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+	opacity: 0.82;
+	min-width: 0;
 }
 
-/* プレイヤーチップアイコン表示エリア */
-.ui-chip-wrapper {
-    position: relative;
-    display: inline-block;
-    vertical-align: middle;
+.player-card.active {
+	opacity: 1;
+	transform: translateY(-1px);
 }
 
-.player-chip-display {
-    width: 42px;
-    height: 42px;
+.player-card.p1.active {
+	border-color: var(--p1-color);
+	box-shadow: 0 0 0 2px var(--p1-glow), 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
-/* プレイヤー詳細（名前・バー） */
-.player-details {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    flex: 1;
+.player-card.p2.active {
+	border-color: var(--p2-color);
+	box-shadow: 0 0 0 2px var(--p2-glow), 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.chip-badge {
+	flex: 0 0 auto;
+	width: clamp(18px, 2.8vmin, 26px);
+	height: clamp(18px, 2.8vmin, 26px);
+	border-radius: 50%;
+	box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.28), 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.chip-badge.small {
+	width: clamp(14px, 2vmin, 18px);
+	height: clamp(14px, 2vmin, 18px);
+}
+
+.chip-badge.p1 {
+	background: radial-gradient(circle at 35% 30%, #ff857a 0%, var(--p1-color) 65%);
+}
+
+.chip-badge.p2 {
+	background: radial-gradient(circle at 35% 30%, #fff099 0%, var(--p2-color) 68%);
+}
+
+.player-meta {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.player-name-row {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
 }
 
 .player-name {
-    font-weight: 600;
-    font-size: 0.9rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+	font-size: clamp(0.76rem, 1.75vmin, 0.98rem);
+	font-weight: 700;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
-/* 思考中プログレスバーコンテナ */
-.progress-bar-container {
-    height: 4px;
-    width: 100%;
-    background: #ccc;
-    border-radius: 2px;
-    margin-top: 4px;
-    overflow: hidden;
+.turn-dot {
+	flex: 0 0 auto;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent-color);
+	opacity: 0;
+	transform: scale(0.5);
+	transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    transition: width 0.2s;
+.player-card.active .turn-dot {
+	opacity: 1;
+	transform: scale(1);
+	animation: pulse-dot 1.4s ease-in-out infinite;
 }
 
-.player-1 .progress-bar {
-    background: var(--p1-color);
+.player-card.p1.active .turn-dot {
+	background: var(--p1-color);
 }
 
-.player-2 .progress-bar {
-    background: var(--p2-color);
+.player-card.p2.active .turn-dot {
+	background: var(--p2-color);
 }
 
-/* スコア表示 */
-.score-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.05);
-    padding: 2px 8px;
-    border-radius: 6px;
+@keyframes pulse-dot {
+	0%, 100% {
+		opacity: 0.55;
+		transform: scale(0.9);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.2);
+	}
 }
 
-.score-label {
-    font-size: 0.6rem;
-    opacity: 0.7;
+.ai-progress-track {
+	width: 100%;
+	height: 4px;
+	border-radius: 999px;
+	background: var(--surface-inset);
+	overflow: hidden;
+	opacity: 0;
+	transition: opacity 0.15s ease;
 }
 
-.score-count {
-    font-size: 1.2rem;
-    font-weight: bold;
+.ai-progress-track.visible {
+	opacity: 1;
 }
 
+.ai-progress-fill {
+	width: 0%;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--accent-color);
+	transition: width 0.12s linear;
+}
+
+.player-wins {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	line-height: 1.05;
+}
+
+.wins-label {
+	font-size: clamp(0.54rem, 1.05vmin, 0.66rem);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: var(--text-secondary);
+}
+
+.wins-value {
+	font-size: clamp(0.88rem, 2vmin, 1.15rem);
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+}
+
+.hud-tools {
+	grid-column: 3;
+	justify-self: end;
+	display: flex;
+	align-items: center;
+	gap: clamp(5px, 0.9vmin, 8px);
+	pointer-events: auto;
+}
+
+/* 狭幅（スマホ縦など）ではプレイヤー情報欄を上段全幅中央、ツール群を2段目右寄せへ自然に切替 */
+@media (max-width: 719px) {
+	.hud-top {
+		grid-template-columns: 1fr;
+		gap: clamp(5px, 0.9dvh, 8px);
+	}
+
+	.players-strip {
+		grid-column: 1;
+	}
+
+	.hud-tools {
+		grid-column: 1;
+		justify-self: end;
+	}
+}
+
+.icon-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: clamp(34px, 4.8vmin, 42px);
+	height: clamp(34px, 4.8vmin, 42px);
+	padding: 0;
+	border: 1px solid var(--surface-border);
+	border-radius: 50%;
+	background: var(--surface-glass);
+	color: var(--text-primary);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	cursor: pointer;
+	transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.icon-btn svg {
+	width: 52%;
+	height: 52%;
+}
+
+.icon-btn:hover {
+	border-color: var(--accent-color);
+}
+
+.icon-btn:active {
+	transform: scale(0.93);
+}
+
+.icon-btn.active {
+	background: var(--accent-color);
+	border-color: transparent;
+	color: #ffffff;
+}
+
+.icon-btn .icon-sound-off {
+	display: none;
+}
+
+.icon-btn.muted .icon-sound-on {
+	display: none;
+}
+
+.icon-btn.muted .icon-sound-off {
+	display: block;
+	opacity: 0.7;
+}
 
 /* ==========================================================================
-   5. 盤面 & セル
-   ========================================================================== */
-.board-container {
-    position: relative;
-    margin: 0 auto 20px;
-    user-select: none;
-    width: 100%;
-    max-width: 400px;
-    /* 盤面幅制限 */
-    display: flex;
-    justify-content: center;
+ * フロート勝敗結果バナー
+ * ========================================================================== */
+.result-banner {
+	position: fixed;
+	top: calc(var(--hud-top-bottom, 76px) + 8px);
+	left: 50%;
+	transform: translateX(-50%);
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: clamp(6px, 1.2vmin, 11px);
+	max-width: calc(100vw - 24px);
+	padding: clamp(7px, 1dvh, 10px) clamp(14px, 2.2vw, 20px);
+	background: var(--surface-strong);
+	border: 1.5px solid var(--accent-color);
+	border-radius: 999px;
+	box-shadow: var(--shadow-card);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	pointer-events: auto;
+	z-index: 20;
+	animation: banner-drop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 7列x6行グリッド */
-.board {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: repeat(6, 1fr);
-    gap: 0;
-    /* 隙間なし */
-    margin: 0 auto;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.15);
-    /* 内部の暗がり（穴から見える色） */
-    border: 12px solid var(--board-bg);
-    /* 外枠 */
-    border-radius: 15px;
-    box-shadow: 6px 6px 12px var(--neu-shadow-dark), -6px -6px 12px var(--neu-shadow-light);
-
-    aspect-ratio: 7 / 6;
-    /* 縦横比固定 */
-    position: relative;
-    overflow: hidden;
-    /* チップ落下時のクリッピング */
+.result-chip {
+	width: clamp(16px, 2.4vmin, 22px);
+	height: clamp(16px, 2.4vmin, 22px);
 }
 
-/* セル（穴） */
-.cell {
-    position: relative;
-    overflow: visible;
-    background: transparent;
+.result-text {
+	font-size: clamp(0.88rem, 2.1vmin, 1.12rem);
+	font-weight: 800;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
 }
 
-/* 盤面の「表面」と「穴」の描画（擬似要素） */
-.cell::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    /* 隙間防止のため少し拡大 */
-    z-index: 10;
-    /* チップより手前 */
-    pointer-events: none;
-    /* クリック透過 */
-
-    /* 円形グラデーションで中央を透明（穴）、外側を盤面色にする */
-    background: radial-gradient(circle closest-side,
-            transparent 72%,
-            rgba(0, 0, 0, 0.2) 80%,
-            /* 穴の影 */
-            var(--board-bg) 82%);
+.result-rating {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--surface-inset);
+	font-size: clamp(0.72rem, 1.55vmin, 0.86rem);
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	color: var(--text-secondary);
 }
 
-/* Popテーマ用の穴の見た目調整（よりシャープに） */
-[data-theme="pop"] .cell::after {
-    background: radial-gradient(circle closest-side,
-            transparent 74%,
-            rgba(0, 0, 0, 0.4) 79%,
-            var(--board-bg) 80%);
+.result-rating.positive {
+	color: var(--positive-color);
+	border: 1px solid color-mix(in srgb, var(--positive-color) 42%, transparent);
 }
 
-/* 盤面裏の黒背景（ハイライト用） */
-.cell::before {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    background-color: #000;
-    z-index: 5;
-    /* 盤面裏、チップよりは奥 */
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
+.result-rating.negative {
+	color: var(--danger-color);
+	border: 1px solid color-mix(in srgb, var(--danger-color) 42%, transparent);
 }
 
-/* ホバー時のハイライト効果 */
-.cell.hover-highlight::before {
-    opacity: 0.2;
+.result-rating.neutral {
+	color: var(--text-secondary);
+	border: 1px solid var(--surface-border);
 }
 
+.banner-close {
+	appearance: none;
+	border: none;
+	background: transparent;
+	color: var(--text-secondary);
+	font-size: 1.25rem;
+	line-height: 1;
+	padding: 0 2px 0 4px;
+	cursor: pointer;
+}
+
+@keyframes banner-drop {
+	from {
+		opacity: 0;
+		transform: translate(-50%, -10px) scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0) scale(1);
+	}
+}
 
 /* ==========================================================================
-   6. チップ & アニメーション
-   ========================================================================== */
-.chip {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    height: 90%;
-    border-radius: 50%;
-    z-index: 10;
-
-    /* フレックス配置（中央揃え用） */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    /* 全体のドロップシャドウ */
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+ * 下部操作バー
+ * ========================================================================== */
+.hud-bottom {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(8px, 1.6vw, 14px);
+	pointer-events: none;
 }
 
-/* レイヤー2: 外縁 (Outer Rim) */
-.chip::before {
-    content: "";
-    position: absolute;
-    width: 88%;
-    height: 88%;
-    border-radius: 50%;
-    z-index: 11;
+.action-btn {
+	appearance: none;
+	pointer-events: auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(5px, 0.9vmin, 8px);
+	border: 1px solid var(--surface-border);
+	background: var(--surface-glass);
+	color: var(--text-primary);
+	font-family: inherit;
+	font-size: clamp(0.78rem, 1.7vmin, 0.95rem);
+	font-weight: 700;
+	padding: clamp(8px, 1.15dvh, 12px) clamp(14px, 2.4vw, 22px);
+	border-radius: 999px;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+	cursor: pointer;
+	transition: transform 0.14s ease, opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+	white-space: nowrap;
 }
 
-/* レイヤー3: 内側フラット (Inner Flat) */
-.chip::after {
-    content: "";
-    position: absolute;
-    width: 76%;
-    height: 76%;
-    border-radius: 50%;
-    z-index: 12;
+.action-btn svg {
+	width: clamp(14px, 2vmin, 18px);
+	height: clamp(14px, 2vmin, 18px);
 }
 
-/* --- Player 1 (Red) チップデザイン --- */
-.chip.p1 {
-    /* レイヤー1背景: ソフトな赤グラデーション */
-    background: linear-gradient(to bottom, #ff8e99, #d94538);
+.action-btn:hover:not(:disabled) {
+	border-color: var(--accent-color);
 }
 
-.chip.p1::before {
-    /* レイヤー2背景: 逆方向グラデーション（立体感） */
-    background: linear-gradient(to bottom, #b93e32, #ffb3bc);
+.action-btn:active:not(:disabled) {
+	transform: scale(0.95);
 }
 
-.chip.p1::after {
-    /* レイヤー3背景: フラット色 */
-    background: var(--p1-color);
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+.action-btn:disabled {
+	opacity: 0.38;
+	cursor: not-allowed;
 }
 
-/* --- Player 2 (Yellow) チップデザイン --- */
-.chip.p2 {
-    /* レイヤー1背景: ソフトな黄グラデーション */
-    background: linear-gradient(to bottom, #ffe68d, #e67e22);
+.action-btn-primary {
+	background: var(--accent-color);
+	border-color: transparent;
+	color: #ffffff;
 }
 
-.chip.p2::before {
-    /* レイヤー2背景 */
-    background: linear-gradient(to bottom, #d68910, #fff3cd);
+.action-btn-primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+	border-color: transparent;
 }
 
-.chip.p2::after {
-    /* レイヤー3背景 */
-    background: var(--p2-color);
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+.action-btn-primary.pulse-ready {
+	animation: btn-glow 1.8s ease-in-out infinite;
 }
 
-/* アニメーション適用クラス */
-.chip.falling {
-    animation: drop 0.5s cubic-bezier(0.5, 0, 0.5, 1) forwards;
+@keyframes btn-glow {
+	0%, 100% {
+		box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35), 0 4px 14px rgba(0, 0, 0, 0.12);
+	}
+	50% {
+		box-shadow: 0 0 0 7px rgba(56, 189, 248, 0), 0 6px 20px rgba(0, 0, 0, 0.18);
+	}
 }
-
-.chip.land-bounce {
-    animation: landBounce 0.5s ease-out forwards;
-}
-
-.chip.rising {
-    animation: rise 0.4s cubic-bezier(0.5, 0, 0.5, 1) forwards;
-}
-
-/* 落下アニメーション */
-@keyframes drop {
-    0% {
-        transform: translate(-50%, -600%);
-        opacity: 0;
-    }
-
-    100% {
-        transform: translate(-50%, -50%);
-        opacity: 1;
-    }
-}
-
-/* 着地時のバウンス効果（ぷるんとした動き） */
-@keyframes landBounce {
-    0% {
-        transform: translate(-50%, -50%) scale(1, 1);
-    }
-
-    15% {
-        transform: translate(-53%, -85%) scale(1.05, 0.95);
-    }
-
-    /* 左壁ヒット & ジャンプ */
-    30% {
-        transform: translate(-47%, -70%) scale(0.95, 1.05);
-    }
-
-    /* 右壁ヒット & バウンド */
-    45% {
-        transform: translate(-52%, -60%) scale(1.02, 0.98);
-    }
-
-    /* 左寄り着地 */
-    60% {
-        transform: translate(-48%, -50%) scale(0.98, 1.02);
-    }
-
-    /* 右寄り微調整 */
-    75% {
-        transform: translate(-51%, -50%) scale(1, 1);
-    }
-
-    /* 中央静止 */
-    100% {
-        transform: translate(-50%, -50%) scale(1, 1);
-    }
-}
-
-/* 上昇アニメーション（Undo時など） */
-@keyframes rise {
-    0% {
-        transform: translate(-50%, -50%);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translate(-50%, -600%);
-        opacity: 0;
-    }
-}
-
 
 /* ==========================================================================
-   7. オーバーレイ & 演出
-   ========================================================================== */
-
-/* 勝利ラインの強調（チップのパルスアニメーション） */
-.cell.win-cell .chip {
-    animation: simplePulse 1s infinite alternate ease-in-out;
+ * モーダル＆オーバーレイ共通
+ * ========================================================================== */
+.modal-backdrop {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: max(env(safe-area-inset-top), 14px) max(env(safe-area-inset-right), 14px) max(env(safe-area-inset-bottom), 14px) max(env(safe-area-inset-left), 14px);
+	background: var(--backdrop-dim);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	z-index: 40;
+	animation: fade-in 0.18s ease-out;
 }
 
-@keyframes simplePulse {
-    from {
-        filter: brightness(0.7);
-        transform: translate(-50%, -50%) scale(0.95);
-    }
-
-    to {
-        filter: brightness(1.3);
-        transform: translate(-50%, -50%) scale(1.05);
-    }
+.modal-backdrop.confirm-layer {
+	z-index: 60;
 }
 
-/* メッセージオーバーレイコンテナ */
-.overlay-message {
-    position: absolute;
-    inset: 0;
-    border-radius: 10px;
-    /* 盤面に合わせる */
-    background: rgba(0, 0, 0, 0.1);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s;
-    pointer-events: none;
+.modal-card {
+	width: min(440px, 100%);
+	max-height: calc(100dvh - 28px);
+	overflow-y: auto;
+	padding: clamp(16px, 2.8vmin, 26px);
+	background: var(--surface-strong);
+	border: 1px solid var(--surface-border);
+	border-radius: clamp(18px, 2.5vmin, 26px);
+	box-shadow: var(--shadow-card);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+	animation: pop-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.overlay-message.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+.modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: clamp(10px, 1.8dvh, 16px);
 }
 
-/* 表示テキストスタイル */
-.overlay-message-text {
-    background: rgba(0, 0, 0, 0.7);
-    color: #fff;
-    padding: 20px 40px;
-    border-radius: 50px;
-    font-size: 2rem;
-    font-weight: bold;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    white-space: nowrap;
+.modal-title {
+	margin: 0;
+	font-size: clamp(1.05rem, 2.4vmin, 1.35rem);
+	font-weight: 800;
 }
 
-/* 回転＋拡大縮小アニメーション（Spin Boom） */
-.overlay-message.active .overlay-message-text {
-    animation: overlaySpinBoom 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) both;
+.modal-close-btn {
+	appearance: none;
+	border: none;
+	background: var(--surface-inset);
+	color: var(--text-primary);
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	font-size: 1.25rem;
+	line-height: 1;
+	cursor: pointer;
 }
 
-@keyframes overlaySpinBoom {
-    0% {
-        transform: scale(0) rotate(-720deg);
-        opacity: 0;
-    }
-
-    60% {
-        transform: scale(1.1) rotate(20deg);
-        opacity: 1;
-    }
-
-    80% {
-        transform: scale(0.95) rotate(-10deg);
-    }
-
-    100% {
-        transform: scale(1) rotate(0);
-        opacity: 1;
-    }
+@keyframes fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
 }
 
+@keyframes pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
 
 /* ==========================================================================
-   8. 操作パネル & ボタン
-   ========================================================================== */
-.control-panel {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 10px;
-    width: 100%;
+ * Game Setup フォーム
+ * ========================================================================== */
+.setup-header {
+	text-align: center;
+	margin-bottom: clamp(8px, 1.6dvh, 16px);
 }
 
-.control-panel .btn {
-    flex: 1;
-    padding: 12px 0;
+.setup-title {
+	margin: 0;
+	font-size: clamp(1.15rem, 3vmin, 1.65rem);
+	font-weight: 800;
+	letter-spacing: -0.01em;
 }
 
-/* 基本ボタンスタイル（ニューモーフィズム） */
-.btn {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 30px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 4px 4px 8px var(--neu-shadow-dark), -4px -4px 8px var(--neu-shadow-light);
-    transition: all 0.2s;
-    outline: none;
+.setup-subtitle {
+	margin: 2px 0 0;
+	font-size: clamp(0.7rem, 1.4vmin, 0.86rem);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-secondary);
 }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 6px 6px 12px var(--neu-shadow-dark), -6px -6px 12px var(--neu-shadow-light);
+.setup-form {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(8px, 1.5dvh, 14px);
 }
 
-.btn:active {
-    transform: translateY(0);
-    box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -2px -2px 5px var(--neu-shadow-light);
+.setup-columns {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(8px, 1.5dvh, 14px);
 }
 
-.btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+.setup-col-primary,
+.setup-col-secondary {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(8px, 1.4dvh, 13px);
 }
 
-.btn-primary {
-    background: var(--panel-bg);
-    color: var(--action-color);
+.setup-players-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(8px, 1.4vmin, 12px);
+}
+
+.setup-footer {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(8px, 1.2dvh, 12px);
+}
+
+.setup-profile-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	padding-top: 6px;
+	border-top: 1px solid var(--surface-border);
+}
+
+.setup-profile-label {
+	font-size: clamp(0.7rem, 1.35vmin, 0.8rem);
+	font-weight: 700;
+	color: var(--text-secondary);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.setup-profile-buttons {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* 横長かつ縦幅が限られる画面では Setup カードをワイド2カラム化し、縦スクロールバーを発生させない */
+@media (max-height: 620px) and (min-width: 520px) {
+	.setup-card {
+		width: min(680px, 100%);
+		padding: clamp(10px, 2.2dvh, 18px) clamp(14px, 2.4vw, 22px);
+	}
+
+	.setup-header {
+		display: flex;
+		align-items: baseline;
+		justify-content: center;
+		gap: 10px;
+		margin-bottom: clamp(6px, 1.4dvh, 12px);
+	}
+
+	.setup-subtitle {
+		margin: 0;
+	}
+
+	.setup-columns {
+		display: grid;
+		grid-template-columns: 1.15fr 1fr;
+		gap: clamp(10px, 2vw, 18px);
+		align-items: start;
+	}
+
+	.setup-card .modal-actions {
+		margin-top: clamp(2px, 0.8dvh, 8px);
+	}
+
+	.setup-footer {
+		flex-direction: row-reverse;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.setup-footer .btn-primary-large {
+		flex: 1 1 auto;
+		width: auto;
+	}
+
+	.setup-profile-actions {
+		flex: 0 0 auto;
+		width: auto;
+		padding-top: 0;
+		border-top: none;
+	}
+
+	.setup-profile-label {
+		display: none;
+	}
+}
+
+/* 極端に縦幅が低い横画面スマホ等（〜440px高）でもスクロールを出さないための圧縮 */
+@media (max-height: 440px) and (min-width: 520px) {
+	.setup-card {
+		padding: 8px 14px;
+	}
+
+	.setup-title {
+		font-size: 1.05rem;
+	}
+
+	.setup-form,
+	.setup-col-primary,
+	.setup-col-secondary {
+		gap: 6px;
+	}
+
+	.select-input,
+	.toggle-box,
+	.audio-row {
+		min-height: 34px;
+		padding-top: 5px;
+		padding-bottom: 5px;
+	}
+
+	.seg-btn {
+		padding-top: 5px;
+		padding-bottom: 5px;
+	}
+
+	.btn-primary-large {
+		padding: 8px 16px;
+	}
+}
+
+.form-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.field-label {
+	font-size: clamp(0.76rem, 1.55vmin, 0.88rem);
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+.field-label.with-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.field-hint {
+	font-size: clamp(0.68rem, 1.35vmin, 0.78rem);
+	color: var(--text-secondary);
+}
+
+.select-input {
+	width: 100%;
+	padding: clamp(8px, 1.2dvh, 11px) 12px;
+	border: 1px solid var(--surface-border);
+	border-radius: 12px;
+	background: var(--surface-inset);
+	color: var(--text-primary);
+	font-family: inherit;
+	font-size: clamp(0.82rem, 1.7vmin, 0.94rem);
+	font-weight: 600;
+	cursor: pointer;
+	outline: none;
+}
+
+.select-input:focus {
+	border-color: var(--accent-color);
+}
+
+.select-input option {
+	background: var(--bg-base);
+	color: var(--text-primary);
+}
+
+.toggle-box {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 40px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--surface-inset);
+}
+
+.switch-control {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 24px;
+	flex: 0 0 auto;
+	cursor: pointer;
+}
+
+.switch-control input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.switch-track {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: rgba(128, 128, 128, 0.35);
+	transition: background-color 0.2s ease;
+}
+
+.switch-track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+	transition: transform 0.2s ease;
+}
+
+.switch-control input:checked + .switch-track {
+	background: var(--accent-color);
+}
+
+.switch-control input:checked + .switch-track::after {
+	transform: translateX(20px);
+}
+
+.segmented-control {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 4px;
+	padding: 4px;
+	border-radius: 12px;
+	background: var(--surface-inset);
+}
+
+.seg-btn {
+	appearance: none;
+	border: none;
+	border-radius: 9px;
+	padding: clamp(7px, 1dvh, 9px) 8px;
+	background: transparent;
+	color: var(--text-secondary);
+	font-family: inherit;
+	font-size: clamp(0.76rem, 1.55vmin, 0.88rem);
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.seg-btn.active {
+	background: var(--accent-color);
+	color: #ffffff;
+}
+
+.slider-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.slider-value {
+	font-size: clamp(0.74rem, 1.45vmin, 0.84rem);
+	font-weight: 700;
+	color: var(--text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.audio-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 40px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--surface-inset);
+}
+
+.volume-slider {
+	flex: 1 1 auto;
+	accent-color: var(--accent-color);
+	cursor: pointer;
+}
+
+.modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: clamp(6px, 1.2dvh, 12px);
+}
+
+.modal-actions.split {
+	justify-content: space-between;
+}
+
+.btn-primary-large {
+	width: 100%;
+	appearance: none;
+	border: none;
+	border-radius: 14px;
+	padding: clamp(11px, 1.5dvh, 14px) 20px;
+	background: var(--accent-color);
+	color: #ffffff;
+	font-family: inherit;
+	font-size: clamp(0.92rem, 1.9vmin, 1.05rem);
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	cursor: pointer;
+	transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.btn-primary-large:hover {
+	background: var(--accent-hover);
+}
+
+.btn-primary-large:active {
+	transform: scale(0.98);
+}
+
+.btn-primary-compact,
+.btn-secondary,
+.btn-danger-outline {
+	appearance: none;
+	border-radius: 12px;
+	padding: 9px 18px;
+	font-family: inherit;
+	font-size: clamp(0.8rem, 1.6vmin, 0.92rem);
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.btn-primary-compact {
+	border: none;
+	background: var(--accent-color);
+	color: #ffffff;
+}
+
+.btn-primary-compact:hover {
+	background: var(--accent-hover);
 }
 
 .btn-secondary {
-    background: var(--panel-bg);
-    color: var(--primary-text);
+	border: 1px solid var(--surface-border);
+	background: var(--surface-inset);
+	color: var(--text-primary);
 }
 
+.btn-danger-outline {
+	border: 1px solid var(--danger-color);
+	background: transparent;
+	color: var(--danger-color);
+}
+
+.btn-danger-outline:hover {
+	background: var(--danger-color);
+	color: #ffffff;
+}
+
+.btn-primary-compact:disabled,
+.btn-secondary:disabled,
+.btn-danger-outline:disabled {
+	opacity: 0.42;
+	cursor: not-allowed;
+}
 
 /* ==========================================================================
-   9. モーダル & フォーム
-   ========================================================================== */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    /* 背景ブラックアウト */
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 0.3s;
+ * Stats モーダル
+ * ========================================================================== */
+.stats-card {
+	width: min(520px, 100%);
 }
 
-.modal.active {
-    display: flex;
-    opacity: 1;
+.stats-section {
+	margin-bottom: clamp(10px, 1.6dvh, 15px);
 }
 
-.modal-content {
-    background: var(--panel-bg);
-    padding: 30px;
-    border-radius: 20px;
-    width: 90%;
-    max-width: 400px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-    box-sizing: border-box;
+.stats-heading {
+	margin: 0 0 7px;
+	font-size: clamp(0.72rem, 1.4vmin, 0.82rem);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-secondary);
 }
 
-.modal-content h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
-    text-align: left;
-    color: var(--primary-text);
+.rating-hero {
+	display: grid;
+	grid-template-columns: 1.35fr 1fr 1fr;
+	gap: clamp(6px, 1.2vmin, 10px);
+	margin-bottom: clamp(8px, 1.2dvh, 10px);
 }
 
-@keyframes modal-pop {
-    0% {
-        transform: scale(0.8);
-        opacity: 0;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
+.rating-hero-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: clamp(7px, 1.1dvh, 11px) 6px;
+	border-radius: 12px;
+	background: var(--surface-inset);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
 }
 
-/* アプリ情報モーダル（共通スタイル継承・独自拡張） */
-.app-info-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 2000;
-    justify-content: center;
-    align-items: center;
+.rating-hero-main {
+	border: 1.5px solid color-mix(in srgb, var(--accent-color) 48%, transparent);
 }
 
-.app-info-modal.active {
-    display: flex;
+.rating-hero-value {
+	font-size: clamp(1.25rem, 2.8vmin, 1.65rem);
+	font-weight: 900;
+	line-height: 1.1;
+	color: var(--accent-color);
+	letter-spacing: -0.02em;
 }
 
-.app-info-content {
-    background: var(--panel-bg);
-    color: var(--primary-text);
-    padding: 30px;
-    border-radius: 20px;
-    text-align: center;
-    width: 90%;
-    max-width: 350px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    box-sizing: border-box;
+.rating-hero-sub {
+	font-size: clamp(0.95rem, 2vmin, 1.18rem);
+	font-weight: 800;
+	line-height: 1.2;
+	color: var(--text-primary);
 }
 
-.app-info-content h2 {
-    margin: 0;
-    color: var(--primary-text);
+.rating-chart-wrap {
+	width: 100%;
+	padding: 6px 8px 4px;
+	border-radius: 12px;
+	background: var(--surface-inset);
+	border: 1px solid var(--surface-border);
 }
 
-.app-info-content h2::after {
-    content: var(--app-title-text);
+.rating-chart-svg {
+	display: block;
+	width: 100%;
+	height: clamp(92px, 15dvh, 124px);
+	overflow: visible;
 }
 
-.app-info-content p {
-    margin: 5px 0;
-    color: var(--primary-text);
-    opacity: 0.8;
+.chart-grid-line {
+	stroke: var(--surface-border);
+	stroke-width: 1;
 }
 
-.app-info-close {
-    margin-top: 10px;
-    width: 100%;
+.chart-ref-line {
+	stroke: var(--text-secondary);
+	stroke-width: 1;
+	stroke-dasharray: 4 4;
+	opacity: 0.45;
 }
 
-/* バージョン・著作権表示 */
-.version-label::after {
-    content: var(--version-text);
+.chart-axis-label {
+	fill: var(--text-secondary);
+	font-size: 9.5px;
+	font-weight: 700;
+	font-family: var(--font-sans);
+	font-variant-numeric: tabular-nums;
 }
 
-.copyright-label::after {
-    content: var(--copyright-text);
+.chart-caption {
+	fill: var(--text-secondary);
+	font-size: 9px;
+	font-weight: 600;
+	font-family: var(--font-sans);
+	opacity: 0.8;
 }
 
-/* --- フォームコンポーネント --- */
-.form-group {
-    margin-bottom: 20px;
+.chart-line {
+	fill: none;
+	stroke: var(--accent-color);
+	stroke-width: 2.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
-label {
-    display: flex;
-    align-items: center;
-    margin-bottom: 8px;
-    font-weight: 600;
+.chart-point {
+	fill: var(--surface-strong);
+	stroke: var(--accent-color);
+	stroke-width: 1.6;
 }
 
-/* プレイヤー/テーマ選択セレクトボックス */
-select {
-    width: 100%;
-    padding: 10px 40px 10px 15px;
-    /* 右余白は矢印用 */
-    border-radius: 8px;
-    border: none;
-    background: var(--inset-bg);
-    color: var(--primary-text);
-    font-family: inherit;
-    font-size: 1rem;
-    outline: none;
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
-
-    /* カスタム矢印 */
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: var(--select-arrow);
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 16px;
-    cursor: pointer;
+.chart-point-latest {
+	fill: var(--accent-color);
+	stroke: var(--surface-strong);
+	stroke-width: 2;
 }
 
-/* 確認ダイアログ */
-.confirm-dialog {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 2000;
-    justify-content: center;
-    align-items: center;
+.chart-point-halo {
+	fill: var(--accent-color);
+	opacity: 0.22;
 }
 
-.confirm-dialog.active {
-    display: flex;
+.chart-empty-text {
+	fill: var(--text-secondary);
+	font-size: 11px;
+	font-weight: 600;
+	font-family: var(--font-sans);
 }
 
-.confirm-dialog-content {
-    background: var(--panel-bg);
-    color: var(--primary-text);
-    padding: 30px;
-    border-radius: 20px;
-    text-align: center;
-    width: 90%;
-    max-width: 350px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-sizing: border-box;
+.stats-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: clamp(6px, 1.2vmin, 10px);
 }
 
-.confirm-dialog-buttons {
-    display: flex;
-    gap: 15px;
-    justify-content: center;
-    margin-top: 20px;
+.kpi-box {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: clamp(7px, 1.1dvh, 11px) 6px;
+	border-radius: 12px;
+	background: var(--surface-inset);
+	text-align: center;
 }
 
-.confirm-dialog-btn {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 20px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 4px 4px 8px var(--neu-shadow-dark), -4px -4px 8px var(--neu-shadow-light);
-    transition: all 0.2s;
+.kpi-value {
+	font-size: clamp(0.86rem, 1.85vmin, 1.05rem);
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
 }
 
-.confirm-dialog-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 6px 6px 12px var(--neu-shadow-dark), -6px -6px 12px var(--neu-shadow-light);
+.kpi-label {
+	margin-top: 2px;
+	font-size: clamp(0.62rem, 1.2vmin, 0.72rem);
+	color: var(--text-secondary);
+	font-weight: 600;
 }
 
-.confirm-dialog-ok {
-    background: var(--panel-bg);
-    color: var(--action-color);
+.level-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 6px;
 }
 
-.confirm-dialog-cancel {
-    background: var(--panel-bg);
-    color: var(--primary-text);
+.level-chip {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 5px 4px;
+	border-radius: 10px;
+	background: var(--surface-inset);
+	border: 1px solid transparent;
+	opacity: 0.56;
+	font-variant-numeric: tabular-nums;
 }
 
-/* フッター */
-.app-footer {
-    text-align: center;
-    padding: 20px 0;
-    font-size: 0.8rem;
-    color: #666;
-    margin-top: auto;
-    opacity: 0.6;
+.level-chip.played {
+	opacity: 1;
+	border-color: var(--surface-border);
 }
 
-/* トグルスイッチ（先攻後攻交代など） */
-.toggle-group {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.level-chip-title {
+	font-size: clamp(0.64rem, 1.25vmin, 0.74rem);
+	font-weight: 800;
 }
 
-.toggle-label {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 0;
-    align-items: flex-start;
+.level-chip-record {
+	font-size: clamp(0.62rem, 1.2vmin, 0.72rem);
+	color: var(--text-secondary);
 }
 
-.toggle-desc {
-    font-size: 0.8rem;
-    color: #666;
-    font-weight: normal;
-    margin-left: 0.5rem;
+.stats-feedback {
+	margin: 0 0 8px;
+	padding: 7px 12px;
+	border-radius: 10px;
+	font-size: clamp(0.74rem, 1.45vmin, 0.84rem);
+	font-weight: 700;
+	text-align: center;
+	background: var(--surface-inset);
+	color: var(--text-primary);
 }
 
-.toggle-switch {
-    position: relative;
-    display: inline-block;
-    width: 50px;
-    height: 28px;
-    flex-shrink: 0;
+.stats-feedback.success {
+	color: var(--positive-color);
+	border: 1px solid color-mix(in srgb, var(--positive-color) 40%, transparent);
 }
 
-.toggle-switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
+.stats-feedback.error {
+	color: var(--danger-color);
+	border: 1px solid color-mix(in srgb, var(--danger-color) 40%, transparent);
 }
 
-.slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--panel-bg);
-    /* 背景と同色 */
-    box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -2px -2px 5px var(--neu-shadow-light);
-    transition: .4s;
-    border-radius: 34px;
+.stats-actions {
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
 }
 
-.slider:before {
-    position: absolute;
-    content: "";
-    height: 20px;
-    width: 20px;
-    left: 4px;
-    bottom: 4px;
-    background-color: var(--neu-shadow-dark);
-    transition: .4s;
-    border-radius: 50%;
-    box-shadow: 2px 2px 4px var(--neu-shadow-dark);
+.stats-tool-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
 }
 
-input:checked+.slider {
-    background-color: var(--panel-bg);
+.btn-compact {
+	padding: 8px 13px;
+	font-size: clamp(0.74rem, 1.45vmin, 0.85rem);
 }
-
-input:checked+.slider:before {
-    transform: translateX(22px);
-    background-color: var(--action-color);
-    box-shadow: 0 0 10px var(--action-color);
-    /* ON時は光る */
-}
-
-/* 小アイコン（チップ表示用など） */
-.icon-small {
-    width: 24px;
-    height: 24px;
-    margin-left: 8px;
-}
-
-/* テーマ選択ラジオボタン */
-.theme-selector {
-    display: flex;
-    gap: 10px;
-    background: var(--inset-bg);
-    padding: 5px;
-    border-radius: 10px;
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.theme-option {
-    flex: 1;
-    position: relative;
-    cursor: pointer;
-    text-align: center;
-    margin-bottom: 0;
-}
-
-.theme-option input {
-    position: absolute;
-    opacity: 0;
-    cursor: pointer;
-}
-
-.theme-name {
-    display: block;
-    width: 100%;
-    padding: 8px 10px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: all 0.2s;
-    color: var(--primary-text);
-    opacity: 0.7;
-}
-
-/* 選択時のハイライト */
-.theme-option input:checked+.theme-name {
-    background: var(--primary-bg);
-    box-shadow: 2px 2px 2px var(--neu-shadow-dark), -2px -2px 2px var(--neu-shadow-light);
-    color: var(--accent-color);
-    opacity: 1;
-}
-
 
 /* ==========================================================================
-   10. レスポンシブ調整
-   ========================================================================== */
-@media (max-width: 400px) {
-    .player-info {
-        padding: 5px;
-        gap: 5px;
-        min-width: 0;
-    }
+ * Theme & Audio / About / Confirm モーダル
+ * ========================================================================== */
+.quick-settings-card,
+.about-card,
+.confirm-card {
+	width: min(380px, 100%);
+}
 
-    .player-chip-display {
-        width: 24px;
-        height: 24px;
-    }
+.quick-settings-body {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(12px, 2dvh, 16px);
+	margin-bottom: clamp(10px, 1.6dvh, 16px);
+}
 
-    .score-container {
-        padding: 2px 4px;
-        min-width: 40px;
-    }
+.about-hero {
+	display: flex;
+	align-items: center;
+	gap: clamp(12px, 2vmin, 16px);
+	margin-bottom: clamp(12px, 1.8dvh, 16px);
+}
 
-    .score-count {
-        font-size: 1rem;
-    }
+.about-icon {
+	flex: 0 0 auto;
+	width: clamp(56px, 9vmin, 72px);
+	height: clamp(56px, 9vmin, 72px);
+	border-radius: 16px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.about-hero-text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.about-app-name {
+	margin: 0;
+	font-size: clamp(1.22rem, 2.8vmin, 1.48rem);
+	font-weight: 900;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	color: var(--text-primary);
+}
+
+.about-version {
+	display: inline-block;
+	margin: 0;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--surface-inset);
+	font-weight: 700;
+	color: var(--accent-color);
+	font-size: clamp(0.74rem, 1.45vmin, 0.84rem);
+	letter-spacing: 0.02em;
+}
+
+.about-tip {
+	margin: 0 0 12px;
+	font-size: clamp(0.8rem, 1.6vmin, 0.9rem);
+	line-height: 1.5;
+	color: var(--text-primary);
+}
+
+.about-copy {
+	margin: 0 0 12px;
+	font-size: clamp(0.72rem, 1.4vmin, 0.82rem);
+	color: var(--text-secondary);
+}
+
+.confirm-message {
+	margin: 4px 0 18px;
+	font-size: clamp(0.9rem, 1.85vmin, 1.02rem);
+	line-height: 1.5;
+	font-weight: 600;
+	text-align: center;
 }

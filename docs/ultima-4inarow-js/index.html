@@ -1,208 +1,389 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ultima 4 in a Row - Browser Edition">
-    <title>Ultima 4 in a Row</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="description" content="Ultima 4 in a Row - Offline 3D Connect Four">
+	<meta name="theme-color" content="#e6dec5">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Ultima 4">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<title>Ultima 4 in a Row</title>
+	<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+	<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+	<link rel="stylesheet" href="./css/style.css">
 </head>
 
-<body>
-    <div class="app-container">
-        <!-- ヘッダー -->
-        <header class="app-header">
-            <div class="header-row">
-                <div class="header-spacer"></div>
-                <h1 class="app-title"></h1>
-                <button class="info-button" id="info-button" title="About">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
-                        <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="bold">i</text>
-                    </svg>
-                </button>
-            </div>
-        </header>
+<body data-theme="light">
+	<div id="app" class="app-root">
+		<!-- 3D ステージキャンバスコンテナ -->
+		<div id="stage-container" class="stage-container" aria-label="Game Board"></div>
 
-        <!-- アプリ情報モーダル -->
-        <div class="app-info-modal" id="app-info-modal">
-            <div class="app-info-content">
-                <h2></h2>
-                <p class="app-version version-label"></p>
-                <p class="app-copyright copyright-label"></p>
-                <button class="btn btn-primary app-info-close" id="app-info-close">Close</button>
-            </div>
-        </div>
+		<!-- 前面スリム HUD レイヤー -->
+		<div id="hud-layer" class="hud-layer">
+			<header class="hud-top" id="hud-top">
+				<div class="players-strip">
+					<!-- Player 1 カード -->
+					<div class="player-card p1" id="p1-card">
+						<span class="chip-badge p1" aria-hidden="true"></span>
+						<div class="player-meta">
+							<div class="player-name-row">
+								<span class="player-name" id="p1-name">Player 1</span>
+								<span class="turn-dot" aria-hidden="true"></span>
+							</div>
+							<div class="ai-progress-track" id="p1-progress-track">
+								<div class="ai-progress-fill" id="p1-progress-fill"></div>
+							</div>
+						</div>
+						<div class="player-wins">
+							<span class="wins-label">WINS</span>
+							<span class="wins-value" id="p1-wins">0</span>
+						</div>
+					</div>
 
-        <!-- メインコンテンツ -->
-        <main class="game-area">
-            <!-- ゲーム情報パネル -->
-            <section class="info-panel">
-                <div class="player-info player-1" id="player-1-info">
-                    <div class="ui-chip-wrapper player-chip-display">
-                        <div class="chip p1"></div>
-                    </div>
-                    <div class="player-details">
-                        <span class="player-name" id="player-1-name">Player 1</span>
-                        <div class="progress-bar-container" style="display: none;">
-                            <div class="progress-bar" id="p1-progress"></div>
-                        </div>
-                    </div>
-                    <div class="score-container">
-                        <span class="score-label">WINS</span>
-                        <span class="score-count" id="p1-wins">0</span>
-                    </div>
-                </div>
-                <div class="player-info player-2" id="player-2-info">
-                    <div class="ui-chip-wrapper player-chip-display">
-                        <div class="chip p2"></div>
-                    </div>
-                    <div class="player-details">
-                        <span class="player-name" id="player-2-name">Player 2</span>
-                        <div class="progress-bar-container" style="display: none;">
-                            <div class="progress-bar" id="p2-progress"></div>
-                        </div>
-                    </div>
-                    <div class="score-container">
-                        <span class="score-label">WINS</span>
-                        <span class="score-count" id="p2-wins">0</span>
-                    </div>
-                </div>
-            </section>
+					<!-- Player 2 カード -->
+					<div class="player-card p2" id="p2-card">
+						<span class="chip-badge p2" aria-hidden="true"></span>
+						<div class="player-meta">
+							<div class="player-name-row">
+								<span class="player-name" id="p2-name">AI AUTO</span>
+								<span class="turn-dot" aria-hidden="true"></span>
+							</div>
+							<div class="ai-progress-track" id="p2-progress-track">
+								<div class="ai-progress-fill" id="p2-progress-fill"></div>
+							</div>
+						</div>
+						<div class="player-wins">
+							<span class="wins-label">WINS</span>
+							<span class="wins-value" id="p2-wins">0</span>
+						</div>
+					</div>
+				</div>
 
-            <!-- 盤面コンテナ -->
-            <section class="board-container">
-                <!-- 盤面上部の操作エリア（オプション：クリック列のヒントなど） -->
-                <div class="board-header-indicators" id="board-header-indicators">
-                    <!-- 列ごとのインジケータ（ホバー時表示など） -->
-                </div>
+				<!-- ユーティリティアイコン群 -->
+				<div class="hud-tools">
+					<button type="button" class="icon-btn" id="btn-quick-settings" title="Theme &amp; Audio" aria-label="Theme and Audio">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="13.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+							<circle cx="17.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+							<circle cx="8.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
+							<circle cx="6.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"></circle>
+							<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"></path>
+						</svg>
+					</button>
+					<button type="button" class="icon-btn" id="btn-sound-quick" title="Toggle Sound" aria-label="Toggle Sound" aria-pressed="true">
+						<svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+							<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+							<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+						</svg>
+						<svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+							<line x1="23" y1="9" x2="17" y2="15"></line>
+							<line x1="17" y1="9" x2="23" y2="15"></line>
+						</svg>
+					</button>
+					<button type="button" class="icon-btn" id="btn-stats" title="Statistics" aria-label="Statistics">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<line x1="18" y1="20" x2="18" y2="10"></line>
+							<line x1="12" y1="20" x2="12" y2="4"></line>
+							<line x1="6" y1="20" x2="6" y2="14"></line>
+						</svg>
+					</button>
+					<button type="button" class="icon-btn" id="btn-about" title="About" aria-label="About">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="12" cy="12" r="10"></circle>
+							<line x1="12" y1="16" x2="12" y2="12"></line>
+							<line x1="12" y1="8" x2="12.01" y2="8"></line>
+						</svg>
+					</button>
+				</div>
+			</header>
 
-                <div class="board" id="board">
-                    <!-- 盤面はJavaScriptで動的に生成 -->
-                </div>
+			<!-- フロート勝敗結果バナー（盤面の勝利ラインと上部アイコンを邪魔せず配置） -->
+			<div class="result-banner" id="result-banner" role="status" aria-live="polite" hidden>
+				<span class="chip-badge result-chip" id="result-chip" aria-hidden="true"></span>
+				<span class="result-text" id="result-text">Player 1 Wins!</span>
+				<span class="result-rating" id="result-rating" hidden></span>
+				<button type="button" class="banner-close" id="btn-banner-close" aria-label="Dismiss">&times;</button>
+			</div>
 
-                <!-- オーバーレイメッセージ -->
-                <div class="overlay-message" id="overlay-message">
-                    <span class="overlay-message-text" id="overlay-message-text"></span>
-                </div>
-            </section>
+			<!-- 下部コンパクト操作バー -->
+			<footer class="hud-bottom" id="hud-bottom">
+				<button type="button" class="action-btn" id="btn-undo" disabled>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M3 7v6h6"></path>
+						<path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+					</svg>
+					<span>Undo</span>
+				</button>
+				<button type="button" class="action-btn action-btn-primary" id="btn-next-game">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<polygon points="5 4 15 12 5 20 5 4"></polygon>
+						<line x1="19" y1="5" x2="19" y2="19"></line>
+					</svg>
+					<span>Next Game</span>
+				</button>
+				<button type="button" class="action-btn" id="btn-setup">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<circle cx="12" cy="12" r="3"></circle>
+						<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+					</svg>
+					<span>Setup</span>
+				</button>
+			</footer>
+		</div>
 
-            <!-- コントロールパネル -->
-            <section class="control-panel">
-                <button class="btn btn-primary" id="btn-next-game">Next Game</button>
-                <button class="btn btn-secondary" id="btn-undo" disabled>Undo</button>
-                <button class="btn btn-secondary" id="btn-quit">Quit Game</button>
-            </section>
-        </main>
-        <!-- 設定モーダル（初期表示・新規ゲーム時） -->
-        <div class="modal" id="setup-modal">
-            <div class="modal-content">
-                <h2>Game Setup</h2>
-                <form id="setup-form">
-                    <div class="form-group">
-                        <label for="p1-select">Player 1 <span class="ui-chip-wrapper icon-small">
-                                <div class="chip p1"></div>
-                            </span></label>
-                        <select id="p1-select">
-                            <option value="human">Human</option>
-                            <option value="ai-1">AI Lv.1 (Easy)</option>
-                            <option value="ai-2">AI Lv.2</option>
-                            <option value="ai-3">AI Lv.3</option>
-                            <option value="ai-4">AI Lv.4</option>
-                            <option value="ai-5">AI Lv.5 (Normal)</option>
-                            <option value="ai-6">AI Lv.6</option>
-                            <option value="ai-7">AI Lv.7</option>
-                            <option value="ai-8">AI Lv.8</option>
-                            <option value="ai-9">AI Lv.9 (Hard)</option>
-                            <option value="ai-10">AI Lv.10 (Expert)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="p2-select">Player 2 <span class="ui-chip-wrapper icon-small">
-                                <div class="chip p2"></div>
-                            </span></label>
-                        <select id="p2-select">
-                            <option value="human">Human</option>
-                            <option value="ai-1" selected>AI Lv.1 (Easy)</option>
-                            <option value="ai-2">AI Lv.2</option>
-                            <option value="ai-3">AI Lv.3</option>
-                            <option value="ai-4">AI Lv.4</option>
-                            <option value="ai-5">AI Lv.5 (Normal)</option>
-                            <option value="ai-6">AI Lv.6</option>
-                            <option value="ai-7">AI Lv.7</option>
-                            <option value="ai-8">AI Lv.8</option>
-                            <option value="ai-9">AI Lv.9 (Hard)</option>
-                            <option value="ai-10">AI Lv.10 (Expert)</option>
-                        </select>
-                    </div>
+		<!-- Game Setup フロートオーバーレイ -->
+		<div class="modal-backdrop" id="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+			<div class="modal-card setup-card">
+				<div class="setup-header">
+					<h1 class="setup-title" id="setup-title">Ultima 4 in a Row</h1>
+					<p class="setup-subtitle">3D Connect Four</p>
+				</div>
 
-                    <div class="form-group toggle-group">
-                        <label class="toggle-label" for="alternate-first">
-                            Alternate First Player
-                            <span class="toggle-desc">Swap who goes first each game</span>
-                        </label>
-                        <label class="toggle-switch" for="alternate-first">
-                            <input type="checkbox" id="alternate-first" checked>
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
+				<form id="setup-form" class="setup-form">
+					<div class="setup-columns">
+						<div class="setup-col-primary">
+							<div class="setup-players-grid">
+								<div class="form-field">
+									<label class="field-label with-chip" for="setup-p1">
+										<span class="chip-badge p1 small" aria-hidden="true"></span>
+										<span>Player 1</span>
+									</label>
+									<select id="setup-p1" class="select-input">
+										<option value="human">Human</option>
+										<option value="ai-auto">AI Lv.AUTO (Match Rating)</option>
+										<option value="ai-1">AI Lv.1 (Easy)</option>
+										<option value="ai-2">AI Lv.2</option>
+										<option value="ai-3">AI Lv.3</option>
+										<option value="ai-4">AI Lv.4</option>
+										<option value="ai-5">AI Lv.5 (Normal)</option>
+										<option value="ai-6">AI Lv.6</option>
+										<option value="ai-7">AI Lv.7</option>
+										<option value="ai-8">AI Lv.8</option>
+										<option value="ai-9">AI Lv.9 (Hard)</option>
+										<option value="ai-10">AI Lv.10 (Expert)</option>
+									</select>
+								</div>
 
-                    <div class="form-group">
-                        <label>Theme</label>
-                        <div class="theme-selector">
-                            <label class="theme-option">
-                                <input type="radio" name="theme" value="light" checked>
-                                <span class="theme-name">Light</span>
-                            </label>
-                            <label class="theme-option">
-                                <input type="radio" name="theme" value="dark">
-                                <span class="theme-name">Dark</span>
-                            </label>
-                            <label class="theme-option">
-                                <input type="radio" name="theme" value="pop">
-                                <span class="theme-name">Pop</span>
-                            </label>
-                        </div>
-                    </div>
+								<div class="form-field">
+									<label class="field-label with-chip" for="setup-p2">
+										<span class="chip-badge p2 small" aria-hidden="true"></span>
+										<span>Player 2</span>
+									</label>
+									<select id="setup-p2" class="select-input">
+										<option value="human">Human</option>
+										<option value="ai-auto" selected>AI Lv.AUTO (Match Rating)</option>
+										<option value="ai-1">AI Lv.1 (Easy)</option>
+										<option value="ai-2">AI Lv.2</option>
+										<option value="ai-3">AI Lv.3</option>
+										<option value="ai-4">AI Lv.4</option>
+										<option value="ai-5">AI Lv.5 (Normal)</option>
+										<option value="ai-6">AI Lv.6</option>
+										<option value="ai-7">AI Lv.7</option>
+										<option value="ai-8">AI Lv.8</option>
+										<option value="ai-9">AI Lv.9 (Hard)</option>
+										<option value="ai-10">AI Lv.10 (Expert)</option>
+									</select>
+								</div>
+							</div>
 
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-primary">Start Game</button>
-                    </div>
-                </form>
-            </div>
-        </div>
+							<div class="form-field">
+								<label class="field-label" for="setup-alternate">Alternate First Player</label>
+								<div class="toggle-box">
+									<span class="field-hint">Swap who goes first each game</span>
+									<label class="switch-control" aria-label="Alternate First Player">
+										<input type="checkbox" id="setup-alternate" checked>
+										<span class="switch-track"></span>
+									</label>
+								</div>
+							</div>
+						</div>
 
+						<div class="setup-col-secondary">
+							<div class="form-field">
+								<span class="field-label">Theme</span>
+								<div class="segmented-control" id="setup-theme-group" role="group" aria-label="Theme">
+									<button type="button" class="seg-btn" data-theme-value="light">Light</button>
+									<button type="button" class="seg-btn" data-theme-value="dark">Dark</button>
+									<button type="button" class="seg-btn" data-theme-value="pop">Pop</button>
+								</div>
+							</div>
 
-        <!-- Confirm Dialog -->
-        <div class="confirm-dialog" id="confirm-dialog">
-            <div class="confirm-dialog-content">
-                <p class="confirm-dialog-message" id="confirm-dialog-message">Are you sure?</p>
-                <div class="confirm-dialog-buttons">
-                    <button class="confirm-dialog-btn confirm-dialog-cancel" id="confirm-dialog-cancel">Cancel</button>
-                    <button class="confirm-dialog-btn confirm-dialog-ok" id="confirm-dialog-ok">OK</button>
-                </div>
-            </div>
-        </div>
+							<div class="form-field">
+								<div class="slider-header">
+									<span class="field-label">Sound</span>
+									<span class="slider-value" id="setup-volume-label">75%</span>
+								</div>
+								<div class="audio-row">
+									<label class="switch-control" aria-label="Sound Enabled">
+										<input type="checkbox" id="setup-sound-enabled" checked>
+										<span class="switch-track"></span>
+									</label>
+									<input type="range" class="volume-slider" id="setup-sound-volume" min="0" max="100" step="5" value="75" aria-label="Sound Volume">
+								</div>
+							</div>
+						</div>
+					</div>
 
+					<p class="stats-feedback" id="setup-feedback" role="status" aria-live="polite" hidden></p>
 
-        <footer class="app-footer">
-            <p class="copyright-label"></p>
-        </footer>
-    </div>
+					<div class="modal-actions setup-footer">
+						<button type="submit" class="btn-primary-large" id="btn-start-game">Start Game</button>
+						<div class="setup-profile-actions">
+							<span class="setup-profile-label">Profile Data</span>
+							<div class="setup-profile-buttons">
+								<button type="button" class="btn-secondary btn-compact" id="btn-setup-export">Export</button>
+								<button type="button" class="btn-secondary btn-compact" id="btn-setup-import">Import</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
 
-    <!-- JavaScript -->
-    <script src="js/model/Board.js"></script>
-    <script src="js/model/Player.js"></script>
-    <script src="js/model/PlayerHuman.js"></script>
-    <script src="js/model/PlayerAI.js"></script>
-    <script src="js/ui/SoundManager.js"></script>
-    <script src="js/ui/BoardView.js"></script>
-    <script src="js/ui/GameController.js"></script>
-    <script src="js/main.js"></script>
+		<!-- Stats 戦績統計・レーティングモーダル -->
+		<div class="modal-backdrop" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="stats-title" hidden>
+			<div class="modal-card stats-card">
+				<div class="modal-header">
+					<h2 class="modal-title" id="stats-title">Statistics</h2>
+					<button type="button" class="modal-close-btn" data-close-modal="stats-modal" aria-label="Close">&times;</button>
+				</div>
+
+				<div class="stats-section">
+					<h3 class="stats-heading">Player Rating (vs AI)</h3>
+					<div class="rating-hero">
+						<div class="rating-hero-item rating-hero-main">
+							<span class="rating-hero-value" id="stat-rating">1500</span>
+							<span class="kpi-label">Rating</span>
+						</div>
+						<div class="rating-hero-item">
+							<span class="rating-hero-sub" id="stat-peak-rating">1500</span>
+							<span class="kpi-label">Peak</span>
+						</div>
+						<div class="rating-hero-item">
+							<span class="rating-hero-sub" id="stat-auto-level">Lv.5</span>
+							<span class="kpi-label">Auto Match</span>
+						</div>
+					</div>
+					<div class="rating-chart-wrap" id="stat-rating-chart" aria-label="Rating History Chart"></div>
+				</div>
+
+				<div class="stats-section">
+					<h3 class="stats-heading">vs AI Record</h3>
+					<div class="stats-kpi-grid">
+						<div class="kpi-box">
+							<span class="kpi-value" id="stat-win-rate">0%</span>
+							<span class="kpi-label">Win Rate</span>
+						</div>
+						<div class="kpi-box">
+							<span class="kpi-value" id="stat-wld">0 / 0 / 0</span>
+							<span class="kpi-label">W / L / D</span>
+						</div>
+						<div class="kpi-box">
+							<span class="kpi-value" id="stat-streak">0</span>
+							<span class="kpi-label">Streak</span>
+						</div>
+						<div class="kpi-box">
+							<span class="kpi-value" id="stat-best-streak">0</span>
+							<span class="kpi-label">Best Streak</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="stats-section">
+					<h3 class="stats-heading">vs AI by Level</h3>
+					<div class="level-stats-grid" id="stat-level-grid"></div>
+				</div>
+
+				<p class="stats-feedback" id="stats-feedback" role="status" aria-live="polite" hidden></p>
+				<input type="file" id="stats-import-input" accept=".json,application/json" hidden>
+
+				<div class="modal-actions split stats-actions">
+					<div class="stats-tool-actions">
+						<button type="button" class="btn-secondary btn-compact" id="btn-export-stats">Export</button>
+						<button type="button" class="btn-secondary btn-compact" id="btn-import-stats">Import</button>
+						<button type="button" class="btn-danger-outline btn-compact" id="btn-reset-stats">Reset</button>
+					</div>
+					<button type="button" class="btn-secondary btn-compact" data-close-modal="stats-modal">Close</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Theme & Audio モーダル（対局中いつでも切替可能・盤面へのイベント貫通を防止） -->
+		<div class="modal-backdrop" id="quick-settings-modal" role="dialog" aria-modal="true" aria-labelledby="quick-settings-title" hidden>
+			<div class="modal-card quick-settings-card">
+				<div class="modal-header">
+					<h2 class="modal-title" id="quick-settings-title">Theme &amp; Audio</h2>
+					<button type="button" class="modal-close-btn" data-close-modal="quick-settings-modal" aria-label="Close">&times;</button>
+				</div>
+				<div class="quick-settings-body">
+					<div class="form-field">
+						<span class="field-label">Theme</span>
+						<div class="segmented-control" id="quick-theme-group" role="group" aria-label="Theme">
+							<button type="button" class="seg-btn" data-theme-value="light">Light</button>
+							<button type="button" class="seg-btn" data-theme-value="dark">Dark</button>
+							<button type="button" class="seg-btn" data-theme-value="pop">Pop</button>
+						</div>
+					</div>
+					<div class="form-field">
+						<div class="slider-header">
+							<span class="field-label">Sound Volume</span>
+							<span class="slider-value" id="quick-volume-label">75%</span>
+						</div>
+						<div class="audio-row">
+							<label class="switch-control" aria-label="Sound Enabled">
+								<input type="checkbox" id="quick-sound-enabled" checked>
+								<span class="switch-track"></span>
+							</label>
+							<input type="range" class="volume-slider" id="quick-sound-volume" min="0" max="100" step="5" value="75" aria-label="Sound Volume">
+						</div>
+					</div>
+				</div>
+				<div class="modal-actions">
+					<button type="button" class="btn-secondary" data-close-modal="quick-settings-modal">Close</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- About モーダル -->
+		<div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+			<div class="modal-card about-card">
+				<div class="modal-header">
+					<h2 class="modal-title" id="about-title">About</h2>
+					<button type="button" class="modal-close-btn" data-close-modal="about-modal" aria-label="Close">&times;</button>
+				</div>
+				<div class="about-hero">
+					<img class="about-icon" src="./icons/icon-192.png" alt="Ultima 4 in a Row Icon" width="72" height="72">
+					<div class="about-hero-text">
+						<p class="about-app-name">Ultima 4 in a Row</p>
+						<p class="about-version" id="about-version"></p>
+					</div>
+				</div>
+				<p class="about-tip">Drag across columns and release to drop a disc. Drag outside the board before releasing to cancel.</p>
+				<p class="about-copy" id="about-copyright"></p>
+				<div class="modal-actions">
+					<button type="button" class="btn-secondary" data-close-modal="about-modal">Close</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Confirm Dialog -->
+		<div class="modal-backdrop confirm-layer" id="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-message" hidden>
+			<div class="modal-card confirm-card">
+				<p class="confirm-message" id="confirm-message">Are you sure?</p>
+				<div class="modal-actions split">
+					<button type="button" class="btn-secondary" id="confirm-cancel">Cancel</button>
+					<button type="button" class="btn-primary-compact" id="confirm-ok">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script defer src="./dist/game.bundle.js"></script>
 </body>
 
 </html>
