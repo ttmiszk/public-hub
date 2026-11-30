@@ -1,25 +1,30 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
+	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Ultima Shooter</title>
-    <!-- Google Fonts: Outfit -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- Three.js (Local) -->
-    <script src="js/lib/three.min.js"></script>
-    
-    <!-- Three.js Post-Processing (Local) -->
-    <script src="js/lib/EffectComposer.js"></script>
-    <script src="js/lib/RenderPass.js"></script>
-    <script src="js/lib/ShaderPass.js"></script>
-    <script src="js/lib/CopyShader.js"></script>
-    <script src="js/lib/LuminosityHighPassShader.js"></script>
-    <script src="js/lib/UnrealBloomPass.js"></script>
+	<meta name="description" content="Three.jsを用いた完全オフライン・PWA対応3D縦スクロールシューティングゲーム">
+	<meta name="theme-color" content="#00f0ff">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="UltimaShot">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<title>Ultima Shooter</title>
+	<link rel="manifest" href="./manifest.json">
+	<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+	<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+	<link rel="stylesheet" href="./css/style.css">
+
+	<!-- Three.js & Post-Processing (Local / 完全オフライン同梱) -->
+	<script src="./js/lib/three.min.js" defer></script>
+	<script src="./js/lib/EffectComposer.js" defer></script>
+	<script src="./js/lib/RenderPass.js" defer></script>
+	<script src="./js/lib/ShaderPass.js" defer></script>
+	<script src="./js/lib/CopyShader.js" defer></script>
+	<script src="./js/lib/LuminosityHighPassShader.js" defer></script>
+	<script src="./js/lib/UnrealBloomPass.js" defer></script>
 </head>
 <body>
     <!-- 画面フェード用要素 -->
@@ -249,7 +254,7 @@
     </div>
 
     <!-- FPS表示用カウンター -->
-    <div id="fps-counter" style="position: absolute; left: 15px; bottom: 15px; color: #ffffff; font-size: 13px; font-family: Outfit, monospace; z-index: 999; pointer-events: none; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);" class="hidden"></div>
+    <div id="fps-counter" style="position: absolute; left: 15px; bottom: 15px; color: #ffffff; font-size: 13px; font-family: var(--font-mono); z-index: 999; pointer-events: none; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);" class="hidden"></div>
 
     <!-- ランキングモーダル -->
     <div id="ranking-modal" class="modal-overlay hidden">
@@ -292,35 +297,7 @@
         </div>
     </div>
 
-	<!-- JSファイルの読み込み (依存順 / ローカル実行のため ES Modules 不使用) -->
-	<script src="js/audioData.js"></script>
-	<script src="js/audioManager.js"></script>
-	<script src="js/config.js"></script>
-	<script src="js/caveGenerator.js"></script>
-	<script src="js/inputManager.js"></script>
-	<script src="js/touchController.js"></script>
-	<script src="js/cameraController.js"></script>
-	<script src="js/objectPool.js"></script>
-	<script src="js/materialLibrary.js"></script>
-	<script src="js/renderer.js"></script>
-	<script src="js/playerModel.js"></script>
-	<script src="js/player.js"></script>
-	<script src="js/bullet.js"></script>
-	<script src="js/enemyModel.js"></script>
-	<script src="js/enemy.js"></script>
-	<script src="js/enemySpawner.js"></script>
-	<script src="js/item.js"></script>
-	<script src="js/effect.js"></script>
-	<script src="js/stageManager.js"></script>
-	<script src="js/obstacle.js"></script>
-	<script src="js/bossModel.js"></script>
-	<script src="js/boss.js"></script>
-	<script src="js/scoreManager.js"></script>
-	<script src="js/entityManager.js"></script>
-	<script src="js/collisionManager.js"></script>
-	<script src="js/debugManager.js"></script>
-	<script src="js/uiManager.js"></script>
-	<script src="js/game.js"></script>
-	<script src="js/main.js"></script>
+	<!-- アプリケーション本体 (esbuild 単一 IIFE バンドル / file:// 直接起動対応) -->
+	<script src="./dist/app.bundle.js" defer></script>
 </body>
 </html>

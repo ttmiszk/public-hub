@@ -1,6 +1,6 @@
-# Ultima Shooter (v0.1.2)
+# Ultima Shooter
 
-Webブラウザ上で動作する、Three.js を用いた 3D 縦スクロールシューティングゲームです。
+Webブラウザ上で動作する、Three.js を用いた完全オフライン・PWA 対応の 3D 縦スクロールシューティングゲームです。
 
 © 2026 Ultima Architect Inc.
 
@@ -8,15 +8,17 @@ Webブラウザ上で動作する、Three.js を用いた 3D 縦スクロール�
 
 ## 概要
 
-HTML / CSS / JavaScript、Three.js (r128)、および Web Audio API を使用して構築されています。  
-外部のビルドツール（Node.js / Webpack 等）やローカルサーバーは不要で、ES Modules を使わない依存順読み込み構成のため、`src/index.html` をブラウザ（Google Chrome, Firefox, Edge 等）で直接開くだけですぐにプレイできます。
+HTML5 / CSS3 / JavaScript (ES Modules)、Three.js (r128 ローカル同梱)、および Web Audio API を使用して構築されています。  
+開発時のみ `esbuild` で単一 IIFE バンドル（`src/dist/app.bundle.js`）を生成する構成のため、**実行時は Node.js もローカルサーバーも外部通信も一切不要**です。`src/index.html`（または配布パッケージの `dist/index.html`）をブラウザで直接開くだけですぐにプレイでき、HTTPS / `localhost` 配信時は PWA としてインストール・オフラインキャッシュ起動にも対応します。
 
 ---
 
 ## 主な特徴
 
-- **ピュアフロントエンド（非ビルド・ローカル実行対応）**: ES Modules 不使用の生 JavaScript (ES6+) 構成。`index.html` を開くだけで即時起動。
-- **責務分離されたモジュールアーキテクチャ**: `Game` をオーケストレーターとし、`EntityManager` / `CollisionManager` / `UIManager` / `DebugManager` / `ScoreManager` / `TouchController` / `MaterialLibrary` 等に責務を分割した高い保守性・拡張性。
+- **完全オフライン & PWA 対応**:
+  - 外部 CDN や Google Fonts へのネットワーク通信ゼロ。`src/index.html` の `file://` 直接起動でエラーなく即時起動。
+  - HTTPS / `localhost` 配信時は Web App Manifest と Service Worker によりインストール・全アセット（Three.js・BGM 含む）キャッシュ起動に対応（`file://` 起動時は Service Worker 登録を安全にスキップ）。
+- **責務分離された ES Modules アーキテクチャ**: `Game` をオーケストレーターとし、`EntityManager` / `CollisionManager` / `UIManager` / `DebugManager` / `ScoreManager` / `TouchController` / `MaterialLibrary` 等に責務を分割した高い保守性・拡張性。
 - **高品質 3D モデリング & PBR シェーディング**:
   - プロシージャル IBL 環境マップ・PBR テクスチャ（パネルライン／岩肌バンプ＆ラフネス）および FPS に応じた動的画質調整を搭載。
   - 次世代ステルス戦闘機モデルの自機・回転ハニカム SF シールドバリア、ハードサーフェス造形の敵機 6 種・大型ボス 3 体・4 種アイテムを構築。
@@ -41,17 +43,36 @@ HTML / CSS / JavaScript、Three.js (r128)、および Web Audio API を使用し
 
 ## 遊び方
 
-### 起動方法
+### 起動方法（オフライン直接起動）
 
 1. 本リポジトリをローカルにクローンまたはダウンロードします。
-2. `src/index.html`（またはビルド済みの `dist/index.html`）をブラウザで直接開いてください。
+2. `src/index.html`（または配布パッケージの `dist/index.html`）をブラウザで直接開くだけでプレイできます（サーバー不要・外部通信ゼロ）。
 
-### 配布パッケージのビルド（任意）
+### 開発・ビルド・配布パッケージ生成（開発者向け）
 
-Windows 環境では以下のスクリプトを実行すると、`src/` 一式と `LICENSE` / `README.md` をまとめたリリース用パッケージを `dist/` に出力できます。
+開発やリリース配布パッケージ生成には Node.js (v20+) を使用します。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/build.ps1
+```bash
+# 初回のみ依存パッケージ（esbuild）をインストール
+npm install
+
+# PWA アイコン生成（src/icons/ へ SVG / PNG を生成）
+npm run build:icons
+
+# 開発ビルド（src/dist/app.bundle.js + sourcemap + バージョン同期）
+npm run build
+
+# 開発中の自動再ビルド（ファイル監視）
+npm run watch
+
+# 単体テスト実行
+npm test
+
+# リリース配布パッケージ出力（dist/ フォルダへ実行必須ファイルとドキュメントを出力）
+npm run build:dist
+
+# リリース配布用 ZIP パッケージ出力（release/ultima-shooter-v<version>.zip）
+npm run build:zip
 ```
 
 ---
@@ -139,52 +160,75 @@ powershell -ExecutionPolicy Bypass -File scripts/build.ps1
 
 ```text
 ultima-shooter/
+├── AGENTS.md                     # AI協働開発ガイド・作業起点
+├── CHANGELOG.md                  # 変更履歴（Keep a Changelog 形式）
+├── DESIGN.md                     # 詳細設計書
 ├── LICENSE                       # ライセンス情報 (MIT)
-├── README.md                     # プロジェクトドキュメント
+├── PLAN.md                       # フェーズ別開発計画
+├── README.md                     # プロジェクト説明書（本ファイル）
+├── TODO.md                       # ロードマップ・将来拡張アイデア
+├── package.json                  # 開発ビルド・テスト・バージョン管理
 ├── scripts/
-│   └── build.ps1                 # dist/ 出力用ビルドスクリプト
-├── src/
-│   ├── index.html                # ゲームエントリーポイント（コックピットMFD・タッチUI含む）
-│   ├── assets/                   # BGM音声アセット (bgm_stage*.mp3 / bgm_boss*.mp3)
-│   ├── css/
-│   │   └── style.css             # UIスタイル・レスポンシブ・コックピットMFD & タッチUI定義
-│   └── js/
-│       ├── main.js               # エントリーポイント・初期化
-│       ├── game.js               # メインゲームループ・状態遷移・各マネージャー統括
-│       ├── config.js             # ゲーム定数・ステージ・難易度パラメータ設定
-│       ├── entityManager.js      # 弾・敵・アイテム・障害物・ボス・洞窟壁の統合管理
-│       ├── collisionManager.js   # 当たり判定（球体・ボスビーム・バリア・クリスタル障害物・アイテム取得）
-│       ├── uiManager.js          # タイトル/通常HUD/コックピットMFD/ポーズ/ゲームオーバー/モーダル制御
-│       ├── debugManager.js       # デバッグパネル・チート判定・FPS計測・ショートカット管理
-│       ├── scoreManager.js       # ハイスコア & TOP 10 ランキングの localStorage 永続化
-│       ├── stageManager.js       # ステージ進行・テーマ適用・ボス出現・周回遷移管理
-│       ├── inputManager.js       # キーボード・ゲームパッド・タッチ入力の抽象化統合
-│       ├── touchController.js    # モバイル向け仮想ジョイスティック & タッチボタン制御
-│       ├── materialLibrary.js    # プロシージャルIBL環境マップ・PBRテクスチャ・共通ロフト造形
-│       ├── renderer.js           # Three.js レンダラー・ポストプロセス・動的画質・レスポンシブFOV
-│       ├── cameraController.js   # 3視点切替（追尾/中央固定/コックピット）・ロール演出・シェイク
-│       ├── playerModel.js        # 自機（次世代ステルス戦闘機）3Dモデルビルダー
-│       ├── player.js             # 自機移動・射撃・回転ハニカムバリア・壁面バウンド・状態管理
-│       ├── enemyModel.js         # 敵機 (TYPE-A〜F) ハードサーフェス3Dモデルビルダー
-│       ├── enemy.js              # 敵機 (TYPE-A〜F) ロジック
-│       ├── enemySpawner.js       # 敵ウェーブ・スポーンパターン制御
-│       ├── bossModel.js          # ステージボス3体の大型3Dモデルビルダー
-│       ├── boss.js               # ボス行動パターン・フェーズ・極太ビーム制御
-│       ├── bullet.js             # 自機弾・敵弾ロジック
-│       ├── item.js               # アイテム (HEAL, BULLET, POWERUP, BARRIER) 3Dモデル＆挙動
-│       ├── obstacle.js           # 浮遊岩の3D生成・遠距離フェードイン・移動制御
-│       ├── caveGenerator.js      # プロシージャル洞窟地形・断面計算・発光クリスタル鉱脈障害物生成
-│       ├── effect.js             # パーティクル・衝撃波リング・爆発演出
-│       ├── audioManager.js       # Web Audio API 音声再生エンジン
-│       ├── audioData.js          # 効果音・BGMプリセットデータ
-│       ├── objectPool.js         # GC最適化用汎用オブジェクトプール
-│       └── lib/                  # Three.js 本体 & Post-Processing ライブラリ
-└── dist/                         # リリース用ビルド出力先
+│   ├── build.mjs                 # esbuild 単一 IIFE バンドル + バージョン同期
+│   ├── build-dist.mjs            # dist/ および release/*.zip 配布パッケージ生成
+│   └── generate-icons.mjs        # 外部依存ゼロの PWA アイコン生成
+├── tests/
+│   └── sample.test.mjs           # Node.js 標準単体テスト
+├── dist/                         # リリース配布用出力先（npm run build:dist）
+├── release/                      # リリース配布用 ZIP 出力先（npm run build:zip）
+└── src/                          # アプリ本体（file:// 直接起動 & PWA 配信対象）
+    ├── index.html                # ゲームエントリーポイント（PWA・コックピットMFD・タッチUI含む）
+    ├── manifest.json             # Web App Manifest
+    ├── sw.js                     # Service Worker（全アセットプリキャッシュ・自動バージョン同期）
+    ├── icons/                    # PWA アイコン (icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png)
+    ├── assets/                   # BGM音声アセット (bgm_stage*.mp3 / bgm_boss*.mp3)
+    ├── css/
+    │   └── style.css             # UIスタイル・レスポンシブ・コックピットMFD & タッチUI定義
+    ├── dist/
+    │   └── app.bundle.js         # esbuild 出力の単一 IIFE バンドル
+    └── js/
+        ├── main.js               # エントリーポイント・バージョン同期・PWA登録・初期化
+        ├── pwa.js                # プロトコル判定付き Service Worker 安全登録
+        ├── game.js               # メインゲームループ・状態遷移・各マネージャー統括
+        ├── config.js             # APP_CONFIG / GameState / GameConfig（ゲーム定数一元管理）
+        ├── entityManager.js      # 弾・敵・アイテム・障害物・ボス・洞窟壁の統合管理
+        ├── collisionManager.js   # 当たり判定（球体・ボスビーム・バリア・クリスタル障害物・アイテム取得）
+        ├── uiManager.js          # タイトル/通常HUD/コックピットMFD/ポーズ/ゲームオーバー/モーダル制御
+        ├── debugManager.js       # デバッグパネル・チート判定・FPS計測・ショートカット管理
+        ├── scoreManager.js       # ハイスコア & TOP 10 ランキングの localStorage 永続化
+        ├── stageManager.js       # ステージ進行・テーマ適用・ボス出現・周回遷移管理
+        ├── inputManager.js       # キーボード・ゲームパッド・タッチ入力の抽象化統合
+        ├── touchController.js    # モバイル向け仮想ジョイスティック & タッチボタン制御
+        ├── materialLibrary.js    # プロシージャルIBL環境マップ・PBRテクスチャ・共通ロフト造形
+        ├── renderer.js           # Three.js レンダラー・ポストプロセス・動的画質・レスポンシブFOV
+        ├── cameraController.js   # 3視点切替（追尾/中央固定/コックピット）・ロール演出・シェイク
+        ├── playerModel.js        # 自機（次世代ステルス戦闘機）3Dモデルビルダー
+        ├── player.js             # 自機移動・射撃・回転ハニカムバリア・壁面バウンド・状態管理
+        ├── enemyModel.js         # 敵機 (TYPE-A〜F) ハードサーフェス3Dモデルビルダー
+        ├── enemy.js              # 敵機 (TYPE-A〜F) ロジック
+        ├── enemySpawner.js       # 敵ウェーブ・スポーンパターン制御
+        ├── bossModel.js          # ステージボス3体の大型3Dモデルビルダー
+        ├── boss.js               # ボス行動パターン・フェーズ・極太ビーム制御
+        ├── bullet.js             # 自機弾・敵弾ロジック
+        ├── item.js               # アイテム (HEAL, BULLET, POWERUP, BARRIER) 3Dモデル＆挙動
+        ├── obstacle.js           # 浮遊岩の3D生成・遠距離フェードイン・移動制御
+        ├── caveGenerator.js      # プロシージャル洞窟地形・断面計算・発光クリスタル鉱脈障害物生成
+        ├── effect.js             # パーティクル・衝撃波リング・爆発演出
+        ├── audioManager.js       # Web Audio API 音声再生エンジン
+        ├── audioData.js          # 効果音・BGMプリセットデータ
+        ├── objectPool.js         # GC最適化用汎用オブジェクトプール
+        └── lib/                  # Three.js (r128) 本体 & Post-Processing ローカル同梱ライブラリ
 ```
+
+---
+
+## 変更履歴
+
+バージョンごとの詳細な変更履歴は [CHANGELOG.md](./CHANGELOG.md) を参照してください。
 
 ---
 
 ## ライセンス & コピーライト
 
-- **License**: MIT License
+- **License**: [MIT License](./LICENSE)
 - **Copyright**: © 2026 Ultima Architect Inc.
