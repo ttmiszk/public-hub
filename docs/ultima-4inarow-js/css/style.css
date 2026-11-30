@@ -232,9 +232,10 @@ body {
 .player-name {
 	font-size: clamp(0.76rem, 1.75vmin, 0.98rem);
 	font-weight: 700;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	line-height: 1.2;
+	white-space: normal;
+	word-break: keep-all;
+	overflow-wrap: break-word;
 }
 
 .turn-dot {
@@ -339,6 +340,19 @@ body {
 	.hud-tools {
 		grid-column: 1;
 		justify-self: end;
+	}
+}
+
+/* 極狭ビューポートではカード内余白を最適化し、AI AUTO (Lv.X) 等の全表記を2行で確実に表示する */
+@media (max-width: 480px) {
+	.player-card {
+		gap: 6px;
+		padding: 7px 9px;
+	}
+
+	.player-name {
+		font-size: 0.78rem;
+		line-height: 1.18;
 	}
 }
 
@@ -649,15 +663,6 @@ body {
 	letter-spacing: -0.01em;
 }
 
-.setup-subtitle {
-	margin: 2px 0 0;
-	font-size: clamp(0.7rem, 1.4vmin, 0.86rem);
-	font-weight: 600;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--text-secondary);
-}
-
 .setup-form {
 	display: flex;
 	flex-direction: column;
@@ -721,15 +726,7 @@ body {
 	}
 
 	.setup-header {
-		display: flex;
-		align-items: baseline;
-		justify-content: center;
-		gap: 10px;
 		margin-bottom: clamp(6px, 1.4dvh, 12px);
-	}
-
-	.setup-subtitle {
-		margin: 0;
 	}
 
 	.setup-columns {
@@ -1176,7 +1173,7 @@ body {
 
 .stats-kpi-grid {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: 1fr 1.35fr 0.85fr 1fr;
 	gap: clamp(6px, 1.2vmin, 10px);
 }
 
@@ -1184,16 +1181,19 @@ body {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	justify-content: center;
 	padding: clamp(7px, 1.1dvh, 11px) 6px;
 	border-radius: 12px;
 	background: var(--surface-inset);
 	text-align: center;
+	min-width: 0;
 }
 
 .kpi-value {
-	font-size: clamp(0.86rem, 1.85vmin, 1.05rem);
+	font-size: clamp(0.84rem, 1.8vmin, 1.05rem);
 	font-weight: 800;
 	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
 .kpi-label {
@@ -1201,6 +1201,7 @@ body {
 	font-size: clamp(0.62rem, 1.2vmin, 0.72rem);
 	color: var(--text-secondary);
 	font-weight: 600;
+	white-space: nowrap;
 }
 
 .level-stats-grid {
@@ -1219,6 +1220,7 @@ body {
 	border: 1px solid transparent;
 	opacity: 0.56;
 	font-variant-numeric: tabular-nums;
+	min-width: 0;
 }
 
 .level-chip.played {
@@ -1229,11 +1231,31 @@ body {
 .level-chip-title {
 	font-size: clamp(0.64rem, 1.25vmin, 0.74rem);
 	font-weight: 800;
+	white-space: nowrap;
 }
 
 .level-chip-record {
 	font-size: clamp(0.62rem, 1.2vmin, 0.72rem);
 	color: var(--text-secondary);
+	white-space: nowrap;
+}
+
+/* 狭幅ビューポートでは KPI を2x2、Lv.1〜10 を2x5横長チップへ自動切替し、数値の途中折り返しを防止する */
+@media (max-width: 480px) {
+	.stats-kpi-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.level-stats-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 5px 6px;
+	}
+
+	.level-chip {
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 6px 10px;
+	}
 }
 
 .stats-feedback {
