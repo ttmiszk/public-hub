@@ -122,7 +122,7 @@
 					</div>
 					<span class="result-rating" id="result-rating" hidden></span>
 				</div>
-				<button type="button" class="banner-close" id="btn-banner-close" aria-label="Dismiss">&times;</button>
+				<button type="button" class="banner-close" id="btn-banner-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
 			</div>
 
 			<!-- 下部コンパクト操作バー -->
@@ -156,11 +156,11 @@
 			<div class="modal-card setup-card">
 				<div class="setup-header">
 					<h1 class="setup-title" id="setup-title">Ultima Reversi</h1>
-					<span class="setup-subtitle" id="setup-version-badge">v1.0.0</span>
 				</div>
 
 				<form id="setup-form" class="setup-form">
-					<div class="setup-columns">
+					<div class="setup-scroll-body">
+						<div class="setup-columns">
 						<div class="setup-col-primary">
 							<div class="form-field">
 								<span class="field-label">Board Size</span>
@@ -268,6 +268,7 @@
 							</div>
 						</div>
 					</div>
+					</div>
 
 					<p class="status-feedback" id="setup-feedback" role="status" aria-live="polite" hidden></p>
 
@@ -295,7 +296,7 @@
 							<button type="button" class="seg-btn active" data-lang-value="en">EN</button>
 							<button type="button" class="seg-btn" data-lang-value="jp">JP</button>
 						</div>
-						<button type="button" class="modal-close-btn" data-close-modal="rule-modal" aria-label="Close">&times;</button>
+						<button type="button" class="modal-close-btn" data-close-modal="rule-modal" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
 					</div>
 				</div>
 
@@ -364,7 +365,7 @@
 			<div class="modal-card quick-settings-card">
 				<div class="modal-header">
 					<h2 class="modal-title" id="quick-settings-title">Theme &amp; Audio</h2>
-					<button type="button" class="modal-close-btn" data-close-modal="quick-settings-modal" aria-label="Close">&times;</button>
+					<button type="button" class="modal-close-btn" data-close-modal="quick-settings-modal" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
 				</div>
 
 				<div class="quick-settings-body">
@@ -403,7 +404,7 @@
 			<div class="modal-card stats-card">
 				<div class="modal-header">
 					<h2 class="modal-title" id="stats-title">Statistics</h2>
-					<button type="button" class="modal-close-btn" data-close-modal="stats-modal" aria-label="Close">&times;</button>
+					<button type="button" class="modal-close-btn" data-close-modal="stats-modal" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
 				</div>
 
 				<div class="stats-tabs-bar">
@@ -469,8 +470,8 @@
 
 				<div class="stats-footer">
 					<div class="stats-io-group">
-						<button type="button" class="btn-secondary btn-compact" id="btn-export-stats">Export JSON</button>
-						<button type="button" class="btn-secondary btn-compact" id="btn-import-stats">Import JSON</button>
+						<button type="button" class="btn-secondary btn-compact" id="btn-export-stats">Export</button>
+						<button type="button" class="btn-secondary btn-compact" id="btn-import-stats">Import</button>
 					</div>
 					<div class="stats-reset-group">
 						<button type="button" class="btn-danger btn-compact" id="btn-reset-size-stats">Reset 8&times;8</button>
@@ -498,17 +499,23 @@
 		<div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
 			<div class="modal-card about-card">
 				<div class="modal-header">
-					<h2 class="modal-title" id="about-title">Ultima Reversi</h2>
-					<button type="button" class="modal-close-btn" data-close-modal="about-modal" aria-label="Close">&times;</button>
+					<h2 class="modal-title" id="about-title">About</h2>
+					<button type="button" class="modal-close-btn" data-close-modal="about-modal" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+				</div>
+				<div class="about-hero">
+					<img class="about-icon" src="./icons/icon-192.png" alt="Ultima Reversi Icon" width="72" height="72">
+					<div class="about-hero-text">
+						<p class="about-app-name">Ultima Reversi</p>
+						<p class="about-version" id="about-version">Version 1.0.0</p>
+					</div>
 				</div>
 				<div class="about-body">
-					<p class="about-version" id="about-version">Version 1.0.0</p>
-					<p class="about-desc">3D Reversi (Othello) with 10-level Alpha-Beta AI, Handicap &amp; Variant rules, and board-size Elo ratings. Works 100% offline.</p>
+					<p class="about-desc">Tap a highlighted cell, or drag across the board and release to place a stone. Drag outside the board to cancel.</p>
 					<p class="about-copyright" id="about-copyright">&copy; 2011-2026 Ultima Architect Inc.</p>
 					<p class="about-license">Released under the MIT License.</p>
 				</div>
 				<div class="modal-footer-end">
-					<button type="button" class="btn-primary" data-close-modal="about-modal">Close</button>
+					<button type="button" class="btn-secondary" data-close-modal="about-modal">Close</button>
 				</div>
 			</div>
 		</div>

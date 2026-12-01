@@ -25,6 +25,7 @@
 
 ### Changed
 - コアモデル（`Board` / `PlayerAI` 等）を既存思考ルーチン本体を保ったまま ES Modules 化し、Promise ベースの非同期思考インターフェースへ整理。
+- `PlayerAI` のサブツリー探索を完全同期化（ルート候補手のみ UI へ yield）し、C# 版準拠の Move Ordering・初心者評価関数（隅確定石評価・C打ち/X打ちペナルティ）・全滅評価・必勝読み Min ノード打ち切り・同点時ランダム性・最弱ルール開放度処理を復元して思考品質と速度を改善。
 - レスポンシブ HUD（`100dvh` / `env(safe-area-inset-*)` / `clamp()` / 狭幅時のプレイヤー名折り返し表示）および横長 2 カラム Game Setup・Theme & Audio・EN/JP 切替 Rule Description・Statistics モーダルを全面刷新。
 
 ### Fixed
