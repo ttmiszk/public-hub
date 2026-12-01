@@ -147,85 +147,87 @@
 				</div>
 
 				<form id="setup-form" class="setup-form">
-					<div class="setup-columns">
-						<div class="setup-col-primary">
-							<div class="setup-players-grid">
-								<div class="form-field">
-									<label class="field-label with-chip" for="setup-p1">
-										<span class="chip-badge p1 small" aria-hidden="true"></span>
-										<span>Player 1</span>
-									</label>
-									<select id="setup-p1" class="select-input">
-										<option value="human">Human</option>
-										<option value="ai-auto">AI Lv.AUTO (Match Rating)</option>
-										<option value="ai-1">AI Lv.1 (Easy)</option>
-										<option value="ai-2">AI Lv.2</option>
-										<option value="ai-3">AI Lv.3</option>
-										<option value="ai-4">AI Lv.4</option>
-										<option value="ai-5">AI Lv.5 (Normal)</option>
-										<option value="ai-6">AI Lv.6</option>
-										<option value="ai-7">AI Lv.7</option>
-										<option value="ai-8">AI Lv.8</option>
-										<option value="ai-9">AI Lv.9 (Hard)</option>
-										<option value="ai-10">AI Lv.10 (Expert)</option>
-									</select>
+					<div class="modal-body">
+						<div class="setup-columns">
+							<div class="setup-col-primary">
+								<div class="setup-players-grid">
+									<div class="form-field">
+										<label class="field-label with-chip" for="setup-p1">
+											<span class="chip-badge p1 small" aria-hidden="true"></span>
+											<span>Player 1</span>
+										</label>
+										<select id="setup-p1" class="select-input">
+											<option value="human">Human</option>
+											<option value="ai-auto">AI Lv.AUTO (Match Rating)</option>
+											<option value="ai-1">AI Lv.1 (Easy)</option>
+											<option value="ai-2">AI Lv.2</option>
+											<option value="ai-3">AI Lv.3</option>
+											<option value="ai-4">AI Lv.4</option>
+											<option value="ai-5">AI Lv.5 (Normal)</option>
+											<option value="ai-6">AI Lv.6</option>
+											<option value="ai-7">AI Lv.7</option>
+											<option value="ai-8">AI Lv.8</option>
+											<option value="ai-9">AI Lv.9 (Hard)</option>
+											<option value="ai-10">AI Lv.10 (Expert)</option>
+										</select>
+									</div>
+
+									<div class="form-field">
+										<label class="field-label with-chip" for="setup-p2">
+											<span class="chip-badge p2 small" aria-hidden="true"></span>
+											<span>Player 2</span>
+										</label>
+										<select id="setup-p2" class="select-input">
+											<option value="human">Human</option>
+											<option value="ai-auto" selected>AI Lv.AUTO (Match Rating)</option>
+											<option value="ai-1">AI Lv.1 (Easy)</option>
+											<option value="ai-2">AI Lv.2</option>
+											<option value="ai-3">AI Lv.3</option>
+											<option value="ai-4">AI Lv.4</option>
+											<option value="ai-5">AI Lv.5 (Normal)</option>
+											<option value="ai-6">AI Lv.6</option>
+											<option value="ai-7">AI Lv.7</option>
+											<option value="ai-8">AI Lv.8</option>
+											<option value="ai-9">AI Lv.9 (Hard)</option>
+											<option value="ai-10">AI Lv.10 (Expert)</option>
+										</select>
+									</div>
 								</div>
 
 								<div class="form-field">
-									<label class="field-label with-chip" for="setup-p2">
-										<span class="chip-badge p2 small" aria-hidden="true"></span>
-										<span>Player 2</span>
-									</label>
-									<select id="setup-p2" class="select-input">
-										<option value="human">Human</option>
-										<option value="ai-auto" selected>AI Lv.AUTO (Match Rating)</option>
-										<option value="ai-1">AI Lv.1 (Easy)</option>
-										<option value="ai-2">AI Lv.2</option>
-										<option value="ai-3">AI Lv.3</option>
-										<option value="ai-4">AI Lv.4</option>
-										<option value="ai-5">AI Lv.5 (Normal)</option>
-										<option value="ai-6">AI Lv.6</option>
-										<option value="ai-7">AI Lv.7</option>
-										<option value="ai-8">AI Lv.8</option>
-										<option value="ai-9">AI Lv.9 (Hard)</option>
-										<option value="ai-10">AI Lv.10 (Expert)</option>
-									</select>
+									<label class="field-label" for="setup-alternate">Alternate First Move</label>
+									<div class="toggle-box">
+										<span class="field-hint">Swap who goes first each game</span>
+										<label class="switch-control" aria-label="Alternate First Move">
+											<input type="checkbox" id="setup-alternate" checked>
+											<span class="switch-track"></span>
+										</label>
+									</div>
 								</div>
 							</div>
 
-							<div class="form-field">
-								<label class="field-label" for="setup-alternate">Alternate First Move</label>
-								<div class="toggle-box">
-									<span class="field-hint">Swap who goes first each game</span>
-									<label class="switch-control" aria-label="Alternate First Move">
-										<input type="checkbox" id="setup-alternate" checked>
-										<span class="switch-track"></span>
-									</label>
+							<div class="setup-col-secondary">
+								<div class="form-field">
+									<span class="field-label">Theme</span>
+									<div class="segmented-control" id="setup-theme-group" role="group" aria-label="Theme">
+										<button type="button" class="seg-btn" data-theme-value="light">Light</button>
+										<button type="button" class="seg-btn" data-theme-value="dark">Dark</button>
+										<button type="button" class="seg-btn" data-theme-value="pop">Pop</button>
+									</div>
 								</div>
-							</div>
-						</div>
 
-						<div class="setup-col-secondary">
-							<div class="form-field">
-								<span class="field-label">Theme</span>
-								<div class="segmented-control" id="setup-theme-group" role="group" aria-label="Theme">
-									<button type="button" class="seg-btn" data-theme-value="light">Light</button>
-									<button type="button" class="seg-btn" data-theme-value="dark">Dark</button>
-									<button type="button" class="seg-btn" data-theme-value="pop">Pop</button>
-								</div>
-							</div>
-
-							<div class="form-field">
-								<div class="slider-header">
-									<span class="field-label">Sound</span>
-									<span class="slider-value" id="setup-volume-label">75%</span>
-								</div>
-								<div class="audio-row">
-									<label class="switch-control" aria-label="Sound Enabled">
-										<input type="checkbox" id="setup-sound-enabled" checked>
-										<span class="switch-track"></span>
-									</label>
-									<input type="range" class="volume-slider" id="setup-sound-volume" min="0" max="100" step="5" value="75" aria-label="Sound Volume">
+								<div class="form-field">
+									<div class="slider-header">
+										<span class="field-label">Sound</span>
+										<span class="slider-value" id="setup-volume-label">75%</span>
+									</div>
+									<div class="audio-row">
+										<label class="switch-control" aria-label="Sound Enabled">
+											<input type="checkbox" id="setup-sound-enabled" checked>
+											<span class="switch-track"></span>
+										</label>
+										<input type="range" class="volume-slider" id="setup-sound-volume" min="0" max="100" step="5" value="75" aria-label="Sound Volume">
+									</div>
 								</div>
 							</div>
 						</div>
@@ -255,50 +257,52 @@
 					<button type="button" class="modal-close-btn" data-close-modal="stats-modal" aria-label="Close">&times;</button>
 				</div>
 
-				<div class="stats-section">
-					<h3 class="stats-heading">Player Rating (vs AI)</h3>
-					<div class="rating-hero">
-						<div class="rating-hero-item rating-hero-main">
-							<span class="rating-hero-value" id="stat-rating">1000</span>
-							<span class="kpi-label">Rating</span>
+				<div class="modal-body">
+					<div class="stats-section">
+						<h3 class="stats-heading">Player Rating (vs AI)</h3>
+						<div class="rating-hero">
+							<div class="rating-hero-item rating-hero-main">
+								<span class="rating-hero-value" id="stat-rating">1000</span>
+								<span class="kpi-label">Rating</span>
+							</div>
+							<div class="rating-hero-item">
+								<span class="rating-hero-sub" id="stat-peak-rating">1000</span>
+								<span class="kpi-label">Peak</span>
+							</div>
+							<div class="rating-hero-item">
+								<span class="rating-hero-sub" id="stat-auto-level">Lv.2</span>
+								<span class="kpi-label">Auto Match</span>
+							</div>
 						</div>
-						<div class="rating-hero-item">
-							<span class="rating-hero-sub" id="stat-peak-rating">1000</span>
-							<span class="kpi-label">Peak</span>
-						</div>
-						<div class="rating-hero-item">
-							<span class="rating-hero-sub" id="stat-auto-level">Lv.2</span>
-							<span class="kpi-label">Auto Match</span>
+						<div class="rating-chart-wrap" id="stat-rating-chart" aria-label="Rating History Chart"></div>
+					</div>
+
+					<div class="stats-section">
+						<h3 class="stats-heading">vs AI Record</h3>
+						<div class="stats-kpi-grid">
+							<div class="kpi-box">
+								<span class="kpi-value" id="stat-win-rate">0%</span>
+								<span class="kpi-label">Win Rate</span>
+							</div>
+							<div class="kpi-box">
+								<span class="kpi-value" id="stat-wld">0/0/0</span>
+								<span class="kpi-label">W / L / D</span>
+							</div>
+							<div class="kpi-box">
+								<span class="kpi-value" id="stat-streak">0</span>
+								<span class="kpi-label">Streak</span>
+							</div>
+							<div class="kpi-box">
+								<span class="kpi-value" id="stat-best-streak">0</span>
+								<span class="kpi-label">Best Streak</span>
+							</div>
 						</div>
 					</div>
-					<div class="rating-chart-wrap" id="stat-rating-chart" aria-label="Rating History Chart"></div>
-				</div>
 
-				<div class="stats-section">
-					<h3 class="stats-heading">vs AI Record</h3>
-					<div class="stats-kpi-grid">
-						<div class="kpi-box">
-							<span class="kpi-value" id="stat-win-rate">0%</span>
-							<span class="kpi-label">Win Rate</span>
-						</div>
-						<div class="kpi-box">
-							<span class="kpi-value" id="stat-wld">0/0/0</span>
-							<span class="kpi-label">W / L / D</span>
-						</div>
-						<div class="kpi-box">
-							<span class="kpi-value" id="stat-streak">0</span>
-							<span class="kpi-label">Streak</span>
-						</div>
-						<div class="kpi-box">
-							<span class="kpi-value" id="stat-best-streak">0</span>
-							<span class="kpi-label">Best Streak</span>
-						</div>
+					<div class="stats-section">
+						<h3 class="stats-heading">vs AI by Level</h3>
+						<div class="level-stats-grid" id="stat-level-grid"></div>
 					</div>
-				</div>
-
-				<div class="stats-section">
-					<h3 class="stats-heading">vs AI by Level</h3>
-					<div class="level-stats-grid" id="stat-level-grid"></div>
 				</div>
 
 				<p class="stats-feedback" id="stats-feedback" role="status" aria-live="polite" hidden></p>
@@ -322,7 +326,7 @@
 					<h2 class="modal-title" id="quick-settings-title">Theme &amp; Audio</h2>
 					<button type="button" class="modal-close-btn" data-close-modal="quick-settings-modal" aria-label="Close">&times;</button>
 				</div>
-				<div class="quick-settings-body">
+				<div class="modal-body quick-settings-body">
 					<div class="form-field">
 						<span class="field-label">Theme</span>
 						<div class="segmented-control" id="quick-theme-group" role="group" aria-label="Theme">
@@ -358,15 +362,17 @@
 					<h2 class="modal-title" id="about-title">About</h2>
 					<button type="button" class="modal-close-btn" data-close-modal="about-modal" aria-label="Close">&times;</button>
 				</div>
-				<div class="about-hero">
-					<img class="about-icon" src="./icons/icon-192.png" alt="Ultima 4 in a Row Icon" width="72" height="72">
-					<div class="about-hero-text">
-						<p class="about-app-name">Ultima 4 in a Row</p>
-						<p class="about-version" id="about-version"></p>
+				<div class="modal-body">
+					<div class="about-hero">
+						<img class="about-icon" src="./icons/icon-192.png" alt="Ultima 4 in a Row Icon" width="72" height="72">
+						<div class="about-hero-text">
+							<p class="about-app-name">Ultima 4 in a Row</p>
+							<p class="about-version" id="about-version"></p>
+						</div>
 					</div>
+					<p class="about-tip">Drag across columns and release to drop a disc. Drag outside the board before releasing to cancel.</p>
+					<p class="about-copy" id="about-copyright"></p>
 				</div>
-				<p class="about-tip">Drag across columns and release to drop a disc. Drag outside the board before releasing to cancel.</p>
-				<p class="about-copy" id="about-copyright"></p>
 				<div class="modal-actions">
 					<button type="button" class="btn-secondary" data-close-modal="about-modal">Close</button>
 				</div>
@@ -376,7 +382,9 @@
 		<!-- Confirm Dialog -->
 		<div class="modal-backdrop confirm-layer" id="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-message" hidden>
 			<div class="modal-card confirm-card">
-				<p class="confirm-message" id="confirm-message">Are you sure?</p>
+				<div class="modal-body">
+					<p class="confirm-message" id="confirm-message">Are you sure?</p>
+				</div>
 				<div class="modal-actions split">
 					<button type="button" class="btn-secondary" id="confirm-cancel">Cancel</button>
 					<button type="button" class="btn-primary-compact" id="confirm-ok">OK</button>
