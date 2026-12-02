@@ -125,6 +125,9 @@ npm run build:release
 # 配布パッケージ生成（リリースビルド後、実行必須ファイルのみを dist/ へ出力）
 npm run build:dist
 
+# 配布用 ZIP パッケージ生成（dist/ 生成後、release/<name>-v<version>.zip を出力）
+npm run build:zip
+
 # PWA アプリアイコン（PNG 4種）の再生成
 npm run build:icons
 
@@ -147,7 +150,7 @@ ultima-4inarow-js/
 ├── package.json                # 開発時ビルド・配布・テスト設定
 ├── scripts/
 │   ├── build.mjs               # esbuild ビルド＆package.json バージョン一元注入スクリプト
-│   ├── build-dist.mjs          # dist/ リリース配布パッケージ生成スクリプト
+│   ├── build-dist.mjs          # dist/ 配布パッケージ＆ZIP生成スクリプト
 │   └── generate-icons.mjs      # PWA アイコン PNG 生成スクリプト
 ├── tests/                      # 自動単体テスト（node --test）
 │   ├── ai.test.mjs
@@ -157,6 +160,7 @@ ultima-4inarow-js/
 │   ├── storage.test.mjs
 │   └── view3d.test.mjs
 ├── dist/                       # リリース配布用出力（npm run build:dist で生成）
+├── release/                    # 配布用 ZIP 出力先（npm run build:zip で生成）
 └── src/                        # アプリ本体（単体で file:// 直接起動可能）
     ├── index.html
     ├── manifest.json
