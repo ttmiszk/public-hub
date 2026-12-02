@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<defs>
+		<linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#ccc2b1"/>
+			<stop offset="100%" stop-color="#c3b9a7"/>
+		</linearGradient>
+		<linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#f1ebe0"/>
+			<stop offset="100%" stop-color="#e6dfd1"/>
+		</linearGradient>
+		<linearGradient id="tileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#f3ede2"/>
+			<stop offset="100%" stop-color="#e8e1d4"/>
+		</linearGradient>
+		<filter id="frameShadow" x="-10%" y="-10%" width="124%" height="126%">
+			<feDropShadow dx="6" dy="8" stdDeviation="7" flood-color="#8a7f6f" flood-opacity="0.55"/>
+			<feDropShadow dx="-2" dy="-2" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.65"/>
+		</filter>
+		<filter id="tileShadow" x="-10%" y="-10%" width="128%" height="128%">
+			<feDropShadow dx="3.5" dy="4.5" stdDeviation="3.5" flood-color="#a89e8e" flood-opacity="0.48"/>
+			<feDropShadow dx="-2" dy="-2" stdDeviation="2" flood-color="#ffffff" flood-opacity="0.72"/>
+		</filter>
+	</defs>
+	<rect width="512" height="512" rx="96" fill="url(#bgGrad)"/>
+	<rect x="22" y="22" width="468" height="468" rx="72" fill="url(#frameGrad)" filter="url(#frameShadow)"/>
+	<rect x="48" y="48" width="416" height="416" rx="46" fill="#e3dbcc" stroke="#a89b87" stroke-opacity="0.55" stroke-width="3.5"/>
+	<rect x="64.0" y="64.0" width="119.3" height="119.3" rx="24" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+	<text x="123.7" y="146.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#655745">1</text>
+	<rect x="196.3" y="64.0" width="119.3" height="119.3" rx="24" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+	<text x="256.0" y="146.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#655745">2</text>
+	<rect x="328.7" y="64.0" width="119.3" height="119.3" rx="24" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+	<text x="388.3" y="146.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#655745">3</text>
+	<rect x="64.0" y="196.3" width="119.3" height="119.3" rx="24" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+	<text x="123.7" y="278.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#655745">4</text>
+	<rect x="196.3" y="196.3" width="119.3" height="119.3" rx="24" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+	<text x="256.0" y="278.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#655745">5</text>
+	<rect x="328.7" y="196.3" width="119.3" height="119.3" rx="24" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+	<text x="388.3" y="278.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#655745">6</text>
+	<rect x="64.0" y="328.7" width="119.3" height="119.3" rx="24" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+	<text x="123.7" y="410.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#655745">7</text>
+	<rect x="196.3" y="328.7" width="119.3" height="119.3" rx="24" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+	<text x="256.0" y="410.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#655745">8</text>
+	<rect x="330.7" y="330.7" width="115.3" height="115.3" rx="22" fill="#d8cfbf" fill-opacity="0.65"/>
+</svg>

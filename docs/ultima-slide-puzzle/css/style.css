@@ -1,7 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
-
 :root {
 	--app-title-text: "Ultima Slide Puzzle";
+	/* バージョン文字列は main.js 起動時に package.json 由来の APP_CONFIG.version で上書き同期される */
 	--version-text: "1.0.1";
 	--copyright-text: "© 2026 Ultima Architect Inc.";
 }
@@ -110,7 +109,7 @@
 }
 
 body {
-	font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Hiragino Sans", "Yu Gothic UI", sans-serif;
 	background-color: var(--bg-color);
 	color: var(--text-color);
 	transition: background-color 0.5s ease, color 0.5s ease;

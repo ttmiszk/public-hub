@@ -1,0 +1,31 @@
+{
+	"name": "Ultima Slide Puzzle",
+	"short_name": "UltimaPuzzle",
+	"description": "完全オフラインで動作するスライドパズルゲーム（3x3〜7x7・カスタム画像・3テーマ対応）",
+	"start_url": "./index.html",
+	"scope": "./",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#c8beac",
+	"theme_color": "#8c7b67",
+	"icons": [
+		{
+			"src": "./icons/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any maskable"
+		},
+		{
+			"src": "./icons/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any maskable"
+		},
+		{
+			"src": "./icons/icon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any maskable"
+		}
+	]
+}
