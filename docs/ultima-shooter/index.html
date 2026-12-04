@@ -27,58 +27,93 @@
 	<script src="./js/lib/UnrealBloomPass.js" defer></script>
 </head>
 <body>
-    <!-- 画面フェード用要素 -->
-    <div id="screen-fade" class="screen-fade"></div>
+	<!-- 画面フェード用要素 -->
+	<div id="screen-fade" class="screen-fade"></div>
 
-    <!-- ゲーム画面を描画するコンテナ -->
-    <div id="game-container"></div>
-    
-    <!-- UIなどのオーバーレイ -->
-    <div id="ui-container"></div>
+	<!-- ゲーム画面を描画するコンテナ -->
+	<div id="game-container"></div>
 
-    
-	<!-- 一人称コックピット視点オーバーレイ: 中央HUDコンバイナー（左右ショルダー支柱含む）＋3画面MFD計器盤 -->
+	<!-- UI・HUD・オーバーレイの主コンテナ -->
+	<div id="ui-container"></div>
+
+	<!-- 単一スロット演出バナー（STAGE START / PHASE SHIFT / COMBO MILESTONE / GRAZE） -->
+	<div id="event-banner-host" class="event-banner-host" aria-live="polite"></div>
+
+	<!-- マイクロフィードバック（GRAZE / ITEM などの軽量通知） -->
+	<div id="micro-feed-host" class="micro-feed-host" aria-hidden="true"></div>
+
+	<!-- 一人称コックピット視点オーバーレイ: 中央HUDコンバイナー＋3画面MFD計器盤 -->
 	<div id="cockpit-overlay" class="cockpit-overlay hidden" aria-hidden="true">
-		<!-- 1. 中央HUDコンバイナー（計器ベースまで延長された反射ガラスパネル＋左右ショルダー支柱＋画面厳密中央の照準レティクル） -->
+		<!-- 1. 中央HUDコンバイナー（反射ガラス＋左右ショルダー支柱＋姿勢/3Dカーブ先読み照準SVG） -->
 		<div id="cockpit-hud-combiner" class="cockpit-hud-combiner">
 			<div class="combiner-glass">
 				<div class="combiner-glass-glare"></div>
 				<div class="combiner-heading-bar">
 					<span id="cp-hud-stage">STG 01</span>
-					<span class="combiner-heading-sep">|</span>
+					<span class="combiner-heading-sep">/</span>
 					<span id="cp-hud-loop">LOOP 1</span>
-					<span class="combiner-heading-sep">|</span>
+					<span class="combiner-heading-sep">/</span>
 					<span id="cp-hud-weapon">WPN LV.1</span>
+					<span class="combiner-heading-sep">/</span>
+					<span id="cp-hud-combo" class="cp-hud-combo">x1.0</span>
 				</div>
-				<svg class="combiner-svg" viewBox="0 0 360 240">
+				<svg class="combiner-svg" viewBox="0 0 360 240" aria-hidden="true">
+					<!-- 上部ロール目盛り弧 -->
+					<path class="hud-roll-arc" d="M 116 42 A 84 84 0 0 1 244 42" />
+					<line class="hud-roll-tick" x1="180" y1="22" x2="180" y2="30" />
+					<line class="hud-roll-tick" x1="148" y1="28" x2="151" y2="35" />
+					<line class="hud-roll-tick" x1="212" y1="28" x2="209" y2="35" />
+					<line class="hud-roll-tick" x1="122" y1="42" x2="127" y2="48" />
+					<line class="hud-roll-tick" x1="238" y1="42" x2="233" y2="48" />
+					<polygon id="cp-roll-pointer" class="hud-roll-pointer" points="180,31 176,38 184,38" />
+
 					<!-- 姿勢連動グループ（自機のロール・ピッチに合わせてリアルタイム傾斜・上下） -->
 					<g id="cp-attitude-group" transform="translate(180, 120)">
 						<!-- 水平線バー -->
-						<line class="hud-horizon" x1="-110" y1="0" x2="-36" y2="0" />
-						<line class="hud-horizon" x1="36" y1="0" x2="110" y2="0" />
+						<line class="hud-horizon" x1="-112" y1="0" x2="-36" y2="0" />
+						<line class="hud-horizon" x1="36" y1="0" x2="112" y2="0" />
+						<line class="hud-horizon-tick" x1="-36" y1="0" x2="-36" y2="6" />
+						<line class="hud-horizon-tick" x1="36" y1="0" x2="36" y2="6" />
 						<!-- ピッチラダー（+10 / -10 / +20 / -20 度） -->
-						<polyline class="hud-pitch-up" points="-62,-36 -28,-36 -28,-30" />
-						<polyline class="hud-pitch-up" points="62,-36 28,-36 28,-30" />
-						<polyline class="hud-pitch-up" points="-46,-72 -24,-72 -24,-66" />
-						<polyline class="hud-pitch-up" points="46,-72 24,-72 24,-66" />
-						<polyline class="hud-pitch-down" points="-62,36 -28,36 -28,30" />
-						<polyline class="hud-pitch-down" points="62,36 28,36 28,30" />
-						<polyline class="hud-pitch-down" points="-46,72 -24,72 -24,66" />
-						<polyline class="hud-pitch-down" points="46,72 24,72 24,66" />
+						<polyline class="hud-pitch-up" points="-62,-34 -28,-34 -28,-28" />
+						<polyline class="hud-pitch-up" points="62,-34 28,-34 28,-28" />
+						<polyline class="hud-pitch-up" points="-44,-68 -22,-68 -22,-62" />
+						<polyline class="hud-pitch-up" points="44,-68 22,-68 22,-62" />
+						<polyline class="hud-pitch-down" points="-62,34 -28,34 -28,28" />
+						<polyline class="hud-pitch-down" points="62,34 28,34 28,28" />
+						<polyline class="hud-pitch-down" points="-44,68 -22,68 -22,62" />
+						<polyline class="hud-pitch-down" points="44,68 22,68 22,62" />
 					</g>
+
+					<!-- 3Dカーブ先読みフライトパスマーカー（洞窟の前方方向へ滑らかに誘導） -->
+					<g id="cp-curve-chevron" class="hud-curve-chevron" transform="translate(180, 120)">
+						<circle class="hud-fpm-ring" cx="0" cy="0" r="8" />
+						<line class="hud-fpm-wing" x1="-18" y1="0" x2="-8" y2="0" />
+						<line class="hud-fpm-wing" x1="8" y1="0" x2="18" y2="0" />
+						<line class="hud-fpm-wing" x1="0" y1="-15" x2="0" y2="-8" />
+					</g>
+
 					<!-- 固定ボアサイト照準レティクル -->
 					<circle class="hud-pipper-ring" cx="180" cy="120" r="24" />
-					<circle class="hud-pipper-dot" cx="180" cy="120" r="2.6" />
+					<circle class="hud-pipper-dot" cx="180" cy="120" r="2.4" />
 					<line class="hud-gun-cross" x1="180" y1="86" x2="180" y2="104" />
 					<line class="hud-gun-cross" x1="180" y1="136" x2="180" y2="154" />
 					<line class="hud-gun-cross" x1="146" y1="120" x2="164" y2="120" />
 					<line class="hud-gun-cross" x1="196" y1="120" x2="214" y2="120" />
+
 					<!-- 左右バンクブラケット -->
-					<polyline class="hud-bracket" points="32,76 22,76 22,164 32,164" />
-					<polyline class="hud-bracket" points="328,76 338,76 338,164 328,164" />
+					<polyline class="hud-bracket" points="30,72 20,72 20,168 30,168" />
+					<polyline class="hud-bracket" points="330,72 340,72 340,168 330,168" />
+					<line class="hud-bracket-tick" x1="20" y1="120" x2="27" y2="120" />
+					<line class="hud-bracket-tick" x1="333" y1="120" x2="340" y2="120" />
 				</svg>
+				<div class="combiner-curve-readout">
+					<span id="cp-hud-pitch">PT +00°</span>
+					<span id="cp-hud-bank">BK +00°</span>
+				</div>
 				<div class="combiner-bottom-readout">
 					<span id="cp-hud-shield" class="cp-hud-shield hidden">SHIELD ACTIVE</span>
+					<span id="cp-hud-boost" class="cp-hud-boost hidden">OVERBOOST</span>
 					<span id="cp-hud-low-ammo" class="cp-hud-warn hidden">LOW AMMO</span>
 				</div>
 			</div>
@@ -86,44 +121,63 @@
 			<div class="combiner-bracket right"></div>
 		</div>
 
-		<!-- 4. 重厚なグレアシールド＆3画面 MFD 計器盤ダッシュボード -->
+		<!-- 2. グレアシールド＆3画面 MFD 計器盤ダッシュボード -->
 		<div id="cockpit-dashboard" class="cockpit-dashboard">
 			<div class="glareshield-lip">
 				<div class="caution-lamp" id="cp-master-caution">MASTER CAUTION</div>
 				<div class="glareshield-center-notch"></div>
-				<div class="caution-lamp shield-lamp" id="cp-barrier-lamp">A-SHIELD</div>
+				<div class="glareshield-right-lamps">
+					<div class="caution-lamp boost-lamp" id="cp-boost-lamp">BOOST</div>
+					<div class="caution-lamp shield-lamp" id="cp-barrier-lamp">A-SHIELD</div>
+				</div>
 			</div>
 
 			<div class="cockpit-console-body">
-				<!-- 左 MFD: 戦術・ミッション・スコア -->
+				<!-- 左 MFD: ナビゲーション・3Dカーブ軌道レーダー・スコア -->
 				<div class="mfd-unit mfd-left">
 					<div class="mfd-bezel">
 						<div class="mfd-osb-col"><span></span><span></span><span></span></div>
 						<div class="mfd-screen">
 							<div class="mfd-scanlines"></div>
 							<div class="mfd-glass-sheen"></div>
-							<div class="mfd-title">NAV / TACTICAL</div>
-							<div class="mfd-row">
-								<span class="mfd-label" id="cp-stage-label">STAGE</span>
-								<span class="mfd-val cyan" id="cp-stage-val">01</span>
-							</div>
-							<div class="mfd-row">
-								<span class="mfd-label">POINT</span>
-								<span class="mfd-val gold" id="cp-point-val">0 / 150</span>
-							</div>
-							<div class="mfd-bar-track">
-								<div class="mfd-bar-fill gold" id="cp-point-bar" style="width: 0%;"></div>
+							<div class="mfd-title">NAV / COURSE RADAR</div>
+							<div class="mfd-nav-grid">
+								<div class="mfd-nav-radar">
+									<svg viewBox="0 0 64 56" class="mfd-radar-svg" aria-hidden="true">
+										<line x1="32" y1="4" x2="32" y2="52" class="mfd-radar-axis" />
+										<line x1="6" y1="28" x2="58" y2="28" class="mfd-radar-axis" />
+										<path id="cp-nav-curve-path" class="mfd-radar-course" d="M 32 50 Q 32 28 32 6" />
+										<polygon points="32,44 28,51 36,51" class="mfd-radar-ship" />
+									</svg>
+								</div>
+								<div class="mfd-nav-stats">
+									<div class="mfd-row">
+										<span class="mfd-label" id="cp-stage-label">STAGE</span>
+										<span class="mfd-val cyan" id="cp-stage-val">01</span>
+									</div>
+									<div class="mfd-row">
+										<span class="mfd-label">POINT</span>
+										<span class="mfd-val gold" id="cp-point-val">0 / 150</span>
+									</div>
+									<div class="mfd-bar-track">
+										<div class="mfd-bar-fill gold" id="cp-point-bar" style="width: 0%;"></div>
+									</div>
+								</div>
 							</div>
 							<div class="mfd-row mfd-score-row">
 								<span class="mfd-label">SCORE</span>
 								<span class="mfd-val white" id="cp-score-val">000000</span>
+							</div>
+							<div class="mfd-row">
+								<span class="mfd-label">CHAIN</span>
+								<span class="mfd-val gold" id="cp-combo-val">0 (x1.0)</span>
 							</div>
 						</div>
 						<div class="mfd-osb-col"><span></span><span></span><span></span></div>
 					</div>
 				</div>
 
-				<!-- 中央 MFD: 機体インテグリティ (LIFE) & ボスロックオン計器 -->
+				<!-- 中央 MFD: 機体インテグリティ (HULL / SHIELD / BOOST) & ボスロックオン計器 -->
 				<div class="mfd-unit mfd-center">
 					<div class="mfd-bezel">
 						<div class="mfd-screen mfd-screen-center">
@@ -131,16 +185,30 @@
 							<div class="mfd-glass-sheen"></div>
 							<div class="mfd-title">AIRFRAME / INTEGRITY</div>
 							<div class="mfd-row">
-								<span class="mfd-label">HULL LIFE</span>
+								<span class="mfd-label">HULL ARMOR</span>
 								<span class="mfd-val green" id="cp-life-val">100</span>
 							</div>
 							<div class="mfd-bar-track mfd-bar-lg">
 								<div class="mfd-bar-fill life" id="cp-life-bar" style="width: 100%;"></div>
 							</div>
+							<div class="mfd-sub-bars">
+								<div class="mfd-sub-bar-item">
+									<span class="mfd-mini-label">BOOST</span>
+									<div class="mfd-bar-track">
+										<div class="mfd-bar-fill boost" id="cp-boost-bar" style="width: 100%;"></div>
+									</div>
+								</div>
+								<div class="mfd-sub-bar-item">
+									<span class="mfd-mini-label">SHIELD</span>
+									<div class="mfd-bar-track">
+										<div class="mfd-bar-fill shield" id="cp-shield-bar" style="width: 0%;"></div>
+									</div>
+								</div>
+							</div>
 							<!-- ボス戦時のみ表示されるロックオンHP計器 -->
 							<div id="cp-boss-panel" class="cp-boss-panel hidden">
 								<div class="mfd-row">
-									<span class="mfd-label red">TGT LOCK</span>
+									<span class="mfd-label red" id="cp-boss-phase">TGT P1</span>
 									<span class="mfd-val red" id="cp-boss-name">BOSS</span>
 								</div>
 								<div class="mfd-bar-track boss-track">
@@ -152,7 +220,7 @@
 					</div>
 				</div>
 
-				<!-- 右 MFD: 武装・残弾 (AMMO) & 出力レベル (POWER) -->
+				<!-- 右 MFD: 武装・残弾 (AMMO) & 出力レベル (POWER) & システム -->
 				<div class="mfd-unit mfd-right">
 					<div class="mfd-bezel">
 						<div class="mfd-osb-col"><span></span><span></span><span></span></div>
@@ -176,6 +244,10 @@
 								<span class="power-cell"></span>
 								<span class="power-cell"></span>
 							</div>
+							<div class="mfd-row mfd-sys-row">
+								<span class="mfd-label">GFX</span>
+								<span class="mfd-val cyan" id="cp-quality-val">AUTO</span>
+							</div>
 						</div>
 						<div class="mfd-osb-col"><span></span><span></span><span></span></div>
 					</div>
@@ -191,88 +263,168 @@
 	<div id="touch-controls" class="touch-controls hidden" aria-hidden="true">
 		<div id="touch-joystick-zone" class="touch-joystick-zone">
 			<div id="touch-joystick-base" class="touch-joystick-base">
+				<svg class="touch-joystick-reticle" viewBox="0 0 120 120" aria-hidden="true">
+					<circle cx="60" cy="60" r="52" class="joy-ring-outer" />
+					<circle cx="60" cy="60" r="30" class="joy-ring-inner" />
+					<line x1="60" y1="6" x2="60" y2="18" class="joy-tick" />
+					<line x1="60" y1="102" x2="60" y2="114" class="joy-tick" />
+					<line x1="6" y1="60" x2="18" y2="60" class="joy-tick" />
+					<line x1="102" y1="60" x2="114" y2="60" class="joy-tick" />
+				</svg>
 				<div id="touch-joystick-knob" class="touch-joystick-knob"></div>
 			</div>
 		</div>
 		<div class="touch-top-right-group">
-			<button id="touch-camera-btn" type="button" class="touch-camera-btn" aria-label="Change Camera">CAM</button>
-			<button id="touch-pause-btn" type="button" class="touch-pause-btn" aria-label="Pause">II</button>
+			<button id="touch-camera-btn" type="button" class="touch-util-btn touch-camera-btn" aria-label="Change Camera">CAM</button>
+			<button id="touch-pause-btn" type="button" class="touch-util-btn touch-pause-btn" aria-label="Pause">II</button>
 		</div>
 		<div class="touch-action-group">
-			<button id="touch-fire-btn" type="button" class="touch-fire-btn">FIRE</button>
+			<button id="touch-boost-btn" type="button" class="touch-boost-btn" aria-label="Boost">BOOST</button>
+			<button id="touch-fire-btn" type="button" class="touch-fire-btn" aria-label="Fire">FIRE</button>
 		</div>
 	</div>
 
-	<!-- ボス接近アラート警告: ui-containerのinnerHTML書き換えに巻き込まれないよう独立配置 -->
-    <div id="boss-warning" class="boss-warning-flash">
-        WARNING<br><span style="font-size:1.6rem; color:#fff; font-weight:700; text-shadow:0 0 15px rgba(255,0,0,0.8);">BOSS APPROACHING</span>
-    </div>
+	<!-- ボス接近アラート警告: ui-containerの書き換えに巻き込まれないよう独立配置（単一バナー統合のため通常は非表示） -->
+	<div id="boss-warning" class="boss-warning-flash hidden" aria-hidden="true">
+		<div class="warning-stripe top"></div>
+		<div class="warning-body">
+			<div class="warning-kicker">HOSTILE SIGNATURE DETECTED</div>
+			<div class="warning-title">WARNING</div>
+			<div class="warning-sub">BOSS APPROACHING</div>
+		</div>
+		<div class="warning-stripe bottom"></div>
+	</div>
 
-    <!-- DEBUG MENU -->
-    <div id="debug-menu" class="debug-menu hidden">
-        <h3>DEBUG PANEL</h3>
-        
-        <!-- グループ1: ゲーム設定 -->
-        <div class="debug-group">
-            <div class="debug-row">
-                <label for="debug-stage">Start Stage:</label>
-                <select id="debug-stage">
-                    <option value="0">STAGE 1 (Grasslands)</option>
-                    <option value="1">STAGE 2 (Ocean)</option>
-                    <option value="2">STAGE 3 (Void Cave)</option>
-                </select>
-            </div>
-            <div class="debug-row">
-                <label for="debug-loop">Start Loop:</label>
-                <input type="number" id="debug-loop" min="1" value="1">
-            </div>
-            <div class="debug-row">
-                <label for="debug-seed">Cave Seed:</label>
-                <input type="number" id="debug-seed" placeholder="Default">
-            </div>
-            
-            <div class="debug-checkbox-grid">
-                <label class="checkbox-label"><input type="checkbox" id="debug-invincible"> Invincible Mode</label>
-                <label class="checkbox-label"><input type="checkbox" id="debug-maxpower"> Max Power Shot</label>
-                <label class="checkbox-label"><input type="checkbox" id="debug-instantboss"> Instant Boss Mode</label>
-                <label class="checkbox-label"><input type="checkbox" id="debug-bosskill-key"> Boss Kill (K)</label>
-                <label class="checkbox-label"><input type="checkbox" id="debug-gamepad"> Enable Gamepad</label>
-                <label class="checkbox-label"><input type="checkbox" id="debug-fps"> Show FPS</label>
-            </div>
-            
-            <div class="debug-group-actions">
-                <span id="debug-score-warning" class="debug-desc" style="color: #ffaa00; margin-right: auto; display: none;">⚠️ SCORE RECORDING DISABLED</span>
-                <button id="debug-reset-btn" class="debug-btn debug-reset-btn debug-btn-small">RESET</button>
-            </div>
-        </div>
+	<!-- パフォーマンス / FPS 控えめテレメトリバッジ -->
+	<div id="fps-counter" class="perf-badge hidden" aria-hidden="true"></div>
 
+	<!-- 設定モーダル (SETTINGS) -->
+	<div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+		<div class="tac-modal settings-modal-content">
+			<div class="tac-modal-header">
+				<div class="tac-modal-title-group">
+					<span class="tac-modal-kicker">SYSTEM CONFIGURATION</span>
+					<h2 id="settings-modal-title">SETTINGS</h2>
+				</div>
+				<span id="settings-active-tier" class="tac-chip">ACTIVE: HIGH</span>
+			</div>
+			<div id="settings-modal-body" class="settings-body">
+				<!-- UIManager が共通設定コントロールを生成・同期する -->
+			</div>
+			<div class="tac-modal-footer">
+				<button id="settings-close-btn" type="button" class="tac-btn primary">CLOSE</button>
+			</div>
+		</div>
+	</div>
 
-        <!-- フッター -->
-        <div class="debug-footer">
-            <button id="debug-close-btn" class="debug-btn">CLOSE</button>
-        </div>
-    </div>
+	<!-- DEBUG MENU (開発・検証用パネル) -->
+	<div id="debug-menu" class="debug-menu hidden" role="dialog" aria-modal="true" aria-label="Debug Panel">
+		<div class="debug-header">
+			<div>
+				<span class="tac-modal-kicker">DIAGNOSTICS &amp; SANDBOX</span>
+				<h3>DEBUG PANEL</h3>
+			</div>
+			<span id="debug-score-warning" class="debug-warn-chip" style="display: none;">SCORE LOCKED</span>
+		</div>
 
-    <!-- FPS表示用カウンター -->
-    <div id="fps-counter" style="position: absolute; left: 15px; bottom: 15px; color: #ffffff; font-size: 13px; font-family: var(--font-mono); z-index: 999; pointer-events: none; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);" class="hidden"></div>
+		<!-- グループ1: ゲーム設定 -->
+		<div class="debug-group">
+			<div class="debug-row">
+				<label for="debug-stage">Start Stage</label>
+				<select id="debug-stage">
+					<option value="0">STAGE 1 (Emerald Cave)</option>
+					<option value="1">STAGE 2 (Abyssal Rift)</option>
+					<option value="2">STAGE 3 (Void Fortress)</option>
+				</select>
+			</div>
+			<div class="debug-row">
+				<label for="debug-loop">Start Loop</label>
+				<input type="number" id="debug-loop" min="1" value="1">
+			</div>
+			<div class="debug-row">
+				<label for="debug-seed">Cave Seed</label>
+				<input type="number" id="debug-seed" placeholder="Default">
+			</div>
+			<div class="debug-row">
+				<label for="debug-quality">Quality Preset</label>
+				<select id="debug-quality">
+					<option value="AUTO">AUTO (Adaptive)</option>
+					<option value="ULTRA">ULTRA</option>
+					<option value="HIGH">HIGH</option>
+					<option value="MEDIUM">MEDIUM</option>
+					<option value="LOW">LOW</option>
+				</select>
+			</div>
 
-    <!-- ランキングモーダル -->
-    <div id="ranking-modal" class="modal-overlay hidden">
-        <div class="modal-content ranking-modal-content">
-            <div class="ranking-header">
-                <h2>TOP 10 RANKING</h2>
-                <button id="ranking-clear-btn" class="debug-btn debug-danger-btn debug-btn-small" style="margin:0;">CLEAR DATA</button>
-            </div>
+			<div class="debug-checkbox-grid">
+				<label class="checkbox-label"><input type="checkbox" id="debug-invincible"> Invincible Mode</label>
+				<label class="checkbox-label"><input type="checkbox" id="debug-maxpower"> Max Power Shot</label>
+				<label class="checkbox-label"><input type="checkbox" id="debug-instantboss"> Instant Boss Mode</label>
+				<label class="checkbox-label"><input type="checkbox" id="debug-bosskill-key"> Boss Kill (K)</label>
+				<label class="checkbox-label"><input type="checkbox" id="debug-gamepad"> Enable Gamepad</label>
+				<label class="checkbox-label"><input type="checkbox" id="debug-fps"> Show Telemetry</label>
+			</div>
+
+			<!-- 敵スポーンテスト（既存A〜F + Phase 5 新敵種G〜J） -->
+			<div class="debug-spawn-row">
+				<label for="debug-spawn-enemy-type">Spawn Enemy</label>
+				<div class="debug-spawn-controls">
+					<select id="debug-spawn-enemy-type">
+						<option value="A">A: Straight</option>
+						<option value="B">B: Zigzag</option>
+						<option value="C">C: Charger</option>
+						<option value="D">D: Shooter</option>
+						<option value="E">E: Sniper</option>
+						<option value="F">F: Helix</option>
+						<option value="G">G: Interceptor</option>
+						<option value="H">H: Shielder</option>
+						<option value="I">I: Sweeper</option>
+						<option value="J">J: Minelayer</option>
+					</select>
+					<button id="debug-spawn-enemy-btn" type="button" class="tac-btn small accent">SPAWN</button>
+				</div>
+			</div>
+
+			<!-- ライブテレメトリ（FPS / DrawCalls / 3Dカーブ曲率） -->
+			<div id="debug-telemetry-box" class="debug-telemetry-box">
+				<div class="debug-tele-item"><span>FPS / MS</span><strong id="dbg-tele-fps">-- / --</strong></div>
+				<div class="debug-tele-item"><span>TIER</span><strong id="dbg-tele-tier">--</strong></div>
+				<div class="debug-tele-item"><span>CALLS / TRI</span><strong id="dbg-tele-render">-- / --</strong></div>
+				<div class="debug-tele-item"><span>CURVE Y/P</span><strong id="dbg-tele-curve">-- / --</strong></div>
+			</div>
+
+			<div class="debug-group-actions">
+				<span id="debug-spawn-feedback" class="debug-desc"></span>
+				<button id="debug-reset-btn" type="button" class="tac-btn small danger">RESET</button>
+			</div>
+		</div>
+
+		<!-- フッター -->
+		<div class="debug-footer">
+			<button id="debug-close-btn" type="button" class="tac-btn primary">CLOSE</button>
+		</div>
+	</div>
+
+	<!-- ランキングモーダル -->
+	<div id="ranking-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Top 10 Ranking">
+		<div class="tac-modal ranking-modal-content">
+			<div class="tac-modal-header ranking-header">
+				<div class="tac-modal-title-group">
+					<span class="tac-modal-kicker">COMBAT ARCHIVE</span>
+					<h2>TOP 10 RANKING</h2>
+				</div>
+				<button id="ranking-clear-btn" type="button" class="tac-btn small danger">CLEAR DATA</button>
+			</div>
 			<div class="ranking-table-wrapper">
 				<table class="ranking-table">
 					<thead>
 						<tr>
-							<th style="width: 10%;">RANK</th>
-							<th style="width: 20%;">SCORE</th>
-							<th style="width: 20%;">NAME</th>
-							<th style="width: 12%;">LOOP</th>
-							<th style="width: 13%;">STAGE</th>
-							<th style="width: 25%;">DATE</th>
+							<th style="width: 11%;">RANK</th>
+							<th style="width: 22%;">SCORE</th>
+							<th style="width: 22%;">CALLSIGN</th>
+							<th style="width: 10%;">LOOP</th>
+							<th style="width: 11%;">STAGE</th>
+							<th style="width: 24%;">DATE</th>
 						</tr>
 					</thead>
 					<tbody id="ranking-tbody">
@@ -280,85 +432,91 @@
 					</tbody>
 				</table>
 			</div>
-            <div class="modal-actions" style="margin-top:20px; text-align:center;">
-                <button id="ranking-close-btn" class="debug-btn" style="min-width: 150px;">CLOSE</button>
-            </div>
-        </div>
-    </div>
+			<div class="tac-modal-footer">
+				<button id="ranking-close-btn" type="button" class="tac-btn primary">CLOSE</button>
+			</div>
+		</div>
+	</div>
 
-    <!-- 操作説明モーダル (HOW TO PLAY) -->
-    <div id="howto-modal" class="modal-overlay hidden">
-        <div class="modal-content howto-modal-content">
-            <div class="ranking-header howto-header">
-                <h2>HOW TO PLAY</h2>
-            </div>
-            <div class="howto-body">
-                <section class="howto-section">
-                    <h3 class="howto-section-title">CONTROLS</h3>
-                    <div class="howto-grid">
-                        <div class="howto-card">
-                            <div class="howto-card-title">KEYBOARD</div>
-                            <ul class="howto-list">
-                                <li><span class="howto-key">↑↓←→ / WASD</span><span>自機移動</span></li>
-                                <li><span class="howto-key">SPACE</span><span>ショット（長押し連射）</span></li>
-                                <li><span class="howto-key accent">C</span><span>カメラ視点切替</span></li>
-                                <li><span class="howto-key">ESC</span><span>ポーズ / キャンセル</span></li>
-                            </ul>
-                        </div>
-                        <div class="howto-card">
-                            <div class="howto-card-title">GAMEPAD</div>
-                            <ul class="howto-list">
-                                <li><span class="howto-key">L-STICK / D-PAD</span><span>自機移動</span></li>
-                                <li><span class="howto-key">A / RT</span><span>ショット発射</span></li>
-                                <li><span class="howto-key accent">Y</span><span>カメラ視点切替</span></li>
-                                <li><span class="howto-key">START</span><span>ポーズ / 決定</span></li>
-                            </ul>
-                        </div>
-                        <div class="howto-card">
-                            <div class="howto-card-title">TOUCH (MOBILE)</div>
-                            <ul class="howto-list">
-                                <li><span class="howto-key">左下スティック</span><span>自機移動</span></li>
-                                <li><span class="howto-key">FIRE</span><span>ショット（長押し連射）</span></li>
-                                <li><span class="howto-key accent">CAM</span><span>カメラ視点切替</span></li>
-                                <li><span class="howto-key">II</span><span>ポーズ</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-                <section class="howto-section">
-                    <h3 class="howto-section-title">CAMERA VIEWS</h3>
-                    <div class="howto-views">
-                        <div class="howto-view-item"><span class="howto-badge default">CHASE VIEW</span><span>標準の後方追尾視点</span></div>
-                        <div class="howto-view-item"><span class="howto-badge">CENTER LOCK</span><span>自機を画面中央に固定する後方視点</span></div>
-                        <div class="howto-view-item"><span class="howto-badge">COCKPIT VIEW</span><span>一人称視点＋3画面 MFD 計器盤</span></div>
-                    </div>
-                </section>
-                <section class="howto-section">
-                    <h3 class="howto-section-title">ITEMS</h3>
-                    <div class="howto-items">
-                        <span class="howto-item-chip heal">HEAL: ライフ回復</span>
-                        <span class="howto-item-chip bullet">BULLET: 弾薬補充</span>
-                        <span class="howto-item-chip power">POWER: ショット強化 (Lv.1〜3)</span>
-                        <span class="howto-item-chip barrier">BARRIER: 10秒無敵＆体当たり撃破</span>
-                    </div>
-                </section>
-            </div>
-            <div class="modal-actions" style="margin-top:16px; text-align:center;">
-                <button id="howto-close-btn" class="debug-btn" style="min-width: 140px;">CLOSE</button>
-            </div>
-        </div>
-    </div>
+	<!-- 操作説明モーダル (HOW TO PLAY) -->
+	<div id="howto-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="How To Play">
+		<div class="tac-modal howto-modal-content">
+			<div class="tac-modal-header howto-header">
+				<div class="tac-modal-title-group">
+					<span class="tac-modal-kicker">FLIGHT MANUAL</span>
+					<h2>HOW TO PLAY</h2>
+				</div>
+			</div>
+			<div class="howto-body">
+				<section class="howto-section">
+					<h3 class="howto-section-title">FLIGHT CONTROLS</h3>
+					<div class="howto-grid">
+						<div class="howto-card">
+							<div class="howto-card-title">KEYBOARD</div>
+							<ul class="howto-list">
+								<li><span class="howto-key">↑↓←→ / WASD</span><span>自機移動</span></li>
+								<li><span class="howto-key">SPACE</span><span>ショット（長押し連射）</span></li>
+								<li><span class="howto-key boost">SHIFT</span><span>ブースト（回避/連射強化/弾消費0）</span></li>
+								<li><span class="howto-key accent">C</span><span>カメラ視点切替</span></li>
+								<li><span class="howto-key">ESC</span><span>ポーズ / 戻る</span></li>
+							</ul>
+						</div>
+						<div class="howto-card">
+							<div class="howto-card-title">GAMEPAD</div>
+							<ul class="howto-list">
+								<li><span class="howto-key">L-STICK / D-PAD</span><span>自機移動</span></li>
+								<li><span class="howto-key">A / RT</span><span>ショット発射</span></li>
+								<li><span class="howto-key boost">L1 / R1 / B</span><span>ブースト（回避/連射強化/弾消費0）</span></li>
+								<li><span class="howto-key accent">Y</span><span>カメラ視点切替</span></li>
+								<li><span class="howto-key">START</span><span>ポーズ / 決定</span></li>
+							</ul>
+						</div>
+						<div class="howto-card">
+							<div class="howto-card-title">TOUCH (MOBILE)</div>
+							<ul class="howto-list">
+								<li><span class="howto-key">左下スティック</span><span>アナログ移動</span></li>
+								<li><span class="howto-key">FIRE</span><span>ショット（長押し連射）</span></li>
+								<li><span class="howto-key boost">BOOST</span><span>ブースト（回避/連射強化/弾消費0）</span></li>
+								<li><span class="howto-key accent">CAM</span><span>カメラ視点切替</span></li>
+								<li><span class="howto-key">II</span><span>ポーズ</span></li>
+							</ul>
+						</div>
+					</div>
+				</section>
+				<section class="howto-section">
+					<h3 class="howto-section-title">TACTICAL SYSTEMS</h3>
+					<div class="howto-views">
+						<div class="howto-view-item"><span class="howto-badge accent">COMBO / BOOST</span><span>連続撃破で最大 x5.0（GRAZEで延長＆ブースト回復）。BOOST中は高速回避・連射1.35x・弾消費0・吸引2.2x・撃破+25%</span></div>
+						<div class="howto-view-item"><span class="howto-badge default">CAMERA VIEWS</span><span>CHASE（追尾）/ CENTER LOCK（中央固定）/ COCKPIT（3画面MFD＋先読み計器）</span></div>
+					</div>
+				</section>
+				<section class="howto-section">
+					<h3 class="howto-section-title">SUPPLY ITEMS</h3>
+					<div class="howto-items">
+						<span class="howto-item-chip heal">HEAL: 装甲回復</span>
+						<span class="howto-item-chip bullet">BULLET: 弾薬補充</span>
+						<span class="howto-item-chip power">POWER: 武装強化 (Lv.1-3)</span>
+						<span class="howto-item-chip barrier">BARRIER: 10秒無敵＆体当たり撃破</span>
+					</div>
+				</section>
+			</div>
+			<div class="tac-modal-footer">
+				<button id="howto-close-btn" type="button" class="tac-btn primary">CLOSE</button>
+			</div>
+		</div>
+	</div>
 
-    <!-- 汎用確認モーダル -->
-    <div id="confirm-modal" class="modal-overlay hidden" style="z-index: 3000;">
-        <div class="modal-content confirm-modal-content">
-            <div id="confirm-message" class="confirm-message">Are you sure?</div>
-            <div class="modal-actions" style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
-                <button id="confirm-yes-btn" class="debug-btn debug-danger-btn" style="min-width: 120px; margin: 0;">YES</button>
-                <button id="confirm-no-btn" class="debug-btn" style="min-width: 120px; margin: 0;">NO</button>
-            </div>
-        </div>
-    </div>
+	<!-- 汎用確認モーダル -->
+	<div id="confirm-modal" class="modal-overlay hidden" style="z-index: 3000;" role="alertdialog" aria-modal="true" aria-labelledby="confirm-message">
+		<div class="tac-modal confirm-modal-content">
+			<div class="confirm-kicker">CONFIRMATION REQUIRED</div>
+			<div id="confirm-message" class="confirm-message">Are you sure?</div>
+			<div class="tac-modal-footer confirm-actions">
+				<button id="confirm-yes-btn" type="button" class="tac-btn danger">YES</button>
+				<button id="confirm-no-btn" type="button" class="tac-btn primary">NO</button>
+			</div>
+		</div>
+	</div>
 
 	<!-- アプリケーション本体 (esbuild 単一 IIFE バンドル / file:// 直接起動対応) -->
 	<script src="./dist/app.bundle.js" defer></script>

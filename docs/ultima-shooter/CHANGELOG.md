@@ -5,6 +5,31 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
+### Added
+- **真の3D空間カーブ洞窟 (`CavePath`)**: 左右（ヨー）・上下（ピッチ）・バンク（ロール）を伴いながら3D空間上をダイナミックに旋回・昇降する非自己交差プロシージャル洞窟を導入。ボス戦前は広大な水平ドームアリーナへ滑らかに遷移。
+- **新敵アーキタイプ 4 種（`G`〜`J`）＆編隊フォーメーション**:
+  - `G: Interceptor`（高速V字/アロー編隊急襲）
+  - `H: Shielder`（前面六角エネルギーシールド持ち重装機・ブレイク衝撃波）
+  - `I: Sweeper`（赤警告ライン付き掃射レーザー機）
+  - `J: Minelayer`（脈動機雷＆誘導弾展開母艦）
+  - 5種の編隊パターン（`V_FORMATION`, `PINCER`, `HELIX_RING`, `ECHELON`, `LINE`）を追加。
+- **コンボ／チェイン・グレイズ・ブースト／緊急回避・ヒットストップ**:
+  - 連続撃破で最大 `x5.0` まで上昇するコンボ倍率＆減衰ゲージ、マイルストーンバナー、`maxCombo` 記録を追加。
+  - 敵弾かすりによるグレイズボーナス（スコア＋コンボ延長＋ブースト回復＋専用VFX/SE）を追加。
+  - `Shift` / Gamepad `B, L1, R1` / モバイル `BOOST` ボタンによる高速ブースト＆初動緊急回避フレーム・FOVパンチ・スピード色収差を追加。
+- **画質プリセット (`AUTO / ULTRA / HIGH / MEDIUM / LOW`)**:
+  - タイトル画面 `SETTINGS` モーダル、ポーズ画面、およびデバッグパネルから切替・`localStorage` 保存に対応。`AUTO` 時はフレーム時間に応じて4段階を自動調整。
+- **プロシージャルSE 14種＆オーディオ強化**: `comboUp`, `comboMilestone`, `graze`, `boostStart`, `enemyTelegraph`, `shieldHit`, `shieldBreak`, `bossPhaseShift`, `bossCharge`, `mineDetonate`, `hitHeavy`, `uiHover`, `uiConfirm`, `uiCancel` およびSEソフトコンプレッサを追加。
+- **自動検証テスト拡充**: 3Dカーブ幾何・通過可能性検証 (`tests/cave-path.test.mjs`)、設定整合テスト (`tests/config-integrity.test.mjs`)、Three.js r128 ランタイムモデル・VFX・戦闘検証 (`tests/models-r128.test.mjs`, `tests/combat-vfx-r128.test.mjs`)、オフライン/r128/タブインデント静的監査 (`tests/static-audit.test.mjs`) を追加。
+
+### Changed
+- **AAA 3Dグラフィック＆ライティング刷新**: 512px プロシージャル法線・粗さ・金属・発光マップ、ステージ別 IBL 環境マップ、ACES Filmic トーンマッピング＆HalfFloat選択的HDRブルーム（非対応GPU自動フォールバック付き）、5灯ライティングリグ、および自機・敵10種・ボス3体・浮遊岩・アイテムのクリアコート PBR 高精細モデリングへ刷新。
+- **AAA リアルタイム VFX ＆弾丸刷新**: `InstancedMesh` ベースの指向性スパーク・金属デブリ・スピードライン・非真円衝撃波・3Dフレネル衝撃波シェルによる5ビート演出と、高コントラスト2層構造の8弾種へ刷新。
+- **ボス3体の3フェーズ制刷新**: HP 66% / 33% でのフェーズ遷移（装甲展開・無敵衝撃波・攻撃パターン強化・固有大技とテレグラフ）を実装。
+- **UI/UX・HUD・コックピットMFD・タッチUI全面刷新**: 3D自動飛行デモを活かす非対称タイトル画面、差分更新による軽量タクティカルHUD、3Dカーブ先読み方向シェブロン付きコックピット3画面MFD、`BOOST` ボタン対応マルチタッチUI、Phase 5 テレメトリ対応デバッグパネルへ刷新。
+
 ## [1.0.1] - 2026-12-01
 
 ### Added
