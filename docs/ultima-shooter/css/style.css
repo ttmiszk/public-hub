@@ -28,6 +28,9 @@
 	--safe-right: env(safe-area-inset-right, 0px);
 	--safe-bottom: env(safe-area-inset-bottom, 0px);
 	--safe-left: env(safe-area-inset-left, 0px);
+
+	/* UIManager.updateAdaptiveScale() がビューポート短辺とDPRから動的に同期する */
+	--ui-scale: 1;
 }
 
 /* =========================================================================
@@ -580,6 +583,8 @@ body {
 	border-left: 2px solid var(--accent-cyan);
 	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
+	transform-origin: top left;
+	transform: scale(var(--ui-scale, 1));
 }
 
 .hud-cluster-left::after {
@@ -764,9 +769,10 @@ body {
 	position: absolute;
 	top: calc(14px + var(--safe-top));
 	left: 50%;
-	transform: translateX(-50%);
-	width: min(420px, calc(100vw - 490px));
-	min-width: 240px;
+	transform-origin: top center;
+	transform: translateX(-50%) scale(var(--ui-scale, 1));
+	width: min(420px, calc((100vw - 490px * var(--ui-scale, 1)) / max(0.45, var(--ui-scale, 1))));
+	min-width: 220px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -952,6 +958,8 @@ body {
 	align-items: flex-end;
 	gap: 7px;
 	min-width: 196px;
+	transform-origin: top right;
+	transform: scale(var(--ui-scale, 1));
 }
 
 .hud-score-card {
@@ -3168,8 +3176,110 @@ body.cockpit-active .game-hud {
 }
 
 /* =========================================================================
-	レスポンシブ調整（タブレット・スマホ縦/横・低解像度）
+	適応 UI スケーリング（--ui-scale 連動: 低解像度スマホ〜4K 共通）
 	========================================================================= */
+
+.tac-panel,
+.tac-modal,
+.clear-result-panel,
+.debug-menu {
+	max-height: 88dvh;
+	overflow-y: auto;
+	transform-origin: center center;
+	font-size: calc(1rem * min(1.18, max(0.76, var(--ui-scale, 1))));
+}
+
+.debug-menu {
+	transform: translate(-50%, -50%) scale(min(1.15, max(0.72, var(--ui-scale, 1))));
+	max-height: calc(88dvh / min(1.15, max(0.72, var(--ui-scale, 1))));
+}
+
+.tac-panel,
+.tac-modal,
+.clear-result-panel {
+	transform: scale(min(1.15, max(0.74, var(--ui-scale, 1))));
+	max-height: calc(88dvh / min(1.15, max(0.74, var(--ui-scale, 1))));
+}
+
+.event-banner-host {
+	transform-origin: top center;
+	transform: translateX(-50%) scale(var(--ui-scale, 1));
+}
+
+.perf-badge {
+	transform-origin: bottom right;
+	transform: scale(min(1.15, max(0.72, var(--ui-scale, 1))));
+}
+
+.touch-joystick-zone {
+	transform-origin: bottom left;
+	transform: scale(min(1.15, max(0.68, var(--ui-scale, 1))));
+}
+
+.touch-action-group {
+	transform-origin: bottom right;
+	transform: scale(min(1.15, max(0.68, var(--ui-scale, 1))));
+}
+
+.touch-top-right-group {
+	transform-origin: top right;
+	transform: scale(min(1.15, max(0.72, var(--ui-scale, 1))));
+}
+
+.title-overlay {
+	padding:
+		calc(clamp(10px, 2.2vh, 26px) + var(--safe-top))
+		calc(clamp(12px, 2.6vw, 34px) + var(--safe-right))
+		calc(clamp(10px, 2vh, 22px) + var(--safe-bottom))
+		calc(clamp(12px, 2.6vw, 34px) + var(--safe-left));
+}
+
+.title-brand,
+.title-top-telemetry,
+.title-nav-panel,
+.title-footer-right {
+	transform: scale(min(1.22, max(0.58, var(--ui-scale, 1))));
+}
+
+.title-brand { transform-origin: top left; }
+.title-top-telemetry { transform-origin: top right; }
+.title-nav-panel { transform-origin: bottom left; }
+.title-footer-right { transform-origin: bottom right; }
+
+@media (max-width: 768px) {
+	/* 適応スケール適用時は重複する極端な固定縮小を抑え、配置のみ最適化 */
+	.hud-cluster-left {
+		top: calc(10px + var(--safe-top));
+		left: calc(10px + var(--safe-left));
+		width: 214px;
+		padding: 8px 10px;
+	}
+
+	.hud-cluster-right {
+		top: calc(10px + var(--safe-top));
+		right: calc(10px + var(--safe-right));
+		min-width: 176px;
+	}
+
+	body.touch-ui-active .hud-cluster-right {
+		top: calc(10px + 54px * var(--ui-scale, 1) + var(--safe-top));
+	}
+
+	.hud-cluster-center {
+		top: auto;
+		bottom: calc(10px + var(--safe-bottom));
+		transform-origin: bottom center;
+		transform: translateX(-50%) scale(var(--ui-scale, 1));
+		width: min(360px, calc(100vw / max(0.46, var(--ui-scale, 1)) - 24px));
+	}
+
+	body.touch-ui-active .hud-cluster-center {
+		top: calc(10px + 136px * var(--ui-scale, 1) + var(--safe-top));
+		bottom: auto;
+		transform-origin: top center;
+		transform: translateX(-50%) scale(var(--ui-scale, 1));
+	}
+}
 
 @media (max-width: 900px) {
 	.hud-cluster-center {
