@@ -275,8 +275,9 @@
 			</div>
 		</div>
 		<div class="touch-top-right-group">
+			<button id="touch-debug-btn" type="button" class="touch-util-btn touch-debug-btn hidden" aria-label="Debug Panel">DEBUG</button>
 			<button id="touch-camera-btn" type="button" class="touch-util-btn touch-camera-btn" aria-label="Change Camera">CAM</button>
-			<button id="touch-pause-btn" type="button" class="touch-util-btn touch-pause-btn" aria-label="Pause">II</button>
+			<button id="touch-pause-btn" type="button" class="touch-util-btn touch-pause-btn" aria-label="Pause">PAUSE</button>
 		</div>
 		<div class="touch-action-group">
 			<button id="touch-boost-btn" type="button" class="touch-boost-btn" aria-label="Boost">BOOST</button>
@@ -355,46 +356,45 @@
 					<option value="LOW">LOW</option>
 				</select>
 			</div>
+			<div class="debug-row">
+				<label for="debug-spawn-enemy-type">Spawn Type (E)</label>
+				<select id="debug-spawn-enemy-type">
+					<option value="A">A: Straight</option>
+					<option value="B">B: Zigzag</option>
+					<option value="C">C: Charger</option>
+					<option value="D">D: Shooter</option>
+					<option value="E">E: Sniper</option>
+					<option value="F">F: Helix</option>
+					<option value="G">G: Interceptor</option>
+					<option value="H">H: Shielder</option>
+					<option value="I">I: Sweeper</option>
+					<option value="J">J: Minelayer</option>
+				</select>
+			</div>
 
 			<div class="debug-checkbox-grid">
 				<label class="checkbox-label"><input type="checkbox" id="debug-invincible"> Invincible Mode</label>
 				<label class="checkbox-label"><input type="checkbox" id="debug-maxpower"> Max Power Shot</label>
 				<label class="checkbox-label"><input type="checkbox" id="debug-instantboss"> Instant Boss Mode</label>
 				<label class="checkbox-label"><input type="checkbox" id="debug-bosskill-key"> Boss Kill (K)</label>
+				<label class="checkbox-label"><input type="checkbox" id="debug-stageclear-key"> Stage Clear (L)</label>
+				<label class="checkbox-label"><input type="checkbox" id="debug-spawnenemy-key"> Spawn Enemy (E)</label>
 				<label class="checkbox-label"><input type="checkbox" id="debug-gamepad"> Enable Gamepad</label>
 				<label class="checkbox-label"><input type="checkbox" id="debug-fps"> Show Telemetry</label>
 			</div>
 
-			<!-- 敵スポーンテスト（既存A〜F + Phase 5 新敵種G〜J） -->
-			<div class="debug-spawn-row">
-				<label for="debug-spawn-enemy-type">Spawn Enemy</label>
-				<div class="debug-spawn-controls">
-					<select id="debug-spawn-enemy-type">
-						<option value="A">A: Straight</option>
-						<option value="B">B: Zigzag</option>
-						<option value="C">C: Charger</option>
-						<option value="D">D: Shooter</option>
-						<option value="E">E: Sniper</option>
-						<option value="F">F: Helix</option>
-						<option value="G">G: Interceptor</option>
-						<option value="H">H: Shielder</option>
-						<option value="I">I: Sweeper</option>
-						<option value="J">J: Minelayer</option>
-					</select>
-					<button id="debug-spawn-enemy-btn" type="button" class="tac-btn small accent">SPAWN</button>
+			<!-- ライブテレメトリ（FPS / DrawCalls / 3Dカーブ曲率） -->
+			<div class="debug-tele-section">
+				<span class="debug-section-label">Live Telemetry</span>
+				<div id="debug-telemetry-box" class="debug-telemetry-box">
+					<div class="debug-tele-item"><span>FPS / MS</span><strong id="dbg-tele-fps">-- / --</strong></div>
+					<div class="debug-tele-item"><span>TIER</span><strong id="dbg-tele-tier">--</strong></div>
+					<div class="debug-tele-item"><span>CALLS / TRI</span><strong id="dbg-tele-render">-- / --</strong></div>
+					<div class="debug-tele-item"><span>CURVE Y/P</span><strong id="dbg-tele-curve">-- / --</strong></div>
 				</div>
 			</div>
 
-			<!-- ライブテレメトリ（FPS / DrawCalls / 3Dカーブ曲率） -->
-			<div id="debug-telemetry-box" class="debug-telemetry-box">
-				<div class="debug-tele-item"><span>FPS / MS</span><strong id="dbg-tele-fps">-- / --</strong></div>
-				<div class="debug-tele-item"><span>TIER</span><strong id="dbg-tele-tier">--</strong></div>
-				<div class="debug-tele-item"><span>CALLS / TRI</span><strong id="dbg-tele-render">-- / --</strong></div>
-				<div class="debug-tele-item"><span>CURVE Y/P</span><strong id="dbg-tele-curve">-- / --</strong></div>
-			</div>
-
 			<div class="debug-group-actions">
-				<span id="debug-spawn-feedback" class="debug-desc"></span>
 				<button id="debug-reset-btn" type="button" class="tac-btn small danger">RESET</button>
 			</div>
 		</div>
@@ -478,7 +478,7 @@
 								<li><span class="howto-key">FIRE</span><span>ショット（長押し連射）</span></li>
 								<li><span class="howto-key boost">BOOST</span><span>ブースト（回避/連射強化/弾消費0）</span></li>
 								<li><span class="howto-key accent">CAM</span><span>カメラ視点切替</span></li>
-								<li><span class="howto-key">II</span><span>ポーズ</span></li>
+								<li><span class="howto-key">PAUSE</span><span>ポーズ</span></li>
 							</ul>
 						</div>
 					</div>
