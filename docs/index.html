@@ -3,73 +3,110 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>ttmiszk's Public Hub</title>
+	<title>Public Hub — @ttmiszk</title>
+	<meta name="description" content="公開中のWebアプリ・ツール・ゲーム・各種リソースを提供しています。">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 	<style>
-		/* --- 基本設定 --- */
 		:root {
+			/* ベースカラー（クリーン・ライト） */
 			--bg-page: #f8fafc;
-			--bg-card: #ffffff;
+			--bg-surface: #ffffff;
+			--bg-subtle: #f1f5f9;
+			--bg-subtle-hover: #e2e8f0;
+
+			/* テキスト */
 			--text-main: #0f172a;
+			--text-secondary: #475569;
 			--text-muted: #64748b;
+
+			/* ボーダー */
 			--border-subtle: #e2e8f0;
-			--border-hover: #cbd5e1;
+			--border-strong: #cbd5e1;
 
-			/* ボタン色 */
-			--btn-primary-bg: #0f172a;
-			--btn-primary-hover: #1e293b;
-			--btn-primary-text: #ffffff;
-			--btn-secondary-bg: #f8fafc;
-			--btn-secondary-hover: #f1f5f9;
-			--btn-secondary-border: #cbd5e1;
-			--btn-secondary-text: #334155;
+			/* アクセント */
+			--accent-primary: #0f172a;
+			--accent-primary-hover: #1e293b;
+			--accent-focus: #2563eb;
 
-			/* バッジ色 */
-			--badge-win-bg: #e0f2fe;
-			--badge-win-border: #bae6fd;
-			--badge-win-text: #0284c7;
+			/* バッジ */
 			--badge-web-bg: #ecfdf5;
 			--badge-web-border: #a7f3d0;
-			--badge-web-text: #059669;
-			--badge-pwa-bg: #ecfdf5;
-			--badge-pwa-border: #a7f3d0;
-			--badge-pwa-text: #059669;
+			--badge-web-text: #047857;
 
-			/* 注意書き */
-			--notice-bg: #ffffff;
-			--notice-border: #e2e8f0;
-			--notice-accent: #f59e0b;
-			--notice-text: #475569;
+			--badge-pwa-bg: #f0fdfa;
+			--badge-pwa-border: #99f6e4;
+			--badge-pwa-text: #0f766e;
+
+			--badge-win-bg: #eff6ff;
+			--badge-win-border: #bfdbfe;
+			--badge-win-text: #1d4ed8;
+
+			/* シャドウ・角丸 */
+			--shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+			--shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+			--shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+
+			--radius-sm: 8px;
+			--radius-md: 12px;
+			--radius-lg: 16px;
 		}
 
-		* {
+		*,
+		*::before,
+		*::after {
 			box-sizing: border-box;
 		}
 
+		html {
+			-webkit-text-size-adjust: 100%;
+		}
+
 		body {
-			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+			font-family: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 			background-color: var(--bg-page);
+			background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 130, 246, 0.06), transparent 65%);
+			background-repeat: no-repeat;
 			color: var(--text-main);
 			margin: 0;
-			padding: 40px 20px 80px 20px;
+			padding: 36px 20px 64px;
 			line-height: 1.6;
 			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
 		}
 
 		.container {
-			max-width: 980px;
+			max-width: 1040px;
+			width: 100%;
 			margin: 0 auto;
 		}
 
+		/* フォーカス可視化 */
+		:focus-visible {
+			outline: 2px solid var(--accent-focus);
+			outline-offset: 2px;
+		}
+
 		/* --- ヘッダー --- */
-		header {
-			margin-bottom: 32px;
+		.site-header {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 24px;
+		}
+
+		.header-brand {
+			min-width: 0;
 		}
 
 		.header-title-row {
 			display: flex;
-			align-items: baseline;
-			gap: 12px;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 10px;
 			margin-bottom: 6px;
 		}
 
@@ -77,124 +114,399 @@
 			font-size: 1.75rem;
 			font-weight: 700;
 			letter-spacing: -0.03em;
+			line-height: 1.2;
 			margin: 0;
 			color: var(--text-main);
 		}
 
 		.author-tag {
-			font-size: 1.25rem;
+			display: inline-flex;
+			align-items: center;
+			font-size: 0.85rem;
+			font-weight: 500;
 			font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-			color: var(--text-muted);
-			background-color: #f1f5f9;
-			padding: 2px 8px;
-			border-radius: 4px;
+			color: var(--text-secondary);
+			background-color: var(--bg-surface);
+			border: 1px solid var(--border-subtle);
+			padding: 2px 9px;
+			border-radius: 999px;
+			box-shadow: var(--shadow-xs);
 		}
 
 		.site-desc {
-			margin: 0 0 16px 0;
+			margin: 0;
 			color: var(--text-muted);
-			font-size: 0.95rem;
+			font-size: 0.92rem;
 		}
 
-		.notice {
-			padding: 12px 16px;
-			background-color: var(--notice-bg);
-			border: 1px solid var(--notice-border);
-			border-left: 4px solid var(--notice-accent);
-			border-radius: 6px;
-			font-size: 0.88rem;
-			color: var(--notice-text);
+		.header-github {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
+			padding: 8px 13px;
+			border-radius: var(--radius-sm);
+			background-color: var(--bg-surface);
+			border: 1px solid var(--border-subtle);
+			color: var(--text-secondary);
+			font-size: 0.82rem;
+			font-weight: 500;
+			text-decoration: none;
+			white-space: nowrap;
+			box-shadow: var(--shadow-xs);
+			transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 		}
 
-		.notice strong {
+		.header-github:hover {
+			background-color: var(--bg-subtle);
+			border-color: var(--border-strong);
 			color: var(--text-main);
 		}
 
-		/* --- フィルターナビ --- */
-		.filter-nav {
-			display: flex;
-			gap: 6px;
-			margin-bottom: 24px;
-			border-bottom: 1px solid var(--border-subtle);
-			padding-bottom: 12px;
+		.header-github svg {
+			width: 15px;
+			height: 15px;
+			flex-shrink: 0;
 		}
 
-		.filter-btn {
+		/* --- ツールバー（カテゴリ・実行環境・検索） --- */
+		.toolbar {
+			background-color: var(--bg-surface);
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius-md);
+			padding: 12px;
+			margin-bottom: 18px;
+			box-shadow: var(--shadow-xs);
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.toolbar-top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		/* カテゴリタブ */
+		.category-tabs {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			overflow-x: auto;
+			scrollbar-width: none;
+			-ms-overflow-style: none;
+			padding: 2px;
+			background-color: var(--bg-subtle);
+			border-radius: 10px;
+		}
+
+		.category-tabs::-webkit-scrollbar {
+			display: none;
+		}
+
+		.tab-btn {
 			appearance: none;
-			border: 1px solid transparent;
+			border: none;
 			background-color: transparent;
-			color: var(--text-muted);
-			padding: 6px 14px;
-			border-radius: 6px;
-			font-size: 0.88rem;
+			color: var(--text-secondary);
+			padding: 7px 12px;
+			border-radius: 8px;
+			font-family: inherit;
+			font-size: 0.84rem;
 			font-weight: 500;
 			cursor: pointer;
-			transition: all 0.15s ease;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			white-space: nowrap;
+			transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 		}
 
-		.filter-btn:hover {
-			background-color: #f1f5f9;
+		.tab-btn:hover {
 			color: var(--text-main);
 		}
 
-		.filter-btn.active {
-			background-color: #0f172a;
+		.tab-btn.active {
+			background-color: var(--bg-surface);
+			color: var(--text-main);
+			font-weight: 600;
+			box-shadow: var(--shadow-xs);
+		}
+
+		.tab-count {
+			font-size: 0.72rem;
+			font-weight: 600;
+			color: var(--text-muted);
+			background-color: rgba(15, 23, 42, 0.06);
+			padding: 1px 6px;
+			border-radius: 999px;
+			min-width: 20px;
+			text-align: center;
+		}
+
+		.tab-btn.active .tab-count {
+			background-color: var(--accent-primary);
 			color: #ffffff;
 		}
 
-		/* --- グリッド --- */
+		/* 右側コントロール群（環境フィルター＋検索） */
+		.toolbar-controls {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex: 1;
+			justify-content: flex-end;
+			min-width: 260px;
+		}
+
+		/* 実行環境セグメント */
+		.platform-filter {
+			display: inline-flex;
+			align-items: center;
+			background-color: var(--bg-subtle);
+			border-radius: 8px;
+			padding: 2px;
+			gap: 2px;
+			flex-shrink: 0;
+		}
+
+		.platform-btn {
+			appearance: none;
+			border: none;
+			background: transparent;
+			color: var(--text-secondary);
+			padding: 6px 10px;
+			border-radius: 6px;
+			font-family: inherit;
+			font-size: 0.78rem;
+			font-weight: 500;
+			cursor: pointer;
+			white-space: nowrap;
+			transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		.platform-btn:hover {
+			color: var(--text-main);
+		}
+
+		.platform-btn.active {
+			background-color: var(--bg-surface);
+			color: var(--text-main);
+			font-weight: 600;
+			box-shadow: var(--shadow-xs);
+		}
+
+		/* 検索入力 */
+		.search-box {
+			position: relative;
+			flex: 1;
+			max-width: 260px;
+			min-width: 150px;
+		}
+
+		.search-icon {
+			position: absolute;
+			left: 10px;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 15px;
+			height: 15px;
+			color: var(--text-muted);
+			pointer-events: none;
+		}
+
+		.search-input {
+			width: 100%;
+			height: 36px;
+			padding: 0 30px 0 32px;
+			border: 1px solid var(--border-subtle);
+			border-radius: 8px;
+			background-color: var(--bg-page);
+			color: var(--text-main);
+			font-family: inherit;
+			font-size: 0.84rem;
+			transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		.search-input::placeholder {
+			color: var(--text-muted);
+		}
+
+		.search-input:focus {
+			outline: none;
+			background-color: var(--bg-surface);
+			border-color: var(--accent-focus);
+			box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+		}
+
+		.search-clear {
+			position: absolute;
+			right: 6px;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 22px;
+			height: 22px;
+			border: none;
+			border-radius: 999px;
+			background: transparent;
+			color: var(--text-muted);
+			cursor: pointer;
+			display: none;
+			align-items: center;
+			justify-content: center;
+			padding: 0;
+			transition: background-color 0.15s ease, color 0.15s ease;
+		}
+
+		.search-clear.visible {
+			display: inline-flex;
+		}
+
+		.search-clear:hover {
+			background-color: var(--bg-subtle-hover);
+			color: var(--text-main);
+		}
+
+		.search-clear svg {
+			width: 13px;
+			height: 13px;
+		}
+
+		/* 件数バー */
+		.result-bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			margin-bottom: 14px;
+			font-size: 0.8rem;
+			color: var(--text-muted);
+			min-height: 22px;
+		}
+
+		.result-reset {
+			appearance: none;
+			border: none;
+			background: transparent;
+			color: var(--accent-focus);
+			font-family: inherit;
+			font-size: 0.8rem;
+			font-weight: 500;
+			cursor: pointer;
+			padding: 2px 4px;
+			border-radius: 4px;
+			display: none;
+		}
+
+		.result-reset.visible {
+			display: inline-block;
+		}
+
+		.result-reset:hover {
+			text-decoration: underline;
+		}
+
+		/* --- カードグリッド --- */
 		.card-grid {
 			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+			grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 			gap: 16px;
 		}
 
 		.card {
-			background-color: var(--bg-card);
+			background-color: var(--bg-surface);
 			border: 1px solid var(--border-subtle);
-			border-radius: 8px;
+			border-radius: var(--radius-lg);
 			padding: 20px;
+			min-width: 0;
 			display: flex;
 			flex-direction: column;
-			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-			transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+			box-shadow: var(--shadow-sm);
+			transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 		}
 
 		.card:hover {
 			transform: translateY(-2px);
-			border-color: var(--border-hover);
-			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+			border-color: var(--border-strong);
+			box-shadow: var(--shadow-md);
 		}
 
-		.card.hidden {
-			display: none;
+		/* カード上部（アイコン＋タイトル＋バッジ） */
+		.card-head {
+			display: flex;
+			align-items: flex-start;
+			gap: 14px;
+			margin-bottom: 12px;
 		}
 
-		.card-meta {
+		.app-icon {
+			width: 48px;
+			height: 48px;
+			border-radius: 12px;
+			flex-shrink: 0;
+			overflow: hidden;
+			border: 1px solid rgba(15, 23, 42, 0.08);
+			background-color: var(--bg-subtle);
 			display: flex;
 			align-items: center;
-			margin-bottom: 10px;
+			justify-content: center;
+			box-shadow: var(--shadow-xs);
+		}
+
+		.app-icon img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.app-icon.is-fallback {
+			background: linear-gradient(135deg, #eff6ff 0%, #f1f5f9 100%);
+			border-color: #dbeafe;
+			color: #2563eb;
+		}
+
+		.app-icon.is-fallback svg {
+			width: 24px;
+			height: 24px;
+			stroke-width: 1.75;
+		}
+
+		.card-head-text {
+			min-width: 0;
+			flex: 1;
 		}
 
 		.card-title {
-			font-size: 1.08rem;
+			font-size: 1.02rem;
 			font-weight: 600;
-			margin: 0 0 8px 0;
+			margin: 0 0 6px 0;
 			color: var(--text-main);
-			letter-spacing: -0.01em;
+			letter-spacing: -0.015em;
 			line-height: 1.35;
+			word-break: break-word;
 		}
 
-		/* --- バッジ --- */
+		.card-badges {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 5px;
+		}
+
 		.badge {
-			display: inline-block;
-			font-size: 0.72rem;
+			display: inline-flex;
+			align-items: center;
+			font-size: 0.7rem;
 			font-weight: 600;
-			margin-right: 4px;
-			padding: 2px 7px;
-			border-radius: 4px;
-			line-height: 1.3;
-			border: 1px solid transparent;
+			letter-spacing: 0.01em;
+			padding: 1px 7px;
+			border-radius: 999px;
+			line-height: 1.45;
+			border: 1px solid var(--border-subtle);
+			background-color: var(--bg-subtle);
+			color: var(--text-secondary);
 		}
 
 		.badge-web {
@@ -216,14 +528,14 @@
 		}
 
 		.card-desc {
-			font-size: 0.83rem;
-			color: var(--text-muted);
-			margin: 0 0 16px 0;
-			flex-grow: 1; /* ボタン位置を下部に統一 */
-			line-height: 1.5;
+			font-size: 0.85rem;
+			color: var(--text-secondary);
+			margin: 0 0 18px 0;
+			flex-grow: 1;
+			line-height: 1.6;
 		}
 
-		/* --- ボタン --- */
+		/* --- アクションボタン（均等2ボタン / 1ボタン時は幅100%） --- */
 		.card-actions {
 			display: flex;
 			gap: 8px;
@@ -236,335 +548,749 @@
 			justify-content: center;
 			gap: 6px;
 			flex: 1;
-			padding: 6px 10px;
-			border-radius: 6px;
-			font-size: 0.78rem;
+			min-height: 38px;
+			padding: 8px 12px;
+			border-radius: 9px;
+			font-family: inherit;
+			font-size: 0.8rem;
 			font-weight: 500;
 			text-decoration: none;
-			transition: all 0.15s ease;
 			white-space: nowrap;
+			transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 		}
 
 		.btn svg {
-			width: 12px;
-			height: 12px;
+			width: 14px;
+			height: 14px;
 			stroke-width: 2;
+			flex-shrink: 0;
 		}
 
 		.btn-primary {
-			background-color: var(--btn-primary-bg);
-			color: var(--btn-primary-text);
-			border: 1px solid var(--btn-primary-bg);
+			background-color: var(--accent-primary);
+			color: #ffffff;
+			border: 1px solid var(--accent-primary);
+			box-shadow: var(--shadow-xs);
 		}
 
 		.btn-primary:hover {
-			background-color: var(--btn-primary-hover);
-			border-color: var(--btn-primary-hover);
+			background-color: var(--accent-primary-hover);
+			border-color: var(--accent-primary-hover);
 		}
 
 		.btn-secondary {
-			background-color: var(--btn-secondary-bg);
-			color: var(--btn-secondary-text);
-			border: 1px solid var(--btn-secondary-border);
+			background-color: var(--bg-surface);
+			color: var(--text-secondary);
+			border: 1px solid var(--border-strong);
 		}
 
 		.btn-secondary:hover {
-			background-color: var(--btn-secondary-hover);
+			background-color: var(--bg-subtle);
 			color: var(--text-main);
 			border-color: #94a3b8;
 		}
 
-		/* --- フッター --- */
-		footer {
-			margin-top: 60px;
-			padding-top: 24px;
-			border-top: 1px solid var(--border-subtle);
+		/* --- 空状態 --- */
+		.empty-state {
+			display: none;
 			text-align: center;
-			font-size: 0.85rem;
+			padding: 56px 24px;
+			background-color: var(--bg-surface);
+			border: 1px dashed var(--border-strong);
+			border-radius: var(--radius-lg);
 			color: var(--text-muted);
 		}
 
-		footer a {
+		.empty-state.visible {
+			display: block;
+		}
+
+		.empty-state p {
+			margin: 0 0 14px 0;
+			font-size: 0.92rem;
+		}
+
+		.empty-reset-btn {
+			appearance: none;
+			border: 1px solid var(--border-strong);
+			background-color: var(--bg-surface);
 			color: var(--text-main);
+			font-family: inherit;
+			font-size: 0.84rem;
+			font-weight: 500;
+			padding: 8px 16px;
+			border-radius: 8px;
+			cursor: pointer;
+			transition: background-color 0.15s ease, border-color 0.15s ease;
+		}
+
+		.empty-reset-btn:hover {
+			background-color: var(--bg-subtle);
+			border-color: #94a3b8;
+		}
+
+		/* --- フッター＆免責表記 --- */
+		.site-footer {
+			margin-top: 56px;
+			padding-top: 24px;
+			border-top: 1px solid var(--border-subtle);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 14px;
+			text-align: center;
+		}
+
+		.disclaimer {
+			font-size: 0.8rem;
+			color: var(--text-muted);
+			background-color: var(--bg-surface);
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius-sm);
+			padding: 10px 16px;
+			max-width: 680px;
+			width: 100%;
+			line-height: 1.55;
+		}
+
+		.disclaimer strong {
+			color: var(--text-secondary);
+			font-weight: 600;
+		}
+
+		.footer-meta {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			flex-wrap: wrap;
+			justify-content: center;
+			font-size: 0.82rem;
+			color: var(--text-muted);
+		}
+
+		.footer-meta a {
+			color: var(--text-secondary);
 			text-decoration: none;
 			font-weight: 500;
 		}
 
-		footer a:hover {
+		.footer-meta a:hover {
+			color: var(--text-main);
 			text-decoration: underline;
+		}
+
+		.footer-dot {
+			color: var(--border-strong);
+			user-select: none;
+		}
+
+		/* --- レスポンシブ対応（タブレット・スマホ） --- */
+		@media (max-width: 768px) {
+			body {
+				padding: 24px 16px 48px;
+			}
+
+			.site-header {
+				align-items: flex-start;
+				flex-direction: column;
+				gap: 12px;
+				margin-bottom: 20px;
+			}
+
+			.site-title {
+				font-size: 1.5rem;
+			}
+
+			.toolbar-top {
+				flex-direction: column;
+				align-items: stretch;
+			}
+
+			.category-tabs {
+				width: 100%;
+			}
+
+			.toolbar-controls {
+				width: 100%;
+				min-width: 0;
+				justify-content: space-between;
+			}
+
+			.search-box {
+				max-width: none;
+			}
+		}
+
+		@media (max-width: 480px) {
+			body {
+				padding: 20px clamp(10px, 3.5vw, 14px) 44px;
+			}
+
+			.site-title {
+				font-size: clamp(1.35rem, 5.5vw, 1.5rem);
+			}
+
+			.toolbar {
+				padding: clamp(8px, 2.5vw, 10px);
+			}
+
+			.category-tabs {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 2px;
+				overflow-x: visible;
+			}
+
+			.tab-btn {
+				min-width: 0;
+				width: 100%;
+				justify-content: center;
+				padding: 7px clamp(2px, 1vw, 6px);
+				font-size: clamp(0.62rem, 2.9vw, 0.78rem);
+				gap: clamp(2px, 0.8vw, 4px);
+			}
+
+			.tab-count {
+				font-size: clamp(0.56rem, 2.4vw, 0.68rem);
+				padding: 1px clamp(3px, 1vw, 5px);
+				min-width: 0;
+			}
+
+			.toolbar-controls {
+				flex-direction: column;
+				align-items: stretch;
+			}
+
+			.platform-filter {
+				width: 100%;
+			}
+
+			.platform-btn {
+				flex: 1;
+				min-width: 0;
+				text-align: center;
+				font-size: clamp(0.72rem, 3vw, 0.78rem);
+				padding: 6px 4px;
+			}
+
+			.card-grid {
+				grid-template-columns: minmax(0, 1fr);
+				gap: 12px;
+			}
+
+			.card {
+				padding: clamp(14px, 4vw, 16px);
+			}
+
+			.card-actions {
+				gap: clamp(6px, 2vw, 8px);
+			}
+
+			.btn {
+				min-width: 0;
+				min-height: 40px;
+				padding: 8px clamp(6px, 2.2vw, 12px);
+				font-size: clamp(0.68rem, 3.1vw, 0.82rem);
+				gap: clamp(4px, 1.2vw, 6px);
+			}
+
+			.btn svg {
+				width: clamp(12px, 3.4vw, 14px);
+				height: clamp(12px, 3.4vw, 14px);
+			}
 		}
 	</style>
 </head>
 <body>
 
 	<div class="container">
-		<header>
-			<div class="header-title-row">
-				<h1 class="site-title">Public Hub</h1>
-				<span class="author-tag">@ttmiszk</span>
+		<header class="site-header">
+			<div class="header-brand">
+				<div class="header-title-row">
+					<h1 class="site-title">Public Hub</h1>
+					<span class="author-tag">@ttmiszk</span>
+				</div>
+				<p class="site-desc">公開中のツール・ゲーム・各種リソースを提供しています。</p>
 			</div>
-			<p class="site-desc">公開中のツール・ゲーム・各種リソースを提供しています。</p>
 
-			<div class="notice">
-				<strong>利用上の注意：</strong> これらのリソースは完全個人利用を目的としています。すべて自己責任でご利用ください。
-			</div>
+			<a class="header-github" href="https://github.com/ttmiszk/public-hub" target="_blank" rel="noopener noreferrer">
+				<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
+				</svg>
+				GitHub
+			</a>
 		</header>
 
-		<!-- カテゴリフィルター切り替えタブ -->
-		<nav class="filter-nav" aria-label="カテゴリー選択">
-			<button class="filter-btn active" data-filter="all">すべて</button>
-			<button class="filter-btn" data-filter="tool">ツール</button>
-			<button class="filter-btn" data-filter="game">ゲーム</button>
-			<button class="filter-btn" data-filter="other">その他</button>
-		</nav>
+		<!-- フィルター＆検索バー -->
+		<section class="toolbar" aria-label="アプリの絞り込みと検索">
+			<div class="toolbar-top">
+				<nav class="category-tabs" id="categoryTabs" aria-label="カテゴリー選択"></nav>
 
-		<!-- アプリカード一覧 -->
-		<main class="card-grid" id="cardGrid">
+				<div class="toolbar-controls">
+					<div class="platform-filter" id="platformFilter" role="group" aria-label="実行環境フィルター">
+						<button type="button" class="platform-btn active" data-platform="all" aria-pressed="true">すべて</button>
+						<button type="button" class="platform-btn" data-platform="web" aria-pressed="false">Web</button>
+						<button type="button" class="platform-btn" data-platform="win" aria-pressed="false">Win</button>
+					</div>
 
-			<!-- ========================================================
-			     ▼ ツール (data-category="tool")
-			     ======================================================== -->
+					<div class="search-box">
+						<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="11" cy="11" r="8"/>
+							<line x1="21" y1="21" x2="16.65" y2="16.65"/>
+						</svg>
+						<input type="search" id="searchInput" class="search-input" placeholder="アプリを検索..." aria-label="アプリを検索" autocomplete="off">
+						<button type="button" id="searchClear" class="search-clear" aria-label="検索をクリア">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<line x1="18" y1="6" x2="6" y2="18"/>
+								<line x1="6" y1="6" x2="18" y2="18"/>
+							</svg>
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
 
-			<!-- カード: Ultima Note -->
-			<article class="card" data-category="tool">
-				<div class="card-meta">
-					<span class="badge badge-win">Win</span>
-				</div>
-				<h2 class="card-title">Ultima Note</h2>
-				<p class="card-desc">セキュアで高機能なデスクトップ向けアウトラインエディタです。</p>
-				<div class="card-actions">
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/UltimaNote-win32-x64.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
+		<div class="result-bar">
+			<span id="resultSummary" aria-live="polite"></span>
+			<button type="button" id="resultReset" class="result-reset">条件をリセット</button>
+		</div>
 
-			<!-- カード: Ultima Media Downloader -->
-			<article class="card" data-category="tool">
-				<div class="card-meta">
-					<span class="badge badge-win">Win</span>
-				</div>
-				<h2 class="card-title">Ultima Media Downloader</h2>
-				<p class="card-desc">ストリーミングサイトの動画や音声のダウンロードに便利なデスクトップ向けアプリです。</p>
-				<div class="card-actions">
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/UltimaMediaDownloader-win32-x64.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
+		<!-- アプリカード一覧（スクリプトで自動生成） -->
+		<main class="card-grid" id="cardGrid"></main>
 
-			<!-- カード: Ultima Log Viewer -->
-			<article class="card" data-category="tool">
-				<div class="card-meta">
-					<span class="badge badge-win">Win</span>
-				</div>
-				<h2 class="card-title">Ultima Log Viewer</h2>
-				<p class="card-desc">開発者やシステム管理者のためのデスクトップ向けログ閲覧アプリです。</p>
-				<div class="card-actions">
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/UltimaLogViewer-win32-x64.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
+		<!-- 該当0件時の表示 -->
+		<div class="empty-state" id="emptyState" role="status">
+			<p>条件に一致するアプリが見つかりませんでした。</p>
+			<button type="button" id="emptyResetBtn" class="empty-reset-btn">フィルターをすべてリセット</button>
+		</div>
 
-			<!-- カード: Ultima Calc -->
-			<article class="card" data-category="tool">
-				<div class="card-meta">
-					<span class="badge badge-web">Web</span>
-					<span class="badge badge-pwa">PWA</span>
-				</div>
-				<h2 class="card-title">Ultima Calc</h2>
-				<p class="card-desc">ブラウザで動作する高機能電卓アプリです。</p>
-				<div class="card-actions">
-					<a class="btn btn-primary" href="./ultima-calc/" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-						ブラウザで起動
-					</a>
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/ultima-calc.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
-
-			<!-- ========================================================
-			     ▼ ゲーム (data-category="game")
-			     ======================================================== -->
-
-			<!-- カード: Iron Climb -->
-			<article class="card" data-category="game">
-				<div class="card-meta">
-					<span class="badge badge-web">Web</span>
-					<span class="badge badge-pwa">PWA</span>
-				</div>
-				<h2 class="card-title">Iron Climb</h2>
-				<p class="card-desc">鉄骨の建設現場、巨大工場、機械塔を舞台にした全 3 ステージ構成のアクションゲームです。</p>
-				<div class="card-actions">
-					<a class="btn btn-primary" href="./iron-climb/" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-						ブラウザで起動
-					</a>
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/iron-climb.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
-
-			<!-- カード: Ultima Shooter -->
-			<article class="card" data-category="game">
-				<div class="card-meta">
-					<span class="badge badge-web">Web</span>
-					<span class="badge badge-pwa">PWA</span>
-				</div>
-				<h2 class="card-title">Ultima Shooter</h2>
-				<p class="card-desc">ブラウザで動作する3D縦スクロールシューティングゲームです。</p>
-				<div class="card-actions">
-					<a class="btn btn-primary" href="./ultima-shooter/" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-						ブラウザで起動
-					</a>
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/ultima-shooter.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
-
-			<!-- カード: Ultima Reversi -->
-			<article class="card" data-category="game">
-				<div class="card-meta">
-					<span class="badge badge-web">Web</span>
-					<span class="badge badge-pwa">PWA</span>
-				</div>
-				<h2 class="card-title">Ultima Reversi</h2>
-				<p class="card-desc">Android／UWP版「Ultima Reversi」を移植し、HTML/CSS/JSで再構築したブラウザゲームです。</p>
-				<div class="card-actions">
-					<a class="btn btn-primary" href="./ultima-reversi-js/" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-						ブラウザで起動
-					</a>
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/ultima-reversi-js.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
-
-			<!-- カード: Ultima 4 in a Row -->
-			<article class="card" data-category="game">
-				<div class="card-meta">
-					<span class="badge badge-web">Web</span>
-					<span class="badge badge-pwa">PWA</span>
-				</div>
-				<h2 class="card-title">Ultima 4 in a Row</h2>
-				<p class="card-desc">重力付き四目並べ（4 in a Row）を移植し、HTML/CSS/JSで再構築したブラウザゲームです。</p>
-				<div class="card-actions">
-					<a class="btn btn-primary" href="./ultima-4inarow-js/" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-						ブラウザで起動
-					</a>
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/ultima-4inarow-js.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
-
-			<!-- カード: Ultima Slide Puzzle -->
-			<article class="card" data-category="game">
-				<div class="card-meta">
-					<span class="badge badge-web">Web</span>
-					<span class="badge badge-pwa">PWA</span>
-				</div>
-				<h2 class="card-title">Ultima Slide Puzzle</h2>
-				<p class="card-desc">ブラウザで動作するサーバレスのスライドパズルゲームです。</p>
-				<div class="card-actions">
-					<a class="btn btn-primary" href="./ultima-slide-puzzle/" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-						ブラウザで起動
-					</a>
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/ultima-slide-puzzle.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
-
-			<!-- ========================================================
-			     ▼ その他 (data-category="other")
-			     ======================================================== -->
-
-			<!-- カード: Ultima Solar System 3D -->
-			<article class="card" data-category="other">
-				<div class="card-meta">
-					<span class="badge badge-web">Web</span>
-					<span class="badge badge-pwa">PWA</span>
-				</div>
-				<h2 class="card-title">Ultima Solar System 3D</h2>
-				<p class="card-desc">ブラウザで動作する太陽系3Dシミュレーションです。</p>
-				<div class="card-actions">
-					<a class="btn btn-primary" href="./ultima-solar-system-3d/" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-						ブラウザで起動
-					</a>
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/ultima-solar-system-3d.zip">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
-
-			<!-- カード: 卓球スコアボード -->
-			<article class="card" data-category="other">
-				<div class="card-meta">
-					<span class="badge badge-web">Web</span>
-					<span class="badge badge-pwa">PWA</span>
-				</div>
-				<h2 class="card-title">卓球スコアボード</h2>
-				<p class="card-desc">音声コール、サーブ権管理、スコア推移グラフ、試合履歴保存に対応した高機能スコアボードです。</p>
-				<div class="card-actions">
-					<a class="btn btn-primary" href="./table-tennis-scoreboard/" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-						ブラウザで起動
-					</a>
-					<a class="btn btn-secondary" href="https://github.com/ttmiszk/public-hub/releases/download/release/table-tennis-scoreboard.zip" style="visibility: hidden;">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-						ダウンロード
-					</a>
-				</div>
-			</article>
-
-			<!-- ▼ 新しいアプリを追加するときは、上記の article ブロックをコピー＆ペーストして内容を書き換えてください ▼ -->
-
-		</main>
-
-		<footer>
-			<p>© 2026 ttmiszk</p>
-			<p><a href="https://github.com/ttmiszk/public-hub" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
+		<footer class="site-footer">
+			<div class="disclaimer">
+				<strong>利用上の注意：</strong>これらのリソースは完全個人利用を目的としています。すべて自己責任でご利用ください。
+			</div>
+			<div class="footer-meta">
+				<span>© 2026 ttmiszk</span>
+				<span class="footer-dot" aria-hidden="true">•</span>
+				<a href="https://github.com/ttmiszk/public-hub" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+			</div>
 		</footer>
 	</div>
 
-	<!-- カテゴリ切り替え用シンプルスクリプト（外部依存なし） -->
 	<script>
-		document.querySelectorAll('.filter-btn').forEach(btn => {
-			btn.addEventListener('click', () => {
-				document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-				btn.classList.add('active');
+		/* =====================================================================
+		 * ▼ カテゴリー定義（並び順もこの配列の順になります）
+		 * ===================================================================== */
+		const CATEGORIES = [
+			{ id: "all",   label: "すべて" },
+			{ id: "tool",  label: "ツール" },
+			{ id: "game",  label: "ゲーム" },
+			{ id: "other", label: "その他" }
+		];
 
-				const filter = btn.getAttribute('data-filter');
-				document.querySelectorAll('.card').forEach(card => {
-					if (filter === 'all' || card.getAttribute('data-category') === filter) {
-						card.classList.remove('hidden');
-					} else {
-						card.classList.add('hidden');
-					}
+		/* =====================================================================
+		 * ▼ 公開アプリ一覧
+		 * 新しいアプリを追加するときは、以下の配列に1ブロック追加するだけです。
+		 *
+		 * {
+		 *     title: "アプリ名",
+		 *     category: "tool",               // "tool" | "game" | "other"
+		 *     badges: ["Web", "PWA"],         // "Web" | "PWA" | "Win" など
+		 *     icon: "./app-dir/icons/icon-192.png", // 省略可（省略時はデフォルトアイコン）
+		 *     desc: "アプリの説明文",
+		 *     webUrl: "./app-dir/",           // 省略可（ブラウザ起動ボタンを表示する場合に指定）
+		 *     downloadUrl: "https://..."      // 省略可（ダウンロードボタンを表示する場合に指定）
+		 * }
+		 * ===================================================================== */
+		const APPS = [
+			// --- ツール ---
+			{
+				title: "Ultima Note",
+				category: "tool",
+				badges: ["Win"],
+				desc: "セキュアで高機能なデスクトップ向けアウトラインエディタです。",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaNote-win32-x64.zip"
+			},
+			{
+				title: "Ultima Media Downloader",
+				category: "tool",
+				badges: ["Win"],
+				desc: "ストリーミングサイトの動画や音声のダウンロードに便利なデスクトップ向けアプリです。",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaMediaDownloader-win32-x64.zip"
+			},
+			{
+				title: "Ultima Log Viewer",
+				category: "tool",
+				badges: ["Win"],
+				desc: "開発者やシステム管理者のためのデスクトップ向けログ閲覧アプリです。",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaLogViewer-win32-x64.zip"
+			},
+			{
+				title: "Ultima Calc",
+				category: "tool",
+				badges: ["Web", "PWA"],
+				icon: "./ultima-calc/icons/icon-192.png",
+				desc: "ブラウザで動作する高機能電卓アプリです。",
+				webUrl: "./ultima-calc/",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-calc.zip"
+			},
+
+			// --- ゲーム ---
+			{
+				title: "Iron Climb",
+				category: "game",
+				badges: ["Web", "PWA"],
+				icon: "./iron-climb/icons/icon-192.png",
+				desc: "鉄骨の建設現場、巨大工場、機械塔を舞台にした全 3 ステージ構成のアクションゲームです。",
+				webUrl: "./iron-climb/",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/iron-climb.zip"
+			},
+			{
+				title: "Ultima Shooter",
+				category: "game",
+				badges: ["Web", "PWA"],
+				icon: "./ultima-shooter/icons/icon-192.png",
+				desc: "ブラウザで動作する3D縦スクロールシューティングゲームです。",
+				webUrl: "./ultima-shooter/",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-shooter.zip"
+			},
+			{
+				title: "Ultima Reversi",
+				category: "game",
+				badges: ["Web", "PWA"],
+				icon: "./ultima-reversi-js/icons/icon-192.png",
+				desc: "Android／UWP版「Ultima Reversi」を移植し、HTML/CSS/JSで再構築したブラウザゲームです。",
+				webUrl: "./ultima-reversi-js/",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-reversi-js.zip"
+			},
+			{
+				title: "Ultima 4 in a Row",
+				category: "game",
+				badges: ["Web", "PWA"],
+				icon: "./ultima-4inarow-js/icons/icon-192.png",
+				desc: "重力付き四目並べ（4 in a Row）を移植し、HTML/CSS/JSで再構築したブラウザゲームです。",
+				webUrl: "./ultima-4inarow-js/",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-4inarow-js.zip"
+			},
+			{
+				title: "Ultima Slide Puzzle",
+				category: "game",
+				badges: ["Web", "PWA"],
+				icon: "./ultima-slide-puzzle/icons/icon-192.png",
+				desc: "ブラウザで動作するサーバレスのスライドパズルゲームです。",
+				webUrl: "./ultima-slide-puzzle/",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-slide-puzzle.zip"
+			},
+
+			// --- その他 ---
+			{
+				title: "Ultima Solar System 3D",
+				category: "other",
+				badges: ["Web", "PWA"],
+				icon: "./ultima-solar-system-3d/icons/icon-192.png",
+				desc: "ブラウザで動作する太陽系3Dシミュレーションです。",
+				webUrl: "./ultima-solar-system-3d/",
+				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-solar-system-3d.zip"
+			},
+			{
+				title: "卓球スコアボード",
+				category: "other",
+				badges: ["Web", "PWA"],
+				icon: "./table-tennis-scoreboard/icons/icon-192.png",
+				desc: "音声コール、サーブ権管理、スコア推移グラフ、試合履歴保存に対応した高機能スコアボードです。",
+				webUrl: "./table-tennis-scoreboard/"
+			}
+		];
+
+		/* =====================================================================
+		 * ▼ レンダリング＆フィルター制御（通常は編集不要）
+		 * ===================================================================== */
+		(() => {
+			const state = {
+				category: "all",
+				platform: "all",
+				query: ""
+			};
+
+			const categoryTabsEl = document.getElementById("categoryTabs");
+			const platformFilterEl = document.getElementById("platformFilter");
+			const searchInputEl = document.getElementById("searchInput");
+			const searchClearEl = document.getElementById("searchClear");
+			const resultSummaryEl = document.getElementById("resultSummary");
+			const resultResetEl = document.getElementById("resultReset");
+			const cardGridEl = document.getElementById("cardGrid");
+			const emptyStateEl = document.getElementById("emptyState");
+			const emptyResetBtnEl = document.getElementById("emptyResetBtn");
+
+			const SVG_NS = "http://www.w3.org/2000/svg";
+
+			function createSvgIcon(type) {
+				const svg = document.createElementNS(SVG_NS, "svg");
+				svg.setAttribute("viewBox", "0 0 24 24");
+				svg.setAttribute("fill", "none");
+				svg.setAttribute("stroke", "currentColor");
+				svg.setAttribute("stroke-linecap", "round");
+				svg.setAttribute("stroke-linejoin", "round");
+				svg.setAttribute("aria-hidden", "true");
+
+				const shapes = {
+					launch: [
+						["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }],
+						["polyline", { points: "15 3 21 3 21 9" }],
+						["line", { x1: "10", y1: "14", x2: "21", y2: "3" }]
+					],
+					download: [
+						["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }],
+						["polyline", { points: "7 10 12 15 17 10" }],
+						["line", { x1: "12", y1: "15", x2: "12", y2: "3" }]
+					],
+					desktop: [
+						["rect", { x: "2", y: "3", width: "20", height: "14", rx: "2", ry: "2" }],
+						["line", { x1: "8", y1: "21", x2: "16", y2: "21" }],
+						["line", { x1: "12", y1: "17", x2: "12", y2: "21" }]
+					],
+					app: [
+						["rect", { x: "3", y: "3", width: "7", height: "7", rx: "1.5" }],
+						["rect", { x: "14", y: "3", width: "7", height: "7", rx: "1.5" }],
+						["rect", { x: "14", y: "14", width: "7", height: "7", rx: "1.5" }],
+						["rect", { x: "3", y: "14", width: "7", height: "7", rx: "1.5" }]
+					]
+				};
+
+				(shapes[type] || shapes.app).forEach(([tag, attrs]) => {
+					const el = document.createElementNS(SVG_NS, tag);
+					Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+					svg.appendChild(el);
 				});
+
+				return svg;
+			}
+
+			function getAppPlatforms(app) {
+				const badgesLower = (app.badges || []).map(b => b.toLowerCase());
+				const platforms = new Set();
+				if (app.webUrl || badgesLower.includes("web") || badgesLower.includes("pwa")) {
+					platforms.add("web");
+				}
+				if (badgesLower.includes("win")) {
+					platforms.add("win");
+				}
+				return platforms;
+			}
+
+			function matchesPlatformAndQuery(app) {
+				if (state.platform !== "all" && !getAppPlatforms(app).has(state.platform)) {
+					return false;
+				}
+				if (state.query) {
+					const q = state.query.toLowerCase();
+					const haystack = [
+						app.title || "",
+						app.desc || "",
+						...(app.badges || [])
+					].join(" ").toLowerCase();
+					if (!haystack.includes(q)) {
+						return false;
+					}
+				}
+				return true;
+			}
+
+			function setFallbackIcon(iconWrap, app) {
+				iconWrap.textContent = "";
+				iconWrap.classList.add("is-fallback");
+				const isWin = getAppPlatforms(app).has("win");
+				iconWrap.appendChild(createSvgIcon(isWin ? "desktop" : "app"));
+			}
+
+			function createCard(app) {
+				const article = document.createElement("article");
+				article.className = "card";
+
+				// ヘッダー（アイコン + タイトル + バッジ）
+				const head = document.createElement("div");
+				head.className = "card-head";
+
+				const iconWrap = document.createElement("div");
+				iconWrap.className = "app-icon";
+				if (app.icon) {
+					const img = document.createElement("img");
+					img.src = app.icon;
+					img.alt = "";
+					img.loading = "lazy";
+					img.decoding = "async";
+					img.addEventListener("error", () => setFallbackIcon(iconWrap, app), { once: true });
+					iconWrap.appendChild(img);
+				} else {
+					setFallbackIcon(iconWrap, app);
+				}
+
+				const headText = document.createElement("div");
+				headText.className = "card-head-text";
+
+				const title = document.createElement("h2");
+				title.className = "card-title";
+				title.textContent = app.title;
+
+				const badgesWrap = document.createElement("div");
+				badgesWrap.className = "card-badges";
+				(app.badges || []).forEach(label => {
+					const span = document.createElement("span");
+					const key = label.toLowerCase();
+					const badgeClass = ["web", "pwa", "win"].includes(key) ? ` badge-${key}` : "";
+					span.className = `badge${badgeClass}`;
+					span.textContent = label;
+					badgesWrap.appendChild(span);
+				});
+
+				headText.appendChild(title);
+				headText.appendChild(badgesWrap);
+				head.appendChild(iconWrap);
+				head.appendChild(headText);
+
+				// 説明文
+				const desc = document.createElement("p");
+				desc.className = "card-desc";
+				desc.textContent = app.desc;
+
+				// アクションボタン
+				const actions = document.createElement("div");
+				actions.className = "card-actions";
+
+				if (app.webUrl) {
+					const launchBtn = document.createElement("a");
+					launchBtn.className = "btn btn-primary";
+					launchBtn.href = app.webUrl;
+					launchBtn.target = "_blank";
+					launchBtn.rel = "noopener noreferrer";
+					launchBtn.appendChild(createSvgIcon("launch"));
+					launchBtn.appendChild(document.createTextNode("ブラウザで起動"));
+					actions.appendChild(launchBtn);
+				}
+
+				if (app.downloadUrl) {
+					const dlBtn = document.createElement("a");
+					dlBtn.className = "btn btn-secondary";
+					dlBtn.href = app.downloadUrl;
+					dlBtn.appendChild(createSvgIcon("download"));
+					dlBtn.appendChild(document.createTextNode("ダウンロード"));
+					actions.appendChild(dlBtn);
+				}
+
+				article.appendChild(head);
+				article.appendChild(desc);
+				if (actions.childElementCount > 0) {
+					article.appendChild(actions);
+				}
+
+				return article;
+			}
+
+			function renderCategoryTabs() {
+				const baseApps = APPS.filter(matchesPlatformAndQuery);
+				categoryTabsEl.textContent = "";
+
+				CATEGORIES.forEach(cat => {
+					const count = cat.id === "all"
+						? baseApps.length
+						: baseApps.filter(app => app.category === cat.id).length;
+
+					const btn = document.createElement("button");
+					btn.type = "button";
+					btn.className = `tab-btn${state.category === cat.id ? " active" : ""}`;
+					btn.setAttribute("aria-pressed", String(state.category === cat.id));
+
+					const labelSpan = document.createElement("span");
+					labelSpan.textContent = cat.label;
+
+					const countSpan = document.createElement("span");
+					countSpan.className = "tab-count";
+					countSpan.textContent = String(count);
+
+					btn.appendChild(labelSpan);
+					btn.appendChild(countSpan);
+
+					btn.addEventListener("click", () => {
+						state.category = cat.id;
+						render();
+					});
+
+					categoryTabsEl.appendChild(btn);
+				});
+			}
+
+			function render() {
+				renderCategoryTabs();
+
+				const filtered = APPS.filter(app => {
+					if (state.category !== "all" && app.category !== state.category) {
+						return false;
+					}
+					return matchesPlatformAndQuery(app);
+				});
+
+				// グリッド更新
+				cardGridEl.textContent = "";
+				const fragment = document.createDocumentFragment();
+				filtered.forEach(app => fragment.appendChild(createCard(app)));
+				cardGridEl.appendChild(fragment);
+
+				// 空状態の切り替え
+				const isEmpty = filtered.length === 0;
+				emptyStateEl.classList.toggle("visible", isEmpty);
+				cardGridEl.style.display = isEmpty ? "none" : "";
+
+				// 件数サマリーとリセットボタン
+				const isFiltered = state.category !== "all" || state.platform !== "all" || state.query !== "";
+				resultSummaryEl.textContent = isFiltered
+					? `${APPS.length} 件中 ${filtered.length} 件を表示`
+					: `全 ${APPS.length} 件のアプリ`;
+				resultResetEl.classList.toggle("visible", isFiltered);
+
+				// プラットフォームボタンの状態同期
+				platformFilterEl.querySelectorAll(".platform-btn").forEach(btn => {
+					const active = btn.dataset.platform === state.platform;
+					btn.classList.toggle("active", active);
+					btn.setAttribute("aria-pressed", String(active));
+				});
+
+				// 検索クリアボタンの表示制御
+				searchClearEl.classList.toggle("visible", state.query.length > 0);
+			}
+
+			function resetFilters() {
+				state.category = "all";
+				state.platform = "all";
+				state.query = "";
+				searchInputEl.value = "";
+				render();
+			}
+
+			// イベント登録
+			platformFilterEl.addEventListener("click", event => {
+				const btn = event.target.closest(".platform-btn");
+				if (!btn) return;
+				state.platform = btn.dataset.platform;
+				render();
 			});
-		});
+
+			searchInputEl.addEventListener("input", () => {
+				state.query = searchInputEl.value.trim();
+				render();
+			});
+
+			searchClearEl.addEventListener("click", () => {
+				state.query = "";
+				searchInputEl.value = "";
+				searchInputEl.focus();
+				render();
+			});
+
+			resultResetEl.addEventListener("click", resetFilters);
+			emptyResetBtnEl.addEventListener("click", resetFilters);
+
+			// 初回描画
+			render();
+		})();
 	</script>
 </body>
 </html>
