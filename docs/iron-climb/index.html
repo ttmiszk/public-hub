@@ -10,7 +10,15 @@
 	<meta name="apple-mobile-web-app-title" content="IRON CLIMB">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 	<title>IRON CLIMB</title>
-	<link rel="manifest" href="./manifest.json">
+	<script>
+		// file:// 直接起動時の manifest CORS 警告を防ぎ、HTTP/HTTPS 配信時のみ Web App Manifest を読み込む
+		if (location.protocol === 'http:' || location.protocol === 'https:') {
+			var manifestLink = document.createElement('link');
+			manifestLink.rel = 'manifest';
+			manifestLink.href = './manifest.json';
+			document.head.appendChild(manifestLink);
+		}
+	</script>
 	<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -62,19 +70,6 @@
 							<div id="hud-hammer-fill" class="hud-hammer-fill"></div>
 						</div>
 					</div>
-					<div id="hud-boss-bar-wrap" class="hud-boss-wrap is-hidden">
-						<div class="hud-boss-head">
-							<span class="hud-boss-label">OVERLORD MK-III</span>
-							<span id="hud-boss-hp-text" class="hud-boss-hp-text">3 / 3</span>
-						</div>
-						<div class="hud-boss-track">
-							<div id="hud-boss-trail" class="hud-boss-trail"></div>
-							<div id="hud-boss-fill" class="hud-boss-fill"></div>
-							<div class="hud-boss-segments" aria-hidden="true">
-								<span></span><span></span><span></span>
-							</div>
-						</div>
-					</div>
 					<div id="hud-toast-layer" class="hud-toast-layer" aria-live="polite"></div>
 				</div>
 
@@ -113,8 +108,26 @@
 				</div>
 			</header>
 
+			<!-- パフォーマンス監視ピル（初期非表示・F3 またはポーズメニューから切替） -->
+			<aside id="hud-perf-badge" class="hud-perf-badge is-hidden" data-tier="high" aria-label="パフォーマンス計測" aria-live="off">
+				<span class="perf-dot" aria-hidden="true"></span>
+				<span id="perf-fps" class="perf-metric perf-fps">60 FPS</span>
+				<span class="perf-sep" aria-hidden="true">·</span>
+				<span id="perf-ms" class="perf-metric perf-ms">16.7ms</span>
+				<span class="perf-sep" aria-hidden="true">·</span>
+				<span id="perf-tier" class="perf-tier" data-tier="high">HIGH</span>
+				<span class="perf-sep" aria-hidden="true">·</span>
+				<span id="perf-scale" class="perf-metric perf-scale">100%</span>
+			</aside>
+
 			<!-- タイトル画面（中央3Dライブデモを主役として見せる上下アーケード構成） -->
 			<section id="screen-title" class="screen-overlay screen-title" aria-label="タイトル画面">
+				<!-- 検出済みグラフィック品質ティアを示すコーナーバッジ（クリックで品質切替） -->
+				<button id="title-gfx-badge" type="button" class="title-gfx-badge" data-tier="high" title="クリックでグラフィック品質を切替">
+					<span class="tier-pip" aria-hidden="true"></span>
+					<span id="title-gfx-badge-text" class="title-gfx-badge-text">AUTO: HIGH</span>
+				</button>
+
 				<div class="title-layout">
 					<div class="title-hero-zone">
 						<div class="title-highscore-bar">
@@ -193,6 +206,7 @@
 									<li><kbd>SPACE</kbd> ジャンプ</li>
 									<li><kbd>C</kbd> カメラ視点切替</li>
 									<li><kbd>M</kbd> サウンド ON / OFF</li>
+									<li><kbd>F3</kbd> パフォーマンス表示</li>
 									<li><kbd>ESC</kbd> ポーズ</li>
 								</ul>
 							</div>
@@ -312,8 +326,14 @@
 					<div class="modal-menu" role="menu">
 						<button type="button" class="arcade-btn menu-item is-selected" data-action="resume">RESUME</button>
 						<button type="button" class="arcade-btn menu-item" data-action="restart">RESTART STAGE</button>
-						<button type="button" class="arcade-btn menu-item menu-item-setting" data-action="camera" id="btn-pause-camera">CAM: BEHIND</button>
-						<button type="button" class="arcade-btn menu-item menu-item-setting" data-action="mute" id="btn-pause-mute">SOUND: ON</button>
+						<button type="button" class="arcade-btn menu-item menu-item-setting" data-action="camera" id="btn-pause-camera">
+							<span class="setting-name">CAM:</span>
+							<span id="pause-camera-val" class="setting-badge">BEHIND</span>
+						</button>
+						<button type="button" class="arcade-btn menu-item menu-item-setting" data-action="mute" id="btn-pause-mute">
+							<span class="setting-name">SOUND:</span>
+							<span id="pause-mute-val" class="setting-badge setting-state-badge" data-state="on">ON</span>
+						</button>
 						<div class="arcade-btn menu-item menu-item-slider" data-action="bgmVolume" role="menuitem" tabindex="0" aria-label="BGM 音量">
 							<span class="slider-label">BGM VOL</span>
 							<input id="pause-bgm-slider" type="range" min="0" max="100" step="5" value="100" class="arcade-range" aria-label="BGM音量スライダー">
@@ -324,10 +344,21 @@
 							<input id="pause-se-slider" type="range" min="0" max="100" step="5" value="100" class="arcade-range" aria-label="SE音量スライダー">
 							<span id="pause-se-val" class="slider-val">100%</span>
 						</div>
-						<button type="button" class="arcade-btn menu-item menu-item-setting" data-action="quality" id="btn-pause-quality">GFX: AUTO (HIGH)</button>
+						<button type="button" class="arcade-btn menu-item menu-item-setting menu-item-quality" data-action="quality" id="btn-pause-quality" data-tier="high">
+							<span class="setting-name">GFX:</span>
+							<span id="pause-quality-val" class="setting-badge tier-badge" data-tier="high">AUTO (HIGH)</span>
+						</button>
+						<button type="button" class="arcade-btn menu-item menu-item-setting" data-action="fpsCap" id="btn-pause-fps" data-fps="auto">
+							<span class="setting-name">FPS:</span>
+							<span id="pause-fps-val" class="setting-badge fps-badge">AUTO</span>
+						</button>
+						<button type="button" class="arcade-btn menu-item menu-item-setting" data-action="perfHud" id="btn-pause-perf">
+							<span class="setting-name">PERF HUD:</span>
+							<span id="pause-perf-val" class="setting-badge setting-state-badge" data-state="off">OFF</span>
+						</button>
 						<button type="button" class="arcade-btn menu-item menu-item-danger" data-action="title">RETURN TO TITLE</button>
 					</div>
-					<p class="modal-foot">↑↓ 選択 · ←→ 音量/設定調整 · ENTER・A 決定 · ESC・START 再開</p>
+					<p class="modal-foot">↑↓ 選択 · ←→ 音量/設定調整 · ENTER・A 決定 · F3 計測 · ESC・START 再開</p>
 				</div>
 			</section>
 
@@ -391,6 +422,21 @@
 					</button>
 				</div>
 			</section>
+
+			<!-- 起動・ステージ遷移ローディングオーバーレイ -->
+			<div id="screen-loading" class="loading-overlay" role="status" aria-live="polite" aria-label="読み込み中">
+				<div class="loading-card">
+					<p id="loading-kicker" class="loading-kicker">SYSTEM INITIALIZING</p>
+					<h2 id="loading-title" class="loading-title">IRON CLIMB</h2>
+					<div class="loading-bar-track" aria-hidden="true">
+						<div id="loading-bar-fill" class="loading-bar-fill"></div>
+					</div>
+					<div class="loading-meta">
+						<span id="loading-status" class="loading-status">グラフィックス基盤を準備中...</span>
+						<span id="loading-percent" class="loading-percent">0%</span>
+					</div>
+				</div>
+			</div>
 
 			<!-- フェード遷移用幕 -->
 			<div id="screen-fade" class="screen-fade" aria-hidden="true"></div>
