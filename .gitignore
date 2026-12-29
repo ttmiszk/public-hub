@@ -78,3 +78,5 @@ logs/
 node_modules/
 .npm
 .eslintcache
+
+deploy_work/
