@@ -430,10 +430,10 @@
 			box-shadow: var(--shadow-md);
 		}
 
-		/* カード上部（アイコン＋タイトル＋バッジ） */
+		/* カード上部（左: アイコン＋タイトル＋バージョン / 右上: バッジ） */
 		.card-head {
 			display: flex;
-			align-items: flex-start;
+			align-items: center;
 			gap: 14px;
 			margin-bottom: 12px;
 		}
@@ -471,25 +471,67 @@
 			stroke-width: 1.75;
 		}
 
-		.card-head-text {
+		.card-head-main {
 			min-width: 0;
 			flex: 1;
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 6px 12px;
+			flex-wrap: wrap;
+		}
+
+		.card-head-text {
+			min-width: 0;
+			flex: 1 1 200px;
 		}
 
 		.card-title {
-			font-size: 1.02rem;
+			font-size: 1.04rem;
 			font-weight: 600;
-			margin: 0 0 6px 0;
+			margin: 0;
 			color: var(--text-main);
 			letter-spacing: -0.015em;
 			line-height: 1.35;
 			word-break: break-word;
 		}
 
+		.card-meta {
+			display: none;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 6px;
+			margin-top: 3px;
+			font-size: 0.76rem;
+			color: var(--text-muted);
+			line-height: 1.4;
+		}
+
+		.card-meta.is-visible {
+			display: flex;
+		}
+
+		.card-version {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+			font-weight: 600;
+			color: var(--text-secondary);
+			background-color: var(--bg-subtle);
+			border: 1px solid var(--border-subtle);
+			padding: 0 6px;
+			border-radius: 5px;
+		}
+
+		.card-updated {
+			color: var(--text-muted);
+		}
+
 		.card-badges {
 			display: flex;
 			flex-wrap: wrap;
+			justify-content: flex-end;
 			gap: 5px;
+			flex-shrink: 0;
+			padding-top: 2px;
 		}
 
 		.badge {
@@ -1335,6 +1377,7 @@
 		 * 新しいアプリを追加するときは、以下の配列に1ブロック追加するだけです。
 		 *
 		 * {
+		 *     id: "app-dir",                  // メタ情報 (./_resources/<id>/meta.json) の参照キー
 		 *     title: "アプリ名",
 		 *     category: "tool",               // "tool" | "game" | "other"
 		 *     badges: ["Web", "PWA"],         // "Web" | "PWA" | "Win" など
@@ -1344,6 +1387,7 @@
 		 *         "./_resources/app-dir/shot1.png",
 		 *         { src: "./_resources/app-dir/shot2.png", caption: "画面の説明" }
 		 *     ],
+		 *     metaUrl: "./_resources/app-dir/meta.json", // 省略可（省略時は ./_resources/<id>/meta.json）
 		 *     webUrl: "./app-dir/",           // 省略可（ブラウザ起動ボタンを表示する場合に指定）
 		 *     downloadUrl: "https://..."      // 省略可（ダウンロードボタンを表示する場合に指定）
 		 * }
@@ -1351,6 +1395,7 @@
 		const APPS = [
 			// --- ツール ---
 			{
+				id: "ultima-note",
 				title: "Ultima Note",
 				category: "tool",
 				badges: ["Win"],
@@ -1371,6 +1416,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaNote-win32-x64.zip"
 			},
 			{
+				id: "ultima-media-downloader",
 				title: "Ultima Media Downloader",
 				category: "tool",
 				badges: ["Win"],
@@ -1387,6 +1433,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaMediaDownloader-win32-x64.zip"
 			},
 			{
+				id: "ultima-log-viewer",
 				title: "Ultima Log Viewer",
 				category: "tool",
 				badges: ["Win"],
@@ -1399,6 +1446,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaLogViewer-win32-x64.zip"
 			},
 			{
+				id: "ultima-calc",
 				title: "Ultima Calc",
 				category: "tool",
 				badges: ["Web", "PWA"],
@@ -1418,6 +1466,7 @@
 
 			// --- ゲーム ---
 			{
+				id: "iron-climb",
 				title: "Iron Climb",
 				category: "game",
 				badges: ["Web", "PWA"],
@@ -1433,6 +1482,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/iron-climb.zip"
 			},
 			{
+				id: "ultima-shooter",
 				title: "Ultima Shooter",
 				category: "game",
 				badges: ["Web", "PWA"],
@@ -1450,6 +1500,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-shooter.zip"
 			},
 			{
+				id: "ultima-reversi-js",
 				title: "Ultima Reversi",
 				category: "game",
 				badges: ["Web", "PWA"],
@@ -1465,6 +1516,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-reversi-js.zip"
 			},
 			{
+				id: "ultima-4inarow-js",
 				title: "Ultima 4 in a Row",
 				category: "game",
 				badges: ["Web", "PWA"],
@@ -1480,6 +1532,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-4inarow-js.zip"
 			},
 			{
+				id: "ultima-slide-puzzle",
 				title: "Ultima Slide Puzzle",
 				category: "game",
 				badges: ["Web", "PWA"],
@@ -1497,6 +1550,7 @@
 
 			// --- その他 ---
 			{
+				id: "ultima-solar-system-3d",
 				title: "Ultima Solar System 3D",
 				category: "other",
 				badges: ["Web", "PWA"],
@@ -1516,6 +1570,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-solar-system-3d.zip"
 			},
 			{
+				id: "table-tennis-scoreboard",
 				title: "卓球スコアボード",
 				category: "other",
 				badges: ["Web", "PWA"],
@@ -1532,6 +1587,7 @@
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/table-tennis-scoreboard.zip"
 			},
 			{
+				id: "visual-field-checker",
 				title: "Visual Field Checker",
 				category: "other",
 				badges: ["Win"],
@@ -1951,11 +2007,83 @@
 				return gallery;
 			}
 
+			const appMetaCache = new Map();
+			const appMetaElMap = new Map();
+
+			function getAppMetaUrl(app) {
+				if (app.metaUrl) return app.metaUrl;
+				if (app.id) return `./_resources/${app.id}/meta.json`;
+				return "";
+			}
+
+			function formatVersion(version) {
+				const raw = String(version || "").trim();
+				if (!raw) return "";
+				return /^v/i.test(raw) ? raw : `v${raw}`;
+			}
+
+			function formatUpdatedAt(updatedAt) {
+				const raw = String(updatedAt || "").trim();
+				if (!raw) return "";
+				const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+				if (match) {
+					return `${match[1]}/${match[2]}/${match[3]}`;
+				}
+				return raw;
+			}
+
+			function populateCardMeta(metaEl, meta) {
+				if (!metaEl) return;
+				metaEl.textContent = "";
+				const ver = formatVersion(meta && meta.version);
+				const updated = formatUpdatedAt(meta && meta.updatedAt);
+				if (!ver && !updated) {
+					metaEl.classList.remove("is-visible");
+					return;
+				}
+				if (ver) {
+					const verSpan = document.createElement("span");
+					verSpan.className = "card-version";
+					verSpan.textContent = ver;
+					metaEl.appendChild(verSpan);
+				}
+				if (updated) {
+					const dateSpan = document.createElement("span");
+					dateSpan.className = "card-updated";
+					dateSpan.textContent = `更新: ${updated}`;
+					metaEl.appendChild(dateSpan);
+				}
+				metaEl.classList.add("is-visible");
+			}
+
+			function loadAppMetadata() {
+				if (window.location.protocol === "file:") return;
+				APPS.forEach(app => {
+					const url = getAppMetaUrl(app);
+					if (!app.id || !url) return;
+					fetch(url, { cache: "no-cache" })
+						.then(res => (res.ok ? res.json() : null))
+						.then(data => {
+							if (!data || typeof data !== "object") return;
+							const meta = {
+								version: typeof data.version === "string" ? data.version.trim() : "",
+								updatedAt: typeof data.updatedAt === "string" ? data.updatedAt.trim() : ""
+							};
+							if (!meta.version && !meta.updatedAt) return;
+							appMetaCache.set(app.id, meta);
+							populateCardMeta(appMetaElMap.get(app.id), meta);
+						})
+						.catch(() => {
+							// meta.json 未配置・オフライン時はサイレントに非表示維持
+						});
+				});
+			}
+
 			function createCard(app) {
 				const article = document.createElement("article");
 				article.className = "card";
 
-				// ヘッダー（アイコン + タイトル + バッジ）
+				// ヘッダー（左: アイコン + タイトル + バージョン / 右上: バッジ）
 				const head = document.createElement("div");
 				head.className = "card-head";
 
@@ -1973,12 +2101,27 @@
 					setFallbackIcon(iconWrap, app);
 				}
 
+				const headMain = document.createElement("div");
+				headMain.className = "card-head-main";
+
 				const headText = document.createElement("div");
 				headText.className = "card-head-text";
 
 				const title = document.createElement("h2");
 				title.className = "card-title";
 				title.textContent = app.title;
+
+				const metaEl = document.createElement("div");
+				metaEl.className = "card-meta";
+				if (app.id) {
+					appMetaElMap.set(app.id, metaEl);
+					if (appMetaCache.has(app.id)) {
+						populateCardMeta(metaEl, appMetaCache.get(app.id));
+					}
+				}
+
+				headText.appendChild(title);
+				headText.appendChild(metaEl);
 
 				const badgesWrap = document.createElement("div");
 				badgesWrap.className = "card-badges";
@@ -1991,10 +2134,10 @@
 					badgesWrap.appendChild(span);
 				});
 
-				headText.appendChild(title);
-				headText.appendChild(badgesWrap);
+				headMain.appendChild(headText);
+				headMain.appendChild(badgesWrap);
 				head.appendChild(iconWrap);
-				head.appendChild(headText);
+				head.appendChild(headMain);
 
 				// 説明文（HTMLタグ使用可）
 				const desc = document.createElement("div");
@@ -2085,6 +2228,7 @@
 				if (galleryResizeObserver) {
 					galleryResizeObserver.disconnect();
 				}
+				appMetaElMap.clear();
 				cardGridEl.textContent = "";
 				const fragment = document.createDocumentFragment();
 				filtered.forEach(app => fragment.appendChild(createCard(app)));
@@ -2229,8 +2373,9 @@
 			});
 			updateScrollTopButton();
 
-			// 初回描画
+			// 初回描画＋バージョン情報非同期取得
 			render();
+			loadAppMetadata();
 		})();
 	</script>
 </body>
