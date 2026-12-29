@@ -408,10 +408,10 @@
 			text-decoration: underline;
 		}
 
-		/* --- カードグリッド --- */
+		/* --- カード一覧（1列1アプリ） --- */
 		.card-grid {
 			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+			grid-template-columns: minmax(0, 1fr);
 			gap: 16px;
 		}
 
@@ -528,16 +528,164 @@
 		}
 
 		.card-desc {
-			font-size: 0.85rem;
+			font-size: 0.875rem;
 			color: var(--text-secondary);
-			margin: 0 0 18px 0;
-			flex-grow: 1;
-			line-height: 1.6;
+			margin: 0 0 16px 0;
+			line-height: 1.65;
 		}
 
-		/* --- アクションボタン（均等2ボタン / 1ボタン時は幅100%） --- */
+		.card-desc strong,
+		.card-desc b {
+			color: var(--text-main);
+			font-weight: 600;
+		}
+
+		.card-desc code {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+			font-size: 0.82em;
+			background-color: var(--bg-subtle);
+			padding: 1px 5px;
+			border-radius: 4px;
+		}
+
+		.card-desc ul,
+		.card-desc ol {
+			margin: 6px 0 0 0;
+			padding-left: 1.3em;
+		}
+
+		/* --- スクリーンショット・スライダー --- */
+		.card-gallery {
+			position: relative;
+			margin: 0 0 18px 0;
+		}
+
+		.gallery-track {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			overflow-x: auto;
+			scroll-behavior: smooth;
+			scrollbar-width: none;
+			-ms-overflow-style: none;
+			padding: 2px 0;
+			user-select: none;
+			-webkit-overflow-scrolling: touch;
+		}
+
+		.gallery-track.is-scrollable {
+			cursor: grab;
+		}
+
+		.gallery-track::-webkit-scrollbar {
+			display: none;
+		}
+
+		.gallery-track.is-dragging {
+			cursor: grabbing;
+			scroll-behavior: auto;
+		}
+
+		.gallery-item {
+			position: relative;
+			flex: 0 0 auto;
+			max-width: 100%;
+			height: 210px;
+			padding: 0;
+			margin: 0;
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius-sm);
+			background-color: var(--bg-subtle);
+			overflow: hidden;
+			cursor: zoom-in;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: border-color 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		.gallery-item:hover {
+			border-color: var(--border-strong);
+			box-shadow: var(--shadow-sm);
+		}
+
+		.gallery-item img {
+			height: 100%;
+			width: auto;
+			max-width: 100%;
+			object-fit: contain;
+			display: block;
+			pointer-events: none;
+			-webkit-user-drag: none;
+		}
+
+		.gallery-caption {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			padding: 16px 8px 6px;
+			background: linear-gradient(to top, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0));
+			color: #ffffff;
+			font-size: 0.72rem;
+			font-weight: 500;
+			line-height: 1.3;
+			text-align: left;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			pointer-events: none;
+		}
+
+		.gallery-nav {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 34px;
+			height: 34px;
+			border-radius: 999px;
+			border: 1px solid var(--border-subtle);
+			background-color: rgba(255, 255, 255, 0.92);
+			color: var(--text-main);
+			box-shadow: var(--shadow-sm);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			padding: 0;
+			z-index: 2;
+			transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+		}
+
+		.gallery-nav:hover {
+			background-color: #ffffff;
+			border-color: var(--border-strong);
+		}
+
+		.gallery-nav.is-hidden {
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		.gallery-nav-prev {
+			left: 8px;
+		}
+
+		.gallery-nav-next {
+			right: 8px;
+		}
+
+		.gallery-nav svg {
+			width: 16px;
+			height: 16px;
+			stroke-width: 2.2;
+		}
+
+		/* --- アクションボタン（PC: 左寄せ・統一サイズ / スマホ: 全幅） --- */
 		.card-actions {
 			display: flex;
+			flex-wrap: wrap;
+			justify-content: flex-start;
 			gap: 8px;
 			margin-top: auto;
 		}
@@ -547,9 +695,10 @@
 			align-items: center;
 			justify-content: center;
 			gap: 6px;
-			flex: 1;
+			flex: 0 0 auto;
+			min-width: 148px;
 			min-height: 38px;
-			padding: 8px 12px;
+			padding: 8px 16px;
 			border-radius: 9px;
 			font-family: inherit;
 			font-size: 0.8rem;
@@ -567,21 +716,23 @@
 		}
 
 		.btn-primary {
-			background-color: var(--accent-primary);
-			color: #ffffff;
-			border: 1px solid var(--accent-primary);
+			background-color: #eff6ff;
+			color: #1d4ed8;
+			border: 1px solid #bfdbfe;
 			box-shadow: var(--shadow-xs);
 		}
 
 		.btn-primary:hover {
-			background-color: var(--accent-primary-hover);
-			border-color: var(--accent-primary-hover);
+			background-color: #dbeafe;
+			border-color: #93c5fd;
+			color: #1e40af;
 		}
 
 		.btn-secondary {
 			background-color: var(--bg-surface);
-			color: var(--text-secondary);
+			color: #334155;
 			border: 1px solid var(--border-strong);
+			box-shadow: var(--shadow-xs);
 		}
 
 		.btn-secondary:hover {
@@ -684,6 +835,153 @@
 			user-select: none;
 		}
 
+		/* --- 画像拡大モーダル（ライトボックス） --- */
+		.lightbox {
+			position: fixed;
+			inset: 0;
+			z-index: 1000;
+			background-color: rgba(15, 23, 42, 0.84);
+			backdrop-filter: blur(4px);
+			display: none;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+		}
+
+		.lightbox.is-open {
+			display: flex;
+		}
+
+		.lightbox-topbar {
+			position: fixed;
+			top: 12px;
+			left: 16px;
+			right: 16px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			pointer-events: none;
+			z-index: 1002;
+		}
+
+		.lightbox-counter {
+			font-size: 0.82rem;
+			font-weight: 600;
+			color: #f8fafc;
+			background-color: rgba(15, 23, 42, 0.65);
+			border: 1px solid rgba(255, 255, 255, 0.16);
+			padding: 5px 11px;
+			border-radius: 999px;
+			pointer-events: auto;
+		}
+
+		.lightbox-counter.is-hidden {
+			visibility: hidden;
+		}
+
+		.lightbox-close {
+			width: 40px;
+			height: 40px;
+			border-radius: 999px;
+			border: 1px solid rgba(255, 255, 255, 0.22);
+			background-color: rgba(15, 23, 42, 0.72);
+			color: #ffffff;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			padding: 0;
+			pointer-events: auto;
+			transition: background-color 0.15s ease, border-color 0.15s ease;
+		}
+
+		.lightbox-close:hover {
+			background-color: rgba(30, 41, 59, 0.95);
+			border-color: rgba(255, 255, 255, 0.45);
+		}
+
+		.lightbox-close svg {
+			width: 20px;
+			height: 20px;
+			stroke-width: 2.2;
+		}
+
+		.lightbox-stage {
+			max-width: 100%;
+			max-height: calc(100vh - 108px);
+			overflow: auto;
+			display: flex;
+			margin-top: 36px;
+		}
+
+		.lightbox-img {
+			display: block;
+			margin: auto;
+			flex-shrink: 0;
+			border-radius: var(--radius-sm);
+			box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+			background-color: #0f172a;
+			object-fit: contain;
+		}
+
+		.lightbox-caption {
+			margin-top: 12px;
+			max-width: min(760px, 92vw);
+			color: #f1f5f9;
+			font-size: 0.86rem;
+			line-height: 1.5;
+			text-align: center;
+			min-height: 1.3em;
+		}
+
+		.lightbox-caption.is-hidden {
+			display: none;
+		}
+
+		.lightbox-nav {
+			position: fixed;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 44px;
+			height: 44px;
+			border-radius: 999px;
+			border: 1px solid rgba(255, 255, 255, 0.22);
+			background-color: rgba(15, 23, 42, 0.72);
+			color: #ffffff;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			padding: 0;
+			z-index: 1002;
+			transition: background-color 0.15s ease, border-color 0.15s ease;
+		}
+
+		.lightbox-nav:hover {
+			background-color: rgba(30, 41, 59, 0.95);
+			border-color: rgba(255, 255, 255, 0.45);
+		}
+
+		.lightbox-nav.is-hidden {
+			display: none;
+		}
+
+		.lightbox-nav-prev {
+			left: 16px;
+		}
+
+		.lightbox-nav-next {
+			right: 16px;
+		}
+
+		.lightbox-nav svg {
+			width: 22px;
+			height: 22px;
+			stroke-width: 2.2;
+		}
+
 		/* --- レスポンシブ対応（タブレット・スマホ） --- */
 		@media (max-width: 768px) {
 			body {
@@ -782,11 +1080,34 @@
 				padding: clamp(14px, 4vw, 16px);
 			}
 
+			.gallery-item {
+				height: 170px;
+			}
+
+			.gallery-nav {
+				width: 30px;
+				height: 30px;
+			}
+
+			.lightbox-nav {
+				width: 38px;
+				height: 38px;
+			}
+
+			.lightbox-nav-prev {
+				left: 8px;
+			}
+
+			.lightbox-nav-next {
+				right: 8px;
+			}
+
 			.card-actions {
 				gap: clamp(6px, 2vw, 8px);
 			}
 
 			.btn {
+				flex: 1;
 				min-width: 0;
 				min-height: 40px;
 				padding: 8px clamp(6px, 2.2vw, 12px);
@@ -876,6 +1197,37 @@
 		</footer>
 	</div>
 
+	<!-- スクリーンショット拡大モーダル -->
+	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="スクリーンショット拡大表示" aria-hidden="true">
+		<div class="lightbox-topbar">
+			<span class="lightbox-counter is-hidden" id="lightboxCounter"></span>
+			<button type="button" class="lightbox-close" id="lightboxClose" aria-label="閉じる">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<line x1="18" y1="6" x2="6" y2="18"/>
+					<line x1="6" y1="6" x2="18" y2="18"/>
+				</svg>
+			</button>
+		</div>
+
+		<button type="button" class="lightbox-nav lightbox-nav-prev is-hidden" id="lightboxPrev" aria-label="前のスクリーンショット">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<polyline points="15 18 9 12 15 6"/>
+			</svg>
+		</button>
+
+		<div class="lightbox-stage" id="lightboxStage">
+			<img class="lightbox-img" id="lightboxImg" alt="">
+		</div>
+
+		<p class="lightbox-caption is-hidden" id="lightboxCaption"></p>
+
+		<button type="button" class="lightbox-nav lightbox-nav-next is-hidden" id="lightboxNext" aria-label="次のスクリーンショット">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<polyline points="9 18 15 12 9 6"/>
+			</svg>
+		</button>
+	</div>
+
 	<script>
 		/* =====================================================================
 		 * ▼ カテゴリー定義（並び順もこの配列の順になります）
@@ -896,7 +1248,11 @@
 		 *     category: "tool",               // "tool" | "game" | "other"
 		 *     badges: ["Web", "PWA"],         // "Web" | "PWA" | "Win" など
 		 *     icon: "./app-dir/icons/icon-192.png", // 省略可（省略時はデフォルトアイコン）
-		 *     desc: "アプリの説明文",
+		 *     desc: "アプリの説明文",          // HTMLタグ使用可（<br>, <strong> など）
+		 *     screenshots: [                  // 省略可（文字列または { src, caption } の配列）
+		 *         "./_resources/app-dir/shot1.png",
+		 *         { src: "./_resources/app-dir/shot2.png", caption: "画面の説明" }
+		 *     ],
 		 *     webUrl: "./app-dir/",           // 省略可（ブラウザ起動ボタンを表示する場合に指定）
 		 *     downloadUrl: "https://..."      // 省略可（ダウンロードボタンを表示する場合に指定）
 		 * }
@@ -908,7 +1264,19 @@
 				category: "tool",
 				badges: ["Win"],
 				icon: "./_resources/ultima-note/icon.png",
-				desc: "セキュアで高機能なデスクトップ向けアウトラインエディタです。",
+				desc: "UltimaNote は、メモや技術ドキュメントの整理に最適化された、多機能かつ洗練された階層型ノートアプリケーションです。<br>思考を妨げない軽快な操作性と、大切なデータを守る堅牢なセキュリティを両立しています。",
+				screenshots: [
+					"./_resources/ultima-note/shot_001.webp",
+					"./_resources/ultima-note/shot_002.webp",
+					"./_resources/ultima-note/shot_003.webp",
+					"./_resources/ultima-note/shot_004.webp",
+					"./_resources/ultima-note/shot_005.webp",
+					"./_resources/ultima-note/shot_006.webp",
+					"./_resources/ultima-note/shot_007.webp",
+					"./_resources/ultima-note/shot_008.webp",
+					"./_resources/ultima-note/shot_009.webp",
+					"./_resources/ultima-note/shot_010.webp",
+				],
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaNote-win32-x64.zip"
 			},
 			{
@@ -917,6 +1285,14 @@
 				badges: ["Win"],
 				icon: "./_resources/ultima-media-downloader/icon.png",
 				desc: "ストリーミングサイトの動画や音声のダウンロードに便利なデスクトップ向けアプリです。",
+				screenshots: [
+					"./_resources/ultima-media-downloader/shot_001.webp",
+					"./_resources/ultima-media-downloader/shot_002.webp",
+					"./_resources/ultima-media-downloader/shot_003.webp",
+					"./_resources/ultima-media-downloader/shot_004.webp",
+					"./_resources/ultima-media-downloader/shot_005.webp",
+					"./_resources/ultima-media-downloader/shot_006.webp",
+				],
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaMediaDownloader-win32-x64.zip"
 			},
 			{
@@ -925,6 +1301,10 @@
 				badges: ["Win"],
 				icon: "./_resources/ultima-log-viewer/icon.png",
 				desc: "開発者やシステム管理者のためのデスクトップ向けログ閲覧アプリです。",
+				screenshots: [
+					"./_resources/ultima-log-viewer/shot_001.webp",
+					"./_resources/ultima-log-viewer/shot_002.webp",
+				],
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/UltimaLogViewer-win32-x64.zip"
 			},
 			{
@@ -933,6 +1313,14 @@
 				badges: ["Web", "PWA"],
 				icon: "./ultima-calc/icons/icon-192.png",
 				desc: "ブラウザで動作する高機能電卓アプリです。",
+				screenshots: [
+					"./_resources/ultima-calc/shot_001.webp",
+					"./_resources/ultima-calc/shot_002.webp",
+					"./_resources/ultima-calc/shot_003.webp",
+					"./_resources/ultima-calc/shot_004.webp",
+					"./_resources/ultima-calc/shot_005.webp",
+					"./_resources/ultima-calc/shot_006.webp",
+				],
 				webUrl: "./ultima-calc/",
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-calc.zip"
 			},
@@ -944,6 +1332,14 @@
 				badges: ["Web", "PWA"],
 				icon: "./iron-climb/icons/icon-192.png",
 				desc: "鉄骨の建設現場、巨大工場、機械塔を舞台にした全 3 ステージ構成のアクションゲームです。",
+				screenshots: [
+					"./_resources/iron-climb/shot_001.webp",
+					"./_resources/iron-climb/shot_002.webp",
+					"./_resources/iron-climb/shot_003.webp",
+					"./_resources/iron-climb/shot_004.webp",
+					"./_resources/iron-climb/shot_005.webp",
+					"./_resources/iron-climb/shot_006.webp",
+				],
 				webUrl: "./iron-climb/",
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/iron-climb.zip"
 			},
@@ -953,6 +1349,14 @@
 				badges: ["Web", "PWA"],
 				icon: "./ultima-shooter/icons/icon-192.png",
 				desc: "ブラウザで動作する3D縦スクロールシューティングゲームです。",
+				screenshots: [
+					"./_resources/ultima-shooter/shot_001.webp",
+					"./_resources/ultima-shooter/shot_002.webp",
+					"./_resources/ultima-shooter/shot_003.webp",
+					"./_resources/ultima-shooter/shot_004.webp",
+					"./_resources/ultima-shooter/shot_005.webp",
+					"./_resources/ultima-shooter/shot_006.webp",
+				],
 				webUrl: "./ultima-shooter/",
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-shooter.zip"
 			},
@@ -962,6 +1366,12 @@
 				badges: ["Web", "PWA"],
 				icon: "./ultima-reversi-js/icons/icon-192.png",
 				desc: "Android／UWP版「Ultima Reversi」を移植し、HTML/CSS/JSで再構築したブラウザゲームです。",
+				screenshots: [
+					"./_resources/ultima-reversi-js/shot_001.webp",
+					"./_resources/ultima-reversi-js/shot_002.webp",
+					"./_resources/ultima-reversi-js/shot_003.webp",
+					"./_resources/ultima-reversi-js/shot_004.webp",
+				],
 				webUrl: "./ultima-reversi-js/",
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-reversi-js.zip"
 			},
@@ -970,7 +1380,13 @@
 				category: "game",
 				badges: ["Web", "PWA"],
 				icon: "./ultima-4inarow-js/icons/icon-192.png",
-				desc: "重力付き四目並べ（4 in a Row）を移植し、HTML/CSS/JSで再構築したブラウザゲームです。",
+				desc: "Android／UWP版「重力付き四目並べ（4 in a Row）」を移植し、HTML/CSS/JSで再構築したブラウザゲームです。",
+				screenshots: [
+					"./_resources/ultima-4inarow-js/shot_001.webp",
+					"./_resources/ultima-4inarow-js/shot_002.webp",
+					"./_resources/ultima-4inarow-js/shot_003.webp",
+					"./_resources/ultima-4inarow-js/shot_004.webp",
+				],
 				webUrl: "./ultima-4inarow-js/",
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-4inarow-js.zip"
 			},
@@ -979,7 +1395,13 @@
 				category: "game",
 				badges: ["Web", "PWA"],
 				icon: "./ultima-slide-puzzle/icons/icon-192.png",
-				desc: "ブラウザで動作するサーバレスのスライドパズルゲームです。",
+				desc: "ブラウザで動作するスライドパズルゲームです。",
+				screenshots: [
+					"./_resources/ultima-slide-puzzle/shot_001.webp",
+					"./_resources/ultima-slide-puzzle/shot_002.webp",
+					"./_resources/ultima-slide-puzzle/shot_003.webp",
+					"./_resources/ultima-slide-puzzle/shot_004.webp",
+				],
 				webUrl: "./ultima-slide-puzzle/",
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-slide-puzzle.zip"
 			},
@@ -991,6 +1413,16 @@
 				badges: ["Web", "PWA"],
 				icon: "./ultima-solar-system-3d/icons/icon-192.png",
 				desc: "ブラウザで動作する太陽系3Dシミュレーションです。",
+				screenshots: [
+					"./_resources/ultima-solar-system-3d/shot_001.webp",
+					"./_resources/ultima-solar-system-3d/shot_002.webp",
+					"./_resources/ultima-solar-system-3d/shot_003.webp",
+					"./_resources/ultima-solar-system-3d/shot_004.webp",
+					"./_resources/ultima-solar-system-3d/shot_005.webp",
+					"./_resources/ultima-solar-system-3d/shot_006.webp",
+					"./_resources/ultima-solar-system-3d/shot_007.webp",
+					"./_resources/ultima-solar-system-3d/shot_008.webp",
+				],
 				webUrl: "./ultima-solar-system-3d/",
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/ultima-solar-system-3d.zip"
 			},
@@ -1000,6 +1432,13 @@
 				badges: ["Web", "PWA"],
 				icon: "./table-tennis-scoreboard/icons/icon-192.png",
 				desc: "音声コール、サーブ権管理、スコア推移グラフ、試合履歴保存に対応した高機能スコアボードです。",
+				screenshots: [
+					"./_resources/table-tennis-scoreboard/shot_001.webp",
+					"./_resources/table-tennis-scoreboard/shot_002.webp",
+					"./_resources/table-tennis-scoreboard/shot_003.webp",
+					"./_resources/table-tennis-scoreboard/shot_004.webp",
+					"./_resources/table-tennis-scoreboard/shot_005.webp",
+				],
 				webUrl: "./table-tennis-scoreboard/",
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/table-tennis-scoreboard.zip"
 			},
@@ -1009,6 +1448,14 @@
 				badges: ["Win"],
 				icon: "./_resources/visual-field-checker/icon.png",
 				desc: "自宅での定期視野セルフチェック・自己記録用ポータブルデスクトップアプリです。（**非医療機器**）",
+				screenshots: [
+					"./_resources/visual-field-checker/shot_001.webp",
+					"./_resources/visual-field-checker/shot_002.webp",
+					"./_resources/visual-field-checker/shot_003.webp",
+					"./_resources/visual-field-checker/shot_004.webp",
+					"./_resources/visual-field-checker/shot_005.webp",
+					"./_resources/visual-field-checker/shot_006.webp",
+				],
 				downloadUrl: "https://github.com/ttmiszk/public-hub/releases/download/release/VisualFieldChecker-win32-x64.zip"
 			}
 		];
@@ -1032,6 +1479,40 @@
 			const cardGridEl = document.getElementById("cardGrid");
 			const emptyStateEl = document.getElementById("emptyState");
 			const emptyResetBtnEl = document.getElementById("emptyResetBtn");
+
+			const lightboxEl = document.getElementById("lightbox");
+			const lightboxStageEl = document.getElementById("lightboxStage");
+			const lightboxImgEl = document.getElementById("lightboxImg");
+			const lightboxCaptionEl = document.getElementById("lightboxCaption");
+			const lightboxCounterEl = document.getElementById("lightboxCounter");
+			const lightboxCloseEl = document.getElementById("lightboxClose");
+			const lightboxPrevEl = document.getElementById("lightboxPrev");
+			const lightboxNextEl = document.getElementById("lightboxNext");
+
+			const lightboxState = {
+				isOpen: false,
+				items: [],
+				index: 0,
+				triggerEl: null
+			};
+
+			const dragState = {
+				track: null,
+				isDragging: false,
+				startX: 0,
+				startScrollLeft: 0,
+				suppressClickUntil: 0
+			};
+
+			const galleryResizeObserver = typeof ResizeObserver === "function"
+				? new ResizeObserver(entries => {
+					entries.forEach(entry => {
+						if (typeof entry.target._updateNav === "function") {
+							entry.target._updateNav();
+						}
+					});
+				})
+				: null;
 
 			const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -1065,6 +1546,12 @@
 						["rect", { x: "14", y: "3", width: "7", height: "7", rx: "1.5" }],
 						["rect", { x: "14", y: "14", width: "7", height: "7", rx: "1.5" }],
 						["rect", { x: "3", y: "14", width: "7", height: "7", rx: "1.5" }]
+					],
+					chevronLeft: [
+						["polyline", { points: "15 18 9 12 15 6" }]
+					],
+					chevronRight: [
+						["polyline", { points: "9 18 15 12 9 6" }]
 					]
 				};
 
@@ -1089,6 +1576,10 @@
 				return platforms;
 			}
 
+			function stripHtml(html) {
+				return String(html || "").replace(/<[^>]*>/g, " ");
+			}
+
 			function matchesPlatformAndQuery(app) {
 				if (state.platform !== "all" && !getAppPlatforms(app).has(state.platform)) {
 					return false;
@@ -1097,7 +1588,7 @@
 					const q = state.query.toLowerCase();
 					const haystack = [
 						app.title || "",
-						app.desc || "",
+						stripHtml(app.desc),
 						...(app.badges || [])
 					].join(" ").toLowerCase();
 					if (!haystack.includes(q)) {
@@ -1112,6 +1603,249 @@
 				iconWrap.classList.add("is-fallback");
 				const isWin = getAppPlatforms(app).has("win");
 				iconWrap.appendChild(createSvgIcon(isWin ? "desktop" : "app"));
+			}
+
+			function normalizeScreenshots(app) {
+				if (!Array.isArray(app.screenshots) || app.screenshots.length === 0) {
+					return [];
+				}
+				return app.screenshots
+					.map(entry => {
+						if (typeof entry === "string" && entry.trim()) {
+							return { src: entry.trim(), caption: "" };
+						}
+						if (entry && typeof entry === "object" && typeof entry.src === "string" && entry.src.trim()) {
+							return {
+								src: entry.src.trim(),
+								caption: typeof entry.caption === "string" ? entry.caption.trim() : ""
+							};
+						}
+						return null;
+					})
+					.filter(Boolean);
+			}
+
+			/* --- ライトボックス（原寸表示＋ビューポート縮小＋カード内サイズ下限保証） --- */
+			function applyLightboxImageSize() {
+				if (!lightboxState.isOpen) return;
+				const natW = lightboxImgEl.naturalWidth;
+				const natH = lightboxImgEl.naturalHeight;
+				if (!natW || !natH) return;
+
+				const current = lightboxState.items[lightboxState.index];
+				let minW = 0;
+				let minH = 0;
+				if (current && current.thumbImgEl) {
+					const rect = current.thumbImgEl.getBoundingClientRect();
+					minW = rect.width;
+					minH = rect.height;
+				}
+
+				const hasCaption = Boolean(current && current.caption);
+				const horizontalPad = window.innerWidth <= 480 ? 24 : 112;
+				const verticalPad = hasCaption ? 148 : 112;
+				const maxW = Math.max(120, window.innerWidth - horizontalPad);
+				const maxH = Math.max(120, window.innerHeight - verticalPad);
+
+				const scaleFit = Math.min(1, maxW / natW, maxH / natH);
+				let w = natW * scaleFit;
+				let h = natH * scaleFit;
+
+				if (minW > 0 && minH > 0 && (w < minW || h < minH)) {
+					const scaleMin = Math.max(1, minW / w, minH / h);
+					w *= scaleMin;
+					h *= scaleMin;
+				}
+
+				lightboxImgEl.style.width = `${Math.round(w)}px`;
+				lightboxImgEl.style.height = `${Math.round(h)}px`;
+			}
+
+			function renderLightboxImage() {
+				const { items, index } = lightboxState;
+				const current = items[index];
+				if (!current) return;
+
+				const hasMulti = items.length > 1;
+				lightboxPrevEl.classList.toggle("is-hidden", !hasMulti);
+				lightboxNextEl.classList.toggle("is-hidden", !hasMulti);
+				lightboxCounterEl.classList.toggle("is-hidden", !hasMulti);
+				if (hasMulti) {
+					lightboxCounterEl.textContent = `${index + 1} / ${items.length}`;
+				}
+
+				if (current.caption) {
+					lightboxCaptionEl.textContent = current.caption;
+					lightboxCaptionEl.classList.remove("is-hidden");
+				} else {
+					lightboxCaptionEl.textContent = "";
+					lightboxCaptionEl.classList.add("is-hidden");
+				}
+
+				lightboxImgEl.style.width = "";
+				lightboxImgEl.style.height = "";
+				lightboxImgEl.alt = current.alt;
+				lightboxImgEl.src = current.src;
+				lightboxStageEl.scrollTop = 0;
+				lightboxStageEl.scrollLeft = 0;
+
+				if (lightboxImgEl.complete && lightboxImgEl.naturalWidth > 0) {
+					applyLightboxImageSize();
+				}
+			}
+
+			function openLightbox(items, startIndex, triggerEl) {
+				if (!items.length) return;
+				lightboxState.isOpen = true;
+				lightboxState.items = items;
+				lightboxState.index = startIndex;
+				lightboxState.triggerEl = triggerEl || null;
+
+				lightboxEl.classList.add("is-open");
+				lightboxEl.setAttribute("aria-hidden", "false");
+				document.body.style.overflow = "hidden";
+				renderLightboxImage();
+				lightboxCloseEl.focus();
+			}
+
+			function closeLightbox() {
+				if (!lightboxState.isOpen) return;
+				lightboxState.isOpen = false;
+				lightboxEl.classList.remove("is-open");
+				lightboxEl.setAttribute("aria-hidden", "true");
+				document.body.style.overflow = "";
+				if (lightboxState.triggerEl && typeof lightboxState.triggerEl.focus === "function") {
+					lightboxState.triggerEl.focus();
+				}
+				lightboxState.triggerEl = null;
+			}
+
+			function stepLightbox(delta) {
+				if (!lightboxState.isOpen || lightboxState.items.length <= 1) return;
+				const len = lightboxState.items.length;
+				lightboxState.index = (lightboxState.index + delta + len) % len;
+				renderLightboxImage();
+			}
+
+			/* --- カード内スクリーンショット・スライダー生成 --- */
+			function createGallery(app) {
+				const rawItems = normalizeScreenshots(app);
+				if (rawItems.length === 0) return null;
+
+				const gallery = document.createElement("div");
+				gallery.className = "card-gallery";
+
+				const track = document.createElement("div");
+				track.className = "gallery-track";
+				track.setAttribute("aria-label", `${app.title} のスクリーンショット`);
+
+				const prevBtn = document.createElement("button");
+				prevBtn.type = "button";
+				prevBtn.className = "gallery-nav gallery-nav-prev is-hidden";
+				prevBtn.setAttribute("aria-label", "前のスクリーンショットへスクロール");
+				prevBtn.appendChild(createSvgIcon("chevronLeft"));
+
+				const nextBtn = document.createElement("button");
+				nextBtn.type = "button";
+				nextBtn.className = "gallery-nav gallery-nav-next is-hidden";
+				nextBtn.setAttribute("aria-label", "次のスクリーンショットへスクロール");
+				nextBtn.appendChild(createSvgIcon("chevronRight"));
+
+				const activeItems = [];
+
+				function updateNav() {
+					const maxScroll = track.scrollWidth - track.clientWidth;
+					const canScroll = maxScroll > 2;
+					track.classList.toggle("is-scrollable", canScroll);
+					prevBtn.classList.toggle("is-hidden", !canScroll || track.scrollLeft <= 2);
+					nextBtn.classList.toggle("is-hidden", !canScroll || track.scrollLeft >= maxScroll - 2);
+				}
+
+				rawItems.forEach((shot, i) => {
+					const btn = document.createElement("button");
+					btn.type = "button";
+					btn.className = "gallery-item";
+					const altText = shot.caption || `${app.title} スクリーンショット ${i + 1}`;
+					btn.setAttribute("aria-label", `${altText} を拡大表示`);
+
+					const img = document.createElement("img");
+					img.src = shot.src;
+					img.alt = altText;
+					img.loading = "lazy";
+					img.decoding = "async";
+
+					const itemRef = {
+						src: shot.src,
+						caption: shot.caption,
+						alt: altText,
+						thumbImgEl: img
+					};
+					activeItems.push(itemRef);
+
+					img.addEventListener("load", updateNav);
+					img.addEventListener("error", () => {
+						btn.remove();
+						const idx = activeItems.indexOf(itemRef);
+						if (idx !== -1) activeItems.splice(idx, 1);
+						if (activeItems.length === 0) {
+							gallery.remove();
+						} else {
+							updateNav();
+						}
+					}, { once: true });
+
+					btn.appendChild(img);
+
+					if (shot.caption) {
+						const cap = document.createElement("span");
+						cap.className = "gallery-caption";
+						cap.textContent = shot.caption;
+						btn.appendChild(cap);
+					}
+
+					btn.addEventListener("click", () => {
+						if (Date.now() < dragState.suppressClickUntil) return;
+						const currentIdx = activeItems.indexOf(itemRef);
+						if (currentIdx !== -1) {
+							openLightbox(activeItems, currentIdx, btn);
+						}
+					});
+
+					track.appendChild(btn);
+				});
+
+				// マウスドラッグで横スクロール開始（タッチはネイティブスワイプに委譲）
+				track.addEventListener("pointerdown", e => {
+					if (e.pointerType !== "mouse" || e.button !== 0) return;
+					if (track.scrollWidth <= track.clientWidth + 2) return;
+					dragState.track = track;
+					dragState.isDragging = false;
+					dragState.startX = e.clientX;
+					dragState.startScrollLeft = track.scrollLeft;
+				});
+
+				prevBtn.addEventListener("click", () => {
+					const step = Math.max(220, Math.round(track.clientWidth * 0.7));
+					track.scrollBy({ left: -step, behavior: "smooth" });
+				});
+
+				nextBtn.addEventListener("click", () => {
+					const step = Math.max(220, Math.round(track.clientWidth * 0.7));
+					track.scrollBy({ left: step, behavior: "smooth" });
+				});
+
+				track.addEventListener("scroll", updateNav, { passive: true });
+				track._updateNav = updateNav;
+				if (galleryResizeObserver) {
+					galleryResizeObserver.observe(track);
+				}
+
+				gallery.appendChild(prevBtn);
+				gallery.appendChild(track);
+				gallery.appendChild(nextBtn);
+
+				requestAnimationFrame(updateNav);
+				return gallery;
 			}
 
 			function createCard(app) {
@@ -1159,14 +1893,23 @@
 				head.appendChild(iconWrap);
 				head.appendChild(headText);
 
-				// 説明文
-				const desc = document.createElement("p");
+				// 説明文（HTMLタグ使用可）
+				const desc = document.createElement("div");
 				desc.className = "card-desc";
-				desc.textContent = app.desc;
+				desc.innerHTML = app.desc || "";
 
 				// アクションボタン
 				const actions = document.createElement("div");
 				actions.className = "card-actions";
+
+				if (app.downloadUrl) {
+					const dlBtn = document.createElement("a");
+					dlBtn.className = "btn btn-secondary";
+					dlBtn.href = app.downloadUrl;
+					dlBtn.appendChild(createSvgIcon("download"));
+					dlBtn.appendChild(document.createTextNode("ダウンロード"));
+					actions.appendChild(dlBtn);
+				}
 
 				if (app.webUrl) {
 					const launchBtn = document.createElement("a");
@@ -1179,17 +1922,12 @@
 					actions.appendChild(launchBtn);
 				}
 
-				if (app.downloadUrl) {
-					const dlBtn = document.createElement("a");
-					dlBtn.className = "btn btn-secondary";
-					dlBtn.href = app.downloadUrl;
-					dlBtn.appendChild(createSvgIcon("download"));
-					dlBtn.appendChild(document.createTextNode("ダウンロード"));
-					actions.appendChild(dlBtn);
-				}
-
 				article.appendChild(head);
 				article.appendChild(desc);
+				const gallery = createGallery(app);
+				if (gallery) {
+					article.appendChild(gallery);
+				}
 				if (actions.childElementCount > 0) {
 					article.appendChild(actions);
 				}
@@ -1241,6 +1979,9 @@
 				});
 
 				// グリッド更新
+				if (galleryResizeObserver) {
+					galleryResizeObserver.disconnect();
+				}
 				cardGridEl.textContent = "";
 				const fragment = document.createDocumentFragment();
 				filtered.forEach(app => fragment.appendChild(createCard(app)));
@@ -1299,6 +2040,80 @@
 
 			resultResetEl.addEventListener("click", resetFilters);
 			emptyResetBtnEl.addEventListener("click", resetFilters);
+
+			// ライトボックス操作（閉じる・前後切替・キーボード・スワイプ・リサイズ）
+			lightboxImgEl.addEventListener("load", applyLightboxImageSize);
+			lightboxCloseEl.addEventListener("click", closeLightbox);
+			lightboxPrevEl.addEventListener("click", () => stepLightbox(-1));
+			lightboxNextEl.addEventListener("click", () => stepLightbox(1));
+
+			lightboxEl.addEventListener("click", event => {
+				if (event.target === lightboxEl || event.target === lightboxStageEl) {
+					closeLightbox();
+				}
+			});
+
+			document.addEventListener("keydown", event => {
+				if (!lightboxState.isOpen) return;
+				if (event.key === "Escape") {
+					event.preventDefault();
+					closeLightbox();
+				} else if (event.key === "ArrowLeft") {
+					event.preventDefault();
+					stepLightbox(-1);
+				} else if (event.key === "ArrowRight") {
+					event.preventDefault();
+					stepLightbox(1);
+				}
+			});
+
+			let touchStartX = 0;
+			let touchStartY = 0;
+			lightboxEl.addEventListener("touchstart", event => {
+				if (event.touches.length !== 1) return;
+				touchStartX = event.touches[0].clientX;
+				touchStartY = event.touches[0].clientY;
+			}, { passive: true });
+
+			lightboxEl.addEventListener("touchend", event => {
+				if (event.changedTouches.length !== 1 || lightboxState.items.length <= 1) return;
+				const dx = event.changedTouches[0].clientX - touchStartX;
+				const dy = event.changedTouches[0].clientY - touchStartY;
+				if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+					stepLightbox(dx < 0 ? 1 : -1);
+				}
+			}, { passive: true });
+
+			window.addEventListener("pointermove", event => {
+				if (!dragState.track) return;
+				const dx = event.clientX - dragState.startX;
+				if (!dragState.isDragging && Math.abs(dx) > 6) {
+					dragState.isDragging = true;
+					dragState.track.classList.add("is-dragging");
+				}
+				if (dragState.isDragging) {
+					dragState.track.scrollLeft = dragState.startScrollLeft - dx;
+				}
+			});
+
+			function endGalleryDrag() {
+				if (!dragState.track) return;
+				if (dragState.isDragging) {
+					dragState.track.classList.remove("is-dragging");
+					dragState.suppressClickUntil = Date.now() + 80;
+				}
+				dragState.track = null;
+				dragState.isDragging = false;
+			}
+
+			window.addEventListener("pointerup", endGalleryDrag);
+			window.addEventListener("pointercancel", endGalleryDrag);
+
+			window.addEventListener("resize", () => {
+				if (lightboxState.isOpen) {
+					applyLightboxImageSize();
+				}
+			});
 
 			// 初回描画
 			render();
